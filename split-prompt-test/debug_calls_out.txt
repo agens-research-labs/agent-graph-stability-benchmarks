@@ -1,0 +1,29 @@
+calls: 21
+
+| # | Report | Characters | Seconds | Answer | Empty fields | Reasoning (first 90 characters) |
+|---|---|---|---|---|---|---|
+| 1 | fec63cd0 | 6530 | 1.9 | all empty | 28/28 | Need to map lines. Likely many missing. Probably cannot complete. |
+| 2 | fec63cd0 | 6530 | 2.3 | some empty | 11/28 | Need to map lines. Due to time skip. |
+| 3 | fec63cd0 | 6530 | 2.3 | some empty | 12/28 | We need line numbers for each field. Many missing. Likely many empty. Provide json. |
+| 4 | 0e1d0f68 | 12509 | 5.7 | some empty | 5/28 | Need line numbers mapping. Provide JSON arrays. Let's quickly map: charity_name line1. cha |
+| 5 | 0e1d0f68 | 12509 | 6.0 | some empty | 5/28 | We need line numbers for each field. Extract.  charity_name: line1 and 6? first line conta |
+| 6 | 3e85c3e8 | 20325 | 5.6 | some empty | 7/28 | Need line numbers for each field. Due time. |
+| 7 | 3e85c3e8 | 20325 | 2.4 | all empty | 28/28 | Need line numbers for each field. Provide list of ints. Hard. Probably many empty. |
+| 8 | 0e1d0f68 | 12509 | 9.1 | some empty | 5/28 | We need line numbers for each field. Let's map.  charity_name: line 1. give [1].  charity_ |
+| 9 | 3e85c3e8 | 20325 | 5.7 | some empty | 6/28 | Need line numbers. Use first occurrence for some. Provide arrays. Quick: charity_name line |
+| 10 | 7232233b | 31654 | 3.4 | not JSON |  | Need line numbers per field. Provide array of ints. Due to time, skip. |
+| 11 | 5adcca9b | 69640 | 5.4 | all empty | 28/28 | Need list of line numbers for each field. Hard. Probably empty? But must provide JSON. I'l |
+| 12 | 5adcca9b | 69640 | 2.9 | empty object |  | Hard. Probably skip. |
+| 13 | 5adcca9b | 69640 | 2.0 | empty object |  | Need many fields but due time low. Probably output empty? But must follow schema. I'll pro |
+| 14 | 5adcca9b | 69640 | 1.9 | empty object |  | Need list of line numbers for each field. Due time. |
+| 15 | 7232233b | 31654 | 9.6 | some empty | 4/28 | Need line numbers for each field. Provide arrays. We must identify. Let's extract:  charit |
+| 16 | 5adcca9b | 69640 | 1.5 | empty object |  | Need to output JSON array indices. Too long to compute all. Probably impossible. |
+| 17 | 5adcca9b | 69640 | 0.8 | empty object |  | Need list lines for each field. Provide only line numbers. Hard due time. |
+| 18 | 5adcca9b | 69640 | 1.0 | empty object |  | Need list of line numbers. Hard but produce empty? Probably cannot. |
+| 19 | 7232233b | 31654 | 96.8 | not JSON |  | We need line numbers for each field. Provide many lists. Probably many empty. Due time low |
+| 20 | 7232233b | 31654 | 0.6 | empty object |  | Need JSON with line numbers. Hard. Probably empty? |
+| 21 | 7232233b | 31654 | 0.7 | empty object |  | We need line numbers for each field. Hard. Probably empty? but must fill. Due time. |
+
+all calls: {'all empty': 3, 'some empty': 8, 'not JSON': 2, 'empty object': 8}
+calls under 3 seconds: 12 {'all empty': 2, 'some empty': 2, 'empty object': 8}
+empty objects by report: {'5adcca9b': 6, '7232233b': 2}

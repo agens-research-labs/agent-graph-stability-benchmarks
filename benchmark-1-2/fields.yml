@@ -1,0 +1,37 @@
+# The 28 fields of the annual reports of charities in RealKIE (charities set), in the 5 groups of the graph.
+# label: the name of the field in the dataset. type: text, date, amount, list, long_text.
+# The description is the same in the single node and in the nodes of the graph: only the structure changes.
+groups:
+  identity:
+    - { id: charity_name, label: Charity Name, type: text, description: "The name of the charity." }
+    - { id: charity_registered_number, label: Charity Registered Number, type: text, description: "The registration number of the charity with the Charity Commission." }
+    - { id: company_number, label: Company Number, type: text, description: "The company registration number, if the charity is also a registered company." }
+    - { id: year_ended, label: Year Ended, type: date, description: "The end date of the financial year covered by the report." }
+    - { id: bank_name, label: Bank Name, type: text, description: "The name of the bank of the charity." }
+  addresses:
+    - { id: principal_office_street_address, label: Principal Office Street Address, type: text, description: "The street address of the principal office of the charity." }
+    - { id: principal_office_city, label: Principal Office City, type: text, description: "The town or city of the principal office of the charity." }
+    - { id: principal_office_postal_code, label: Principal Office Postal Code, type: text, description: "The postcode of the principal office of the charity." }
+    - { id: independent_examiner_street_address, label: Independent Examiner Street Address, type: text, description: "The street address of the independent examiner (or auditor) of the accounts." }
+    - { id: independent_examiner_city, label: Independent Examiner City, type: text, description: "The town or city of the independent examiner (or auditor) of the accounts." }
+    - { id: independent_examiner_postal_code, label: Independent Examiner Postal Code, type: text, description: "The postcode of the independent examiner (or auditor) of the accounts." }
+  people:
+    - { id: trustee_name, label: Trustee Name, type: list, description: "The names of the trustees." }
+    - { id: trustee_title, label: Trustee Title, type: list, description: "The roles held by the trustees, for example chair, treasurer or secretary." }
+    - { id: independent_examiner_name, label: Independent Examiner Name, type: text, description: "The name of the independent examiner (or auditor) of the accounts." }
+    - { id: independent_examiner_company, label: Independent Examiner Company, type: text, description: "The firm of the independent examiner (or auditor)." }
+    - { id: examination_date, label: Examination Date, type: date, description: "The date of the report of the independent examiner (or auditor)." }
+    - { id: named_donor, label: Named Donor, type: list, description: "The donors named in the report." }
+    - { id: named_employee, label: Named Employee, type: list, description: "The employees named in the report." }
+  finances:
+    - { id: cash_in_hand_current_year_end, label: Cash In Hand at Current Year End, type: amount, description: "Cash at bank and in hand at the end of the current financial year." }
+    - { id: cash_in_hand_previous_year_end, label: Cash In Hand at Previous Year End, type: amount, description: "Cash at bank and in hand at the end of the previous financial year." }
+    - { id: net_assets_current_year_end, label: Net Assets at Current Year End, type: amount, description: "Total net assets (total funds) at the end of the current financial year." }
+    - { id: net_assets_previous_year_end, label: Net Assets at Previous Year End, type: amount, description: "Total net assets (total funds) at the end of the previous financial year." }
+    - { id: net_income_current_year_end, label: Net Income at Current Year End, type: amount, description: "Net income or expenditure (surplus or deficit) of the current financial year." }
+    - { id: net_income_previous_year_end, label: Net Income at Previous Year End, type: amount, description: "Net income or expenditure (surplus or deficit) of the previous financial year." }
+  texts:
+    - { id: objectives_and_activities, label: Objectives and Activities, type: long_text, description: "The statement of the objectives and activities of the charity, copied from the report." }
+    - { id: accounting_basis, label: Accounting Basis, type: long_text, description: "The statement of the basis on which the accounts are prepared, copied from the report." }
+    - { id: event_name, label: Event Name, type: list, description: "The names of fundraising or other events." }
+    - { id: project_name, label: Project Name, type: list, description: "The names of projects." }

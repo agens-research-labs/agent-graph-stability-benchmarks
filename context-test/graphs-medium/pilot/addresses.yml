@@ -1,0 +1,108 @@
+graph_spec: '1.0'
+passport:
+  adl:
+    adl_spec: 0.3.0
+    name: realkie-context-addresses
+    description: The agent addresses of split alone, on a window of the report around one labelled value (context test)
+    version: 1.0.0
+    data_classification:
+      sensitivity: public
+    permissions:
+      network:
+        allowed_hosts:
+        - localhost:11434
+observability:
+  level: info
+verbose:
+  level: 'off'
+models:
+- provider: ollama
+  model: gpt-oss:20b-cloud
+  host: http://localhost:11434
+  input:
+  - text
+  output:
+  - text
+  id: m
+utilities:
+- id: window
+  transport: stdio
+  command: python3
+  args:
+  - ../context-test/window.py
+  - data/test.csv
+  timeout: 60
+- id: clean
+  transport: stdio
+  command: python3
+  args:
+  - utilities/clean.py
+  timeout: 30
+- id: score
+  transport: stdio
+  command: python3
+  args:
+  - ../context-test/score.py
+  - run.py
+  timeout: 60
+resources:
+  prompts:
+  - id: p_addresses
+    content:
+      system: |
+        You extract information from parts of the annual report and accounts of a charity registered in England and Wales. The parts were selected from the report and copied as they are; the text was produced by OCR and may contain errors and a broken layout. A part written as (nothing) is empty. Fill each field with the value as it is written in the text. Write an empty string when the text does not contain the field, and an empty list for a list field with no values.
+
+        Fields:
+        - principal_office_street_address: The street address of the principal office of the charity.
+        - principal_office_city: The town or city of the principal office of the charity.
+        - principal_office_postal_code: The postcode of the principal office of the charity.
+        - independent_examiner_street_address: The street address of the independent examiner (or auditor) of the accounts.
+        - independent_examiner_city: The town or city of the independent examiner (or auditor) of the accounts.
+        - independent_examiner_postal_code: The postcode of the independent examiner (or auditor) of the accounts.
+      user: |-
+        Parts of the report:
+        {{user_message}}
+graph:
+  nodes:
+  - id: addresses
+    model:
+      id: m
+      temperature: 0.7
+      max_tokens: 12000
+      reasoning: medium
+    resources:
+      prompt: p_addresses
+    message:
+      input:
+        user_message: true
+        utility:
+        - window
+        - clean
+      output:
+        assistant_message: true
+        schema_prompt:
+          type: object
+          properties:
+            principal_office_street_address:
+              type: string
+            principal_office_city:
+              type: string
+            principal_office_postal_code:
+              type: string
+            independent_examiner_street_address:
+              type: string
+            independent_examiner_city:
+              type: string
+            independent_examiner_postal_code:
+              type: string
+          required:
+          - principal_office_street_address
+          - principal_office_city
+          - principal_office_postal_code
+          - independent_examiner_street_address
+          - independent_examiner_city
+          - independent_examiner_postal_code
+          additionalProperties: false
+        utility: score
+  edges:
+  - start: addresses

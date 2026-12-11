@@ -1,0 +1,54 @@
+== first start, stopped with Ctrl+C after 20 seconds
+answers after the stop: 580
+== resume, after a last line cut by hand
+answers.jsonl: an incomplete last line (15 characters) taken away; its run is done again
+completed: the report is in results/haiku-5.5-cloud/report.md
+answers 6660, different 6660, expected 6660, missing 0
+failed attempts (answers not valid) 141, service errors 34
+== report rebuilt with --report-only
+identical to the first
+== the report of the simulation, from the controls to the per field table
+## Controls of the measure (no model)
+
+- positive control (2 inputs, fixed answer A on one and B on the other): I(Y;X) = 1.000 bits (expected 1), shuffled mean 0.038, p 0.0010
+- weights 0.7 and 0.3, same node: I(Y;X) = 0.881 bits (expected 0.881)
+- input that does not matter (4 inputs, same distribution, 200 trials): p < 0.05 in 6/200 (expected about 10)
+- one input only: I(Y;X) = 0.000 (expected 0)
+- all passed
+
+## Own instability: one input against all inputs
+
+A: current method (one text). B: all inputs.
+
+| Measure | Reports | A | B | A minus B | 95% CI | Reports A > B / A < B | p (signs) |
+|---|---|---|---|---|---|---|---|
+| all reports | 108 | 0.131 | 0.130 | 0.001 | [-0.003, 0.005] | 56/44 | 0.271 |
+| reports with more than one text | 103 | 0.131 | 0.130 | 0.001 | [-0.003, 0.005] | 56/44 | 0.271 |
+
+Spread: on the reports with more than one text, mean over the reports of the largest minus the smallest own instability among their texts: 0.056 bits.
+
+## Dependence on the input
+
+Reports with more than one text. A: I(Y;X), real answers. B: I(Y;X) with the answers shuffled (mean).
+
+| Measure | Reports | A | B | A minus B | 95% CI | Reports A > B / A < B | p (signs) |
+|---|---|---|---|---|---|---|---|
+| I(Y;X) real against shuffled | 103 | 0.277 | 0.031 | 0.246 | [0.231, 0.260] | 102/1 | 2.05e-29 |
+| received, current method, against I(Y;X) | 103 | 0.280 | 0.277 | 0.003 | [-0.000, 0.006] | 44/56 | 0.271 |
+
+- Reports whose I(Y;X) is above the shuffles (p < 0.05): 102 of 103.
+- I(Y;X) on empty or not (mean): 0.000 bits, against 0.277 on the whole answer.
+- Empty values: 42.9% of the answers.
+
+## Per field (reports with more than one text)
+
+| Field | own, current | own, all inputs | I(Y;X) | I(Y;X) on empty or not | empty |
+|---|---|---|---|---|---|
+| trustee_name | 0.000 | 0.000 | 1.104 | 0.000 | 0.0% |
+| trustee_title | 0.919 | 0.911 | 0.059 | 0.000 | 0.0% |
+| independent_examiner_name | 0.000 | 0.000 | 0.000 | 0.000 | 0.0% |
+| independent_examiner_company | 0.000 | 0.000 | 0.000 | 0.000 | 100.0% |
+| examination_date | 0.000 | 0.000 | 0.774 | 0.000 | 0.0% |
+| named_donor | 0.000 | 0.000 | 0.000 | 0.000 | 100.0% |
+| named_employee | 0.000 | 0.000 | 0.000 | 0.000 | 100.0% |
+

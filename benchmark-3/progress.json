@@ -1,0 +1,42 @@
+{
+  "current_model": 2,
+  "run": "results/run_2026-12-01_12-17-56",
+  "models": [
+    {
+      "id": "gemma4-31b-cloud",
+      "counter": 3224,
+      "processed": {
+        "count": 3222,
+        "path": [
+          "results/run_2026-12-01_12-17-56/benchmark_v4/output/gemma4-31b-cloud/processed.csv"
+        ]
+      },
+      "fails": {
+        "count": 18,
+        "path": [
+          "results/run_2026-12-01_12-17-56/benchmark_v4/output/gemma4-31b-cloud/fails.csv"
+        ]
+      },
+      "time": 3855.4
+    },
+    {
+      "id": "haiku-5.5-cloud",
+      "counter": 3240,
+      "processed": {
+        "count": 3240,
+        "path": [
+          "results/run_2026-12-01_12-17-56/benchmark_v4/output/haiku-5.5-cloud/processed.csv"
+        ]
+      },
+      "fails": {
+        "count": 0,
+        "path": [
+          "results/run_2026-12-01_12-17-56/benchmark_v4/output/haiku-5.5-cloud/fails.csv"
+        ]
+      },
+      "time": 5723.0
+    }
+  ],
+  "time": 9578.4,
+  "completed": true
+}

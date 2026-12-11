@@ -1,0 +1,89 @@
+# Written by run.py from benchmark_config.yml and fields.yml: change those, not this file.
+graph_spec: '1.0'
+passport:
+  adl:
+    adl_spec: 0.3.0
+    name: realkie-split-fixed-texts
+    description: The agent texts of split alone, on a fixed answer of split
+    version: 1.0.0
+    data_classification:
+      sensitivity: public
+    permissions:
+      network:
+        allowed_hosts:
+        - localhost:11434
+observability:
+  level: info
+verbose:
+  level: 'off'
+models:
+- provider: ollama
+  model: gpt-oss:20b-cloud
+  host: http://localhost:11434
+  input:
+  - text
+  output:
+  - text
+  id: m
+utilities:
+- id: section_texts
+  transport: stdio
+  command: python3
+  args:
+  - utilities/section.py
+  - texts
+  timeout: 30
+resources:
+  prompts:
+  - id: p_texts
+    content:
+      system: |
+        You extract information from parts of the annual report and accounts of a charity registered in England and Wales. The parts were selected from the report and copied as they are; the text was produced by OCR and may contain errors and a broken layout. A part written as (nothing) is empty. Fill each field with the value as it is written in the text. Write an empty string when the text does not contain the field, and an empty list for a list field with no values.
+
+        Fields:
+        - objectives_and_activities: The statement of the objectives and activities of the charity, copied from the report.
+        - accounting_basis: The statement of the basis on which the accounts are prepared, copied from the report.
+        - event_name (list): The names of fundraising or other events.
+        - project_name (list): The names of projects.
+      user: |-
+        Parts of the report:
+        {{user_message}}
+graph:
+  nodes:
+  - id: texts
+    model:
+      id: m
+      temperature: 0.7
+      max_tokens: 12000
+      reasoning: low
+    resources:
+      prompt: p_texts
+    message:
+      input:
+        user_message: true
+        utility: section_texts
+      output:
+        assistant_message: true
+        schema_prompt:
+          type: object
+          properties:
+            objectives_and_activities:
+              type: string
+            accounting_basis:
+              type: string
+            event_name:
+              type: array
+              items:
+                type: string
+            project_name:
+              type: array
+              items:
+                type: string
+          required:
+          - objectives_and_activities
+          - accounting_basis
+          - event_name
+          - project_name
+          additionalProperties: false
+  edges:
+  - start: texts

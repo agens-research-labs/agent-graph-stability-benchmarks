@@ -1,0 +1,96 @@
+# Written by run_multi.py: equal to the graph split_fixed_people of benchmark 3.
+graph_spec: '1.0'
+passport:
+  adl:
+    adl_spec: 0.3.0
+    name: realkie-split-fixed-finances
+    description: The agent finances of split alone, on a fixed answer of split
+    version: 1.0.0
+    data_classification:
+      sensitivity: public
+    permissions:
+      network:
+        allowed_hosts:
+        - api.anthropic.com
+observability:
+  level: info
+verbose:
+  level: 'off'
+models:
+- provider: anthropic
+  model: claude-haiku-5-5
+  api_key:
+    env: ANTHROPIC_API_KEY
+  input:
+  - text
+  output:
+  - text
+  id: m
+utilities:
+- id: section_finances
+  transport: stdio
+  command: python3
+  args:
+  - ../benchmark-1-2/utilities/section.py
+  - finances
+  - identity
+  timeout: 30
+resources:
+  prompts:
+  - id: p_finances
+    content:
+      system: |-
+        You extract information from parts of the annual report and accounts of a charity registered in England and Wales. The parts were selected from the report and copied as they are; the text was produced by OCR and may contain errors and a broken layout. A part written as (nothing) is empty. Fill each field with the value as it is written in the text. Write an empty string when the text does not contain the field, and an empty list for a list field with no values.
+
+        Fields:
+        - cash_in_hand_current_year_end: Cash at bank and in hand at the end of the current financial year.
+        - cash_in_hand_previous_year_end: Cash at bank and in hand at the end of the previous financial year.
+        - net_assets_current_year_end: Total net assets (total funds) at the end of the current financial year.
+        - net_assets_previous_year_end: Total net assets (total funds) at the end of the previous financial year.
+        - net_income_current_year_end: Net income or expenditure (surplus or deficit) of the current financial year.
+        - net_income_previous_year_end: Net income or expenditure (surplus or deficit) of the previous financial year.
+
+        The parts about the identity of the charity are included as well: use them to identify the right values, for example to tell the current financial year from the previous one.
+      user: |-
+        Parts of the report:
+        {{user_message}}
+graph:
+  nodes:
+  - id: finances
+    model:
+      id: m
+      max_tokens: 8000
+      reasoning: 'off'
+    resources:
+      prompt: p_finances
+    message:
+      input:
+        user_message: true
+        utility: section_finances
+      output:
+        assistant_message: true
+        schema:
+          type: object
+          properties:
+            cash_in_hand_current_year_end:
+              type: string
+            cash_in_hand_previous_year_end:
+              type: string
+            net_assets_current_year_end:
+              type: string
+            net_assets_previous_year_end:
+              type: string
+            net_income_current_year_end:
+              type: string
+            net_income_previous_year_end:
+              type: string
+          required:
+          - cash_in_hand_current_year_end
+          - cash_in_hand_previous_year_end
+          - net_assets_current_year_end
+          - net_assets_previous_year_end
+          - net_income_current_year_end
+          - net_income_previous_year_end
+          additionalProperties: false
+  edges:
+  - start: finances

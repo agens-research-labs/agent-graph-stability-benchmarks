@@ -1,0 +1,38 @@
+== 1. the report of 5 December rebuilt with the script of today
+identical to report-threshold.md
+== 2. random order: first start, stopped with Ctrl+C after 20 seconds
+answers after the stop: 129; order.txt: shuffled at random, seed 1
+== resume without --random-order (must be refused)
+results/haiku-5.5-cloud-random/order.txt says the order of this run is "shuffled at random, seed 1": resume it with the same options
+== resume with the same options, after a last line cut by hand
+answers.jsonl: an incomplete last line (15 characters) taken away; its run is done again
+not completed, 1 runs left (some may be abandoned, see fails.csv). Run the same command again to retry those not abandoned; the report so far is in results/haiku-5.5-cloud-random/report.md
+== 3. answers and order
+answers 6659, different 6659, expected 6660, missing 1
+missing dc9d94bb ctx 1 rep 4: answers not valid 3 (abandoned at 3)
+failed attempts (answers not valid) 157, service errors 37
+position saved = position in the order rebuilt here: 6659 of 6659
+calls sorted by start time: largest distance from the shuffled position 1228 places
+10 calls of one text, distance in places between the first and the last: mean 5460, smallest 2327, of 6660 places
+== 4. report rebuilt with --report-only
+identical to the first
+== the new parts of the report of the simulation
+- Order of the calls: shuffled at random, seed 1.
+Precision threshold (README): the 95% CI of A minus B on all reports must lie within [-0.022, 0.022] bits. CI [-0.006, 0.002]: passed.
+Mean absolute difference per report, |A - B|: 0.016 bits on all reports (107), 0.017 on the reports with more than one text (102).
+## When the calls on one text ran
+
+Time between the first and the last of the 10 calls on the same text: mean 4.4 minutes, median 4.5, shortest 1.5; the whole run 5.9 minutes (660 texts).
+
+## Against the run in haiku-5.5-cloud
+
+The same texts and weights. A: this run (haiku-5.5-cloud-random). B: the earlier run (haiku-5.5-cloud). Reports complete in both: 107; with more than one text: 102.
+
+| Measure | Reports | A | B | A minus B | 95% CI | Reports A > B / A < B | p (signs) |
+|---|---|---|---|---|---|---|---|
+| own instability, current method | 107 | 0.129 | 0.133 | -0.005 | [-0.037, 0.026] | 63/39 | 0.0223 |
+| own instability, all inputs | 107 | 0.130 | 0.135 | -0.005 | [-0.031, 0.019] | 66/41 | 0.0199 |
+| current method minus all inputs | 107 | -0.002 | -0.002 | 0.000 | [-0.023, 0.022] | 59/41 | 0.0886 |
+| I(Y;X) | 102 | 0.278 | 0.252 | 0.025 | [-0.014, 0.063] | 63/39 | 0.0223 |
+| I(Y;X), answers shuffled | 102 | 0.031 | 0.060 | -0.030 | [-0.043, -0.017] | 41/61 | 0.0594 |
+

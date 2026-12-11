@@ -1,0 +1,101 @@
+graph_spec: '1.0'
+passport:
+  adl:
+    adl_spec: 0.3.0
+    name: realkie-split-test
+    description: The node split alone, with the new prompt of split
+    version: 1.0.0
+    data_classification:
+      sensitivity: public
+    permissions:
+      network:
+        allowed_hosts:
+        - localhost:11434
+observability:
+  level: info
+verbose:
+  level: 'off'
+models:
+- provider: ollama
+  model: gpt-oss:20b-cloud
+  host: http://localhost:11434
+  input:
+  - text
+  output:
+  - text
+  id: m
+utilities:
+- id: clean
+  transport: stdio
+  command: python3
+  args:
+  - utilities/clean.py
+  timeout: 30
+resources:
+  prompts:
+  - id: p_split
+    content:
+      system: |
+        You prepare the annual report and accounts of a charity registered in England and Wales for the extraction of information. The text was produced by OCR and may contain errors and a broken layout.
+
+        For each topic below, copy from the report only the lines that contain the information of that topic.
+
+        How to copy:
+        - A line is a line of the report as it appears in the text. Copy whole lines exactly as they are written: never join two lines, never copy part of a line, never rephrase or correct.
+        - Do not add any words of your own.
+        - Write the lines of a topic in the order in which they appear in the report, without repeating a line. The same line may be copied in more than one topic.
+        - Do not copy lines that only comment on or explain the information.
+        - Write an empty string for a topic when the report contains none of its information.
+
+        Which lines to copy:
+        - Copy each piece of information once, from the first place in the report where it is written. If that line does not say what the value is, also copy the nearest line above it that does (a label, a heading, or the column headings with the years).
+        - The list of the trustees and each address are copied whole: every line from the first to the last.
+        - A statement (the objectives and activities, the basis of preparation of the accounts) is copied whole: every line from the line after its heading to the line before the next heading.
+
+        Topics:
+        identity: the name of the charity; its charity registration number; its company number, if it is also a company; the end date of the financial year covered by the report; the name of the bank of the charity.
+        addresses: the address of the principal office of the charity; the address of the independent examiner or auditor.
+        people: the trustees with their roles (for example chair, treasurer or secretary); the name and the firm of the independent examiner or auditor and the date of their report; each donor and each employee named in the report.
+        finances: cash at bank and in hand, total net assets or total funds, and net income or expenditure (surplus or deficit), each for the current and the previous financial year. Take them from the first rows of the accounts that give them.
+        texts: the statement of the objectives and activities of the charity; the statement of the basis on which the accounts are prepared; the name of each fundraising or other event and of each project.
+      user: |-
+        Report:
+        {{user_message}}
+graph:
+  nodes:
+  - id: split
+    model:
+      id: m
+      temperature: 0.7
+      max_tokens: 12000
+      reasoning: low
+    resources:
+      prompt: p_split
+    message:
+      input:
+        user_message: true
+        utility: clean
+      output:
+        assistant_message: true
+        schema_prompt:
+          type: object
+          properties:
+            identity:
+              type: string
+            addresses:
+              type: string
+            people:
+              type: string
+            finances:
+              type: string
+            texts:
+              type: string
+          required:
+          - identity
+          - addresses
+          - people
+          - finances
+          - texts
+          additionalProperties: false
+  edges:
+  - start: split

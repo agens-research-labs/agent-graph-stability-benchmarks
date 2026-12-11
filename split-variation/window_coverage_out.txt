@@ -1,0 +1,23 @@
+Benchmark 3: coverage on the test partition with the same split rows, with and without windows.
+Coverage uses the published token-sequence criterion. An occurrence is a document × short field × repetition.
+Line counts include the identity section for people and finances and omit section headers.
+
+gemma4-31b-cloud | 107 complete documents | 10 repetitions per document
+Checks: all saved sections reconstructed exactly; 1584 covered pairs at the split_fixed reference, matching benchmark-3/empties_fixed_out.txt.
+Group | labelled pairs | covered occurrences without / with windows | gained / lost occurrences | pairs covered in all repetitions without / with windows | median lines without / with windows
+All | 1686 | 14493 (85.961%) / 15840 (93.950%) | 1347 / 0 | 1418 / 1567 | —
+identity | 378 | 3662 (96.878%) / 3685 (97.487%) | 23 / 0 | 364 / 367 | 4 / 5
+addresses | 502 | 4086 (81.394%) / 4888 (97.371%) | 802 / 0 | 397 / 488 | 6 / 24
+people | 404 | 3095 (76.609%) / 3374 (83.515%) | 279 / 0 | 299 / 328 | 16 / 49
+finances | 382 | 3528 (92.356%) / 3771 (98.717%) | 243 / 0 | 349 / 375 | 9 / 47
+texts | 20 | 122 (61.000%) / 122 (61.000%) | 0 / 0 | 9 / 9 | 15 / 15
+
+haiku-5.5-cloud | 108 complete documents | 10 repetitions per document
+Checks: all saved sections reconstructed exactly; 1593 covered pairs at the split_fixed reference, matching benchmark-3/empties_fixed_out.txt.
+Group | labelled pairs | covered occurrences without / with windows | gained / lost occurrences | pairs covered in all repetitions without / with windows | median lines without / with windows
+All | 1707 | 14759 (86.462%) / 15870 (92.970%) | 1111 / 0 | 1366 / 1527 | —
+identity | 382 | 3638 (95.236%) / 3641 (95.314%) | 3 / 0 | 347 / 349 | 5 / 5
+addresses | 508 | 4286 (84.370%) / 5027 (98.957%) | 741 / 0 | 387 / 497 | 6 / 30
+people | 409 | 3114 (76.137%) / 3312 (80.978%) | 198 / 0 | 281 / 302 | 20 / 37
+finances | 388 | 3607 (92.964%) / 3774 (97.268%) | 167 / 0 | 344 / 372 | 14 / 42
+texts | 20 | 114 (57.000%) / 116 (58.000%) | 2 / 0 | 7 / 7 | 26 / 27

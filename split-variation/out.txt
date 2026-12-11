@@ -1,0 +1,112 @@
+
+######## gemma4-31b-cloud: 107 reports complete in split, 107 in split_fixed
+
+A. Lines given by split, over the 10 repetitions (report x field x line)
+| Group | lines | stable (given in all 10) | unstable | unstable by class |
+|---|---|---|---|---|
+| identity | 427 | 95.1% | 4.9% | labelled 90.5%, other 4.8%, field not labelled 4.8% |
+| addresses | 628 | 89.6% | 10.4% | labelled 83.1%, same value 1.5%, other field 4.6%, other 3.1%, field not labelled 7.7% |
+| people | 1870 | 81.1% | 18.9% | labelled 41.1%, same value 4.5%, other field 2.3%, near 0.3%, other 8.5%, field not labelled 43.3% |
+| finances | 1563 | 62.9% | 37.1% | labelled 7.2%, same value 12.2%, years 16.2%, other field 3.8%, near 4.3%, other 19.7%, field not labelled 36.6% |
+| texts | 2598 | 63.8% | 36.2% | labelled 13.8%, same value 0.9%, other field 0.6%, near 8.3%, other 40.1%, field not labelled 36.3% |
+
+   stable lines by class:
+   identity: labelled 91.6%, same value 0.5%, near 0.2%, other 0.5%, field not labelled 7.1%
+   addresses: labelled 94.1%, other field 1.4%, field not labelled 4.4%
+   people: labelled 81.3%, same value 1.2%, other field 0.7%, near 0.9%, other 4.1%, field not labelled 11.8%
+   finances: labelled 31.2%, same value 2.7%, years 19.8%, other field 0.4%, near 3.4%, other 8.7%, field not labelled 33.7%
+   texts: labelled 43.0%, same value 0.7%, other field 1.2%, near 8.0%, other 30.2%, field not labelled 16.9%
+
+   repetitions in which split gives at least one line for the field (report x field):
+   identity: all 10 74.4%, none 25.6%, some 0.0%
+   addresses: all 10 81.3%, none 18.1%, some 0.6%
+   people: all 10 63.0%, none 32.8%, some 4.1%
+   finances: all 10 89.6%, none 7.8%, some 2.6%
+   texts: all 10 57.9%, none 36.4%, some 5.6%
+
+B. Lines received by each agent (report x section x line)
+   identity: received 538, stable 96.5%, unstable 19: given by split 15, only window 4
+   addresses: received 2263, stable 89.2%, unstable 245: given by split 36, only window 209
+   people: received 5863, stable 77.8%, unstable 1303: given by split 243, only window 1060
+   finances: received 4797, stable 79.2%, unstable 1000: given by split 119, only window 881
+   texts: received 2521, stable 65.5%, unstable 870: given by split 870, only window 0
+
+C. Labelled short fields: at least one labelled line in the full input, input text, entropy of the field
+| Group | at least one labelled line reaches the agent | full input text | pairs | entropy in split | entropy in split_fixed |
+|---|---|---|---|---|---|
+   at least one labelled line reaches the agent in all 10 repetitions: 1633 of 1686 labelled short fields (report x field)
+| identity | all 10 | same text | 335 | 0.018 | 0.014 |
+| identity | all 10 | text varies | 38 | 0.169 | 0.000 |
+| identity | none | same text | 2 | 0.000 | 0.000 |
+| identity | none | text varies | 2 | 0.000 | 0.000 |
+| identity | some | text varies | 1 | 0.000 | 0.794 |
+| addresses | all 10 | same text | 451 | 0.054 | 0.061 |
+| addresses | all 10 | text varies | 50 | 0.121 | 0.048 |
+| addresses | none | same text | 1 | 0.000 | 0.000 |
+| people | all 10 | same text | 149 | 0.060 | 0.048 |
+| people | all 10 | text varies | 236 | 0.171 | 0.110 |
+| people | none | same text | 3 | 0.000 | 0.000 |
+| people | none | text varies | 8 | 0.133 | 0.000 |
+| people | some | text varies | 8 | 0.617 | 0.099 |
+| finances | all 10 | same text | 177 | 0.026 | 0.026 |
+| finances | all 10 | text varies | 179 | 0.079 | 0.037 |
+| finances | none | same text | 6 | 0.000 | 0.000 |
+| finances | none | text varies | 7 | 0.489 | 0.000 |
+| finances | some | text varies | 13 | 0.203 | 0.000 |
+| texts | all 10 | text varies | 18 | 1.974 | 0.663 |
+| texts | some | text varies | 2 | 1.984 | 0.397 |
+
+######## haiku-5.5-cloud: 108 reports complete in split, 108 in split_fixed
+
+A. Lines given by split, over the 10 repetitions (report x field x line)
+| Group | lines | stable (given in all 10) | unstable | unstable by class |
+|---|---|---|---|---|
+| identity | 1476 | 32.3% | 67.7% | labelled 63.4%, same value 1.9%, other field 4.3%, near 12.4%, other 12.3%, field not labelled 5.7% |
+| addresses | 1179 | 45.9% | 54.1% | labelled 52.5%, same value 3.4%, other field 23.5%, near 3.9%, other 8.6%, field not labelled 8.0% |
+| people | 3209 | 47.0% | 53.0% | labelled 26.5%, same value 2.5%, other field 13.0%, near 6.9%, other 14.7%, field not labelled 36.4% |
+| finances | 4225 | 17.6% | 82.4% | labelled 3.3%, same value 11.8%, years 9.4%, other field 3.9%, near 4.9%, other 32.9%, field not labelled 33.7% |
+| texts | 11768 | 15.5% | 84.5% | labelled 2.6%, same value 0.5%, other field 4.3%, near 3.6%, other 59.9%, field not labelled 29.2% |
+
+   stable lines by class:
+   identity: labelled 83.6%, same value 0.6%, other field 1.0%, near 4.0%, other 2.9%, field not labelled 7.8%
+   addresses: labelled 92.4%, other field 1.7%, near 0.2%, field not labelled 5.7%
+   people: labelled 82.3%, same value 0.9%, other field 2.6%, near 1.9%, other 2.5%, field not labelled 9.8%
+   finances: labelled 40.3%, same value 12.4%, years 1.9%, other field 0.3%, near 4.0%, other 6.7%, field not labelled 34.4%
+   texts: labelled 43.1%, same value 0.3%, other field 1.1%, near 6.6%, other 29.9%, field not labelled 19.0%
+
+   repetitions in which split gives at least one line for the field (report x field):
+   identity: all 10 74.6%, none 24.4%, some 0.9%
+   addresses: all 10 78.5%, none 15.4%, some 6.0%
+   people: all 10 62.4%, none 24.1%, some 13.5%
+   finances: all 10 91.0%, none 3.9%, some 5.1%
+   texts: all 10 52.3%, none 28.7%, some 19.0%
+
+B. Lines received by each agent (report x section x line)
+   identity: received 1453, stable 32.8%, unstable 976: given by split 952, only window 24
+   addresses: received 4358, stable 59.6%, unstable 1759: given by split 305, only window 1454
+   people: received 5449, stable 50.7%, unstable 2686: given by split 1127, only window 1559
+   finances: received 6469, stable 36.9%, unstable 4082: given by split 1062, only window 3020
+   texts: received 10518, stable 17.9%, unstable 8637: given by split 8277, only window 360
+
+C. Labelled short fields: at least one labelled line in the full input, input text, entropy of the field
+| Group | at least one labelled line reaches the agent | full input text | pairs | entropy in split | entropy in split_fixed |
+|---|---|---|---|---|---|
+   at least one labelled line reaches the agent in all 10 repetitions: 1586 of 1707 labelled short fields (report x field)
+| identity | all 10 | same text | 84 | 0.000 | 0.000 |
+| identity | all 10 | text varies | 266 | 0.083 | 0.020 |
+| identity | none | same text | 1 | 0.000 | 0.000 |
+| identity | none | text varies | 6 | 0.491 | 0.391 |
+| identity | some | text varies | 25 | 0.700 | 0.000 |
+| addresses | all 10 | same text | 189 | 0.129 | 0.127 |
+| addresses | all 10 | text varies | 302 | 0.182 | 0.088 |
+| addresses | some | text varies | 17 | 0.863 | 0.221 |
+| people | all 10 | same text | 13 | 0.103 | 0.042 |
+| people | all 10 | text varies | 366 | 0.432 | 0.237 |
+| people | none | text varies | 10 | 0.532 | 0.280 |
+| people | some | text varies | 20 | 1.056 | 0.357 |
+| finances | all 10 | text varies | 355 | 0.132 | 0.044 |
+| finances | none | text varies | 8 | 0.300 | 0.199 |
+| finances | some | text varies | 25 | 0.351 | 0.084 |
+| texts | all 10 | text varies | 11 | 3.185 | 1.604 |
+| texts | none | text varies | 1 | 3.351 | 0.000 |
+| texts | some | text varies | 8 | 2.948 | 1.317 |

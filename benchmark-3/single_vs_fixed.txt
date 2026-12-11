@@ -1,0 +1,7 @@
+Results: results/run_2026-12-01_12-17-56
+Mean entropy of the 26 short fields. Difference = single minus split_fixed: positive when split_fixed is more stable. p: exact sign test over the samples, not corrected (one comparison per model).
+
+| Model | Samples | single | split_fixed | Difference | 95% CI | Samples more / less stable in split_fixed | p (signs) | Empty single | Empty split_fixed |
+|---|---|---|---|---|---|---|---|---|---|
+| gemma4-31b-cloud | 107 | 0.090 | 0.052 | 0.038 | [0.022, 0.056] | 58/37 | 0.0396 | 26.1% | 28.5% |
+| haiku-5.5-cloud | 108 | 0.166 | 0.123 | 0.044 | [0.021, 0.068] | 68/37 | 0.00322 | 27.1% | 29.6% |

@@ -1,0 +1,65 @@
+{
+  "current_model": 3,
+  "run": "results/run_2026-11-25_13-50-47",
+  "models": [
+    {
+      "id": "gpt-oss-20b-cloud",
+      "counter": 5395,
+      "processed": {
+        "count": 5394,
+        "path": [
+          "results/run_2026-11-25_13-50-47/benchmark_1/output/gpt-oss-20b-cloud/processed.csv",
+          "results/run_2026-11-25_13-50-47/benchmark_2/output/gpt-oss-20b-cloud/processed.csv"
+        ]
+      },
+      "fails": {
+        "count": 94,
+        "path": [
+          "results/run_2026-11-25_13-50-47/benchmark_1/output/gpt-oss-20b-cloud/fails.csv",
+          "results/run_2026-11-25_13-50-47/benchmark_2/output/gpt-oss-20b-cloud/fails.csv"
+        ]
+      },
+      "time": 18361.7
+    },
+    {
+      "id": "gemma4-31b-cloud",
+      "counter": 5400,
+      "processed": {
+        "count": 5400,
+        "path": [
+          "results/run_2026-11-25_13-50-47/benchmark_1/output/gemma4-31b-cloud/processed.csv",
+          "results/run_2026-11-25_13-50-47/benchmark_2/output/gemma4-31b-cloud/processed.csv"
+        ]
+      },
+      "fails": {
+        "count": 1,
+        "path": [
+          "results/run_2026-11-25_13-50-47/benchmark_1/output/gemma4-31b-cloud/fails.csv",
+          "results/run_2026-11-25_13-50-47/benchmark_2/output/gemma4-31b-cloud/fails.csv"
+        ]
+      },
+      "time": 5757.2
+    },
+    {
+      "id": "haiku-5.5-cloud",
+      "counter": 5400,
+      "processed": {
+        "count": 5400,
+        "path": [
+          "results/run_2026-11-25_13-50-47/benchmark_1/output/haiku-5.5-cloud/processed.csv",
+          "results/run_2026-11-25_13-50-47/benchmark_2/output/haiku-5.5-cloud/processed.csv"
+        ]
+      },
+      "fails": {
+        "count": 0,
+        "path": [
+          "results/run_2026-11-25_13-50-47/benchmark_1/output/haiku-5.5-cloud/fails.csv",
+          "results/run_2026-11-25_13-50-47/benchmark_2/output/haiku-5.5-cloud/fails.csv"
+        ]
+      },
+      "time": 8548.7
+    }
+  ],
+  "time": 32667.8,
+  "completed": true
+}

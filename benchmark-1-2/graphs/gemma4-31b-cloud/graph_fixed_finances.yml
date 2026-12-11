@@ -1,0 +1,84 @@
+# Written by run.py from benchmark_config.yml and fields.yml: change those, not this file.
+graph_spec: '1.0'
+passport:
+  adl:
+    adl_spec: 0.3.0
+    name: realkie-graph-fixed-finances
+    description: The node finances of graph alone, on a fixed answer of identity
+    version: 1.0.0
+    data_classification:
+      sensitivity: public
+    permissions:
+      network:
+        allowed_hosts:
+        - localhost:11434
+observability:
+  level: info
+verbose:
+  level: 'off'
+models:
+- provider: ollama
+  model: gemma4:31b-cloud
+  host: http://localhost:11434
+  input:
+  - text
+  output:
+  - text
+  id: m
+resources:
+  prompts:
+  - id: p_finances
+    content:
+      system: |-
+        You extract information from the annual report and accounts of a charity registered in England and Wales. The text was produced by OCR and may contain errors and a broken layout. Fill each field with the value as it is written in the report. Write an empty string when the report does not contain the field, and an empty list for a list field with no values.
+
+        Fields:
+        - cash_in_hand_current_year_end: Cash at bank and in hand at the end of the current financial year.
+        - cash_in_hand_previous_year_end: Cash at bank and in hand at the end of the previous financial year.
+        - net_assets_current_year_end: Total net assets (total funds) at the end of the current financial year.
+        - net_assets_previous_year_end: Total net assets (total funds) at the end of the previous financial year.
+        - net_income_current_year_end: Net income or expenditure (surplus or deficit) of the current financial year.
+        - net_income_previous_year_end: Net income or expenditure (surplus or deficit) of the previous financial year.
+
+        The name, the numbers and the financial year end of the charity have already been extracted from the same report: use them to identify the right values.
+      user: '{{user_message}}'
+graph:
+  nodes:
+  - id: finances
+    model:
+      id: m
+      temperature: 0.7
+      max_tokens: 8000
+      reasoning: 'off'
+    resources:
+      prompt: p_finances
+    message:
+      input:
+        user_message: true
+      output:
+        assistant_message: true
+        schema_prompt:
+          type: object
+          properties:
+            cash_in_hand_current_year_end:
+              type: string
+            cash_in_hand_previous_year_end:
+              type: string
+            net_assets_current_year_end:
+              type: string
+            net_assets_previous_year_end:
+              type: string
+            net_income_current_year_end:
+              type: string
+            net_income_previous_year_end:
+              type: string
+          required:
+          - cash_in_hand_current_year_end
+          - cash_in_hand_previous_year_end
+          - net_assets_current_year_end
+          - net_assets_previous_year_end
+          - net_income_current_year_end
+          - net_income_previous_year_end
+          additionalProperties: false
+  edges:
+  - start: finances

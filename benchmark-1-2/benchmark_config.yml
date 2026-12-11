@@ -1,0 +1,36 @@
+# Containment benchmark on RealKIE (annual reports of charities), run with a-graph by run.py.
+dataset:
+  path: data/test.csv          # test set of RealKIE charities (CC-BY-NC 4.0), as published
+  md5: 5e465b62a17740351321ba6270cf5fa6
+  total_samples: 108
+  columns:
+    - document_path            # the name of the file is the id of the sample
+    - text                     # the OCR text given to the graph
+    - labels
+
+repetitions: 10                # runs of every graph on every sample
+attempts: 3                    # attempts of a run that fails, after which the sample is left out
+parallel: 4                    # runs of a-graph at the same time
+timeout: 1800                  # seconds per run of a-graph: a graph makes several calls, each up to 10 minutes
+
+# model: the entry of the `models` section of a-graph (docs/models.md), without `id`.
+# node: the settings of the model on every node (docs/graph.md, graph.nodes[].model), without `id`.
+# schema: how the JSON of the answers is enforced: `schema` by the API, `schema_prompt` by a-graph.
+models:
+  - name: gpt-oss-20b-cloud
+    allowed_hosts: ["localhost:11434"]
+    model: { provider: ollama, model: "gpt-oss:20b-cloud", host: "http://localhost:11434", input: [text], output: [text] }
+    node: { temperature: 0.7, max_tokens: 12000, reasoning: low }   # gpt-oss cannot turn reasoning off
+    schema: schema_prompt      # the cloud models of Ollama ignore the schema of the API
+
+  - name: gemma4-31b-cloud
+    allowed_hosts: ["localhost:11434"]
+    model: { provider: ollama, model: "gemma4:31b-cloud", host: "http://localhost:11434", input: [text], output: [text] }
+    node: { temperature: 0.7, max_tokens: 8000, reasoning: "off" }
+    schema: schema_prompt
+
+  - name: haiku-5.5-cloud
+    allowed_hosts: ["api.anthropic.com"]
+    model: { provider: anthropic, model: claude-haiku-5-5, api_key: { env: ANTHROPIC_API_KEY }, input: [text], output: [text] }
+    node: { max_tokens: 8000, reasoning: "off" }   # no temperature: the Anthropic API no longer accepts the parameter
+    schema: schema

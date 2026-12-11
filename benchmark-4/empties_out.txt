@@ -1,0 +1,32 @@
+
+===== gemma4-31b-cloud
+--- single vs rules
+class       pairs | empty single empty graph | H single  H graph
+covered      1577 |         1.6%        3.3% |    0.059    0.043
+missed        130 |         2.4%       46.1% |    0.230    0.077
+unlabelled   1101 |        63.5%       74.3% |    0.115    0.050
+share of the difference single minus graph, summed over all pairs: covered 21.2%, missed 17.1%, unlabelled 61.7%
+covered only, per sample: samples 106  single 0.062  graph 0.042  diff 0.020 [0.002, 0.040]  more/less stable 40/29  p signs 0.228
+--- single vs rules_people3
+class       pairs | empty single empty graph | H single  H graph
+covered      1568 |         1.5%        3.0% |    0.059    0.047
+missed        139 |         2.9%       47.1% |    0.215    0.086
+unlabelled   1101 |        63.5%       74.7% |    0.115    0.054
+share of the difference single minus graph, summed over all pairs: covered 18.4%, missed 17.2%, unlabelled 64.4%
+covered only, per sample: samples 106  single 0.062  graph 0.049  diff 0.013 [-0.007, 0.035]  more/less stable 34/31  p signs 0.804
+
+===== haiku-5.5-cloud
+--- single vs rules
+class       pairs | empty single empty graph | H single  H graph
+covered      1577 |         1.8%        3.4% |    0.107    0.101
+missed        130 |         5.6%       43.8% |    0.436    0.309
+unlabelled   1101 |        66.0%       74.6% |    0.233    0.193
+share of the difference single minus graph, summed over all pairs: covered 13.7%, missed 23.6%, unlabelled 62.6%
+covered only, per sample: samples 106  single 0.105  graph 0.102  diff 0.003 [-0.021, 0.026]  more/less stable 51/42  p signs 0.407
+--- single vs rules_people3
+class       pairs | empty single empty graph | H single  H graph
+covered      1568 |         1.8%        2.8% |    0.104    0.096
+missed        139 |         6.2%       41.4% |    0.443    0.314
+unlabelled   1101 |        66.0%       71.6% |    0.233    0.229
+share of the difference single minus graph, summed over all pairs: covered 37.4%, missed 50.0%, unlabelled 12.6%
+covered only, per sample: samples 106  single 0.103  graph 0.099  diff 0.004 [-0.017, 0.026]  more/less stable 44/38  p signs 0.581

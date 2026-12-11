@@ -1,0 +1,164 @@
+graph_spec: '1.0'
+passport:
+  adl:
+    adl_spec: 0.3.0
+    name: realkie-split-test
+    description: The node split alone, with the new prompt of split
+    version: 1.0.0
+    data_classification:
+      sensitivity: public
+    permissions:
+      network:
+        allowed_hosts:
+        - localhost:11434
+observability:
+  level: info
+verbose:
+  level: 'off'
+models:
+- provider: ollama
+  model: gemma4:31b-cloud
+  host: http://localhost:11434
+  input:
+  - text
+  output:
+  - text
+  id: m
+utilities:
+- id: clean
+  transport: stdio
+  command: python3
+  args:
+  - utilities/clean.py
+  timeout: 30
+resources:
+  prompts:
+  - id: p_split
+    content:
+      system: |
+        You prepare the annual report and accounts of a charity registered in England and Wales for the extraction of 28 fields. The text was produced by OCR and may contain errors and a broken layout. Every line of the report begins with its number in square brackets.
+
+        The answer has one entry for each of the 28 fields listed below: the list of the numbers of the lines of the report that contain its value.
+
+        Rules:
+        - Give the number of every line that contains the value of the field, also when the value appears in several lines.
+        - For charity_name, charity_registered_number, company_number and year_ended, give only the number of the first line of the report that contains the value.
+        - When a value runs over several lines, give the numbers of all of them. For objectives_and_activities and accounting_basis, the value is the whole statement.
+        - For the six fields of cash, net assets and net income, also give the number of the line with the years at the head of the columns of each row given.
+        - A line can be given for more than one field.
+        - Give an empty list for a field whose value is not in the report.
+
+        Fields:
+        - charity_name: The name of the charity.
+        - charity_registered_number: The registration number of the charity with the Charity Commission.
+        - company_number: The company registration number, if the charity is also a registered company.
+        - year_ended: The end date of the financial year covered by the report.
+        - bank_name: The name of the bank of the charity.
+        - principal_office_street_address: The street address of the principal office of the charity.
+        - principal_office_city: The town or city of the principal office of the charity.
+        - principal_office_postal_code: The postcode of the principal office of the charity.
+        - independent_examiner_street_address: The street address of the independent examiner (or auditor) of the accounts.
+        - independent_examiner_city: The town or city of the independent examiner (or auditor) of the accounts.
+        - independent_examiner_postal_code: The postcode of the independent examiner (or auditor) of the accounts.
+        - trustee_name (list): The names of the trustees.
+        - trustee_title (list): The roles held by the trustees, for example chair, treasurer or secretary.
+        - independent_examiner_name: The name of the independent examiner (or auditor) of the accounts.
+        - independent_examiner_company: The firm of the independent examiner (or auditor).
+        - examination_date: The date of the report of the independent examiner (or auditor).
+        - named_donor (list): The donors named in the report.
+        - named_employee (list): The employees named in the report.
+        - cash_in_hand_current_year_end: Cash at bank and in hand at the end of the current financial year.
+        - cash_in_hand_previous_year_end: Cash at bank and in hand at the end of the previous financial year.
+        - net_assets_current_year_end: Total net assets (total funds) at the end of the current financial year.
+        - net_assets_previous_year_end: Total net assets (total funds) at the end of the previous financial year.
+        - net_income_current_year_end: Net income or expenditure (surplus or deficit) of the current financial year.
+        - net_income_previous_year_end: Net income or expenditure (surplus or deficit) of the previous financial year.
+        - objectives_and_activities: The statement of the objectives and activities of the charity, copied from the report.
+        - accounting_basis: The statement of the basis on which the accounts are prepared, copied from the report.
+        - event_name (list): The names of fundraising or other events.
+        - project_name (list): The names of projects.
+      user: |-
+        Report:
+        {{user_message}}
+graph:
+  nodes:
+  - id: split
+    model:
+      id: m
+      temperature: 0.7
+      max_tokens: 8000
+      reasoning: 'off'
+    resources:
+      prompt: p_split
+    message:
+      input:
+        user_message: true
+        utility: clean
+      output:
+        assistant_message: true
+        schema_prompt:
+          type: object
+          properties:
+            charity_name: &id001
+              type: array
+              items:
+                type: integer
+            charity_registered_number: *id001
+            company_number: *id001
+            year_ended: *id001
+            bank_name: *id001
+            principal_office_street_address: *id001
+            principal_office_city: *id001
+            principal_office_postal_code: *id001
+            independent_examiner_street_address: *id001
+            independent_examiner_city: *id001
+            independent_examiner_postal_code: *id001
+            trustee_name: *id001
+            trustee_title: *id001
+            independent_examiner_name: *id001
+            independent_examiner_company: *id001
+            examination_date: *id001
+            named_donor: *id001
+            named_employee: *id001
+            cash_in_hand_current_year_end: *id001
+            cash_in_hand_previous_year_end: *id001
+            net_assets_current_year_end: *id001
+            net_assets_previous_year_end: *id001
+            net_income_current_year_end: *id001
+            net_income_previous_year_end: *id001
+            objectives_and_activities: *id001
+            accounting_basis: *id001
+            event_name: *id001
+            project_name: *id001
+          required:
+          - charity_name
+          - charity_registered_number
+          - company_number
+          - year_ended
+          - bank_name
+          - principal_office_street_address
+          - principal_office_city
+          - principal_office_postal_code
+          - independent_examiner_street_address
+          - independent_examiner_city
+          - independent_examiner_postal_code
+          - trustee_name
+          - trustee_title
+          - independent_examiner_name
+          - independent_examiner_company
+          - examination_date
+          - named_donor
+          - named_employee
+          - cash_in_hand_current_year_end
+          - cash_in_hand_previous_year_end
+          - net_assets_current_year_end
+          - net_assets_previous_year_end
+          - net_income_current_year_end
+          - net_income_previous_year_end
+          - objectives_and_activities
+          - accounting_basis
+          - event_name
+          - project_name
+          additionalProperties: false
+  edges:
+  - start: split

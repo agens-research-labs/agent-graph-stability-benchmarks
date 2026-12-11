@@ -1,0 +1,75 @@
+== benchmarks 1 and 2: benchmark-1-2/results/run_2026-11-25_13-50-47/kept (a-graph 0.14.0)
+   identical byte for byte: 36
+   identical after documented path and description edits: 0
+   different or missing: 0
+== benchmark 3: benchmark-3/results/run_2026-12-01_12-17-56/kept (a-graph 0.14.0)
+   identical byte for byte: 11
+   identical after documented path and description edits: 16
+      benchmark-3/graphs/gemma4-31b-cloud/single.yml
+      benchmark-3/graphs/gemma4-31b-cloud/split.yml
+      benchmark-3/graphs/gemma4-31b-cloud/split_fixed_addresses.yml
+      benchmark-3/graphs/gemma4-31b-cloud/split_fixed_finances.yml
+      benchmark-3/graphs/gemma4-31b-cloud/split_fixed_identity.yml
+      benchmark-3/graphs/gemma4-31b-cloud/split_fixed_people.yml
+      benchmark-3/graphs/gemma4-31b-cloud/split_fixed_texts.yml
+      benchmark-3/graphs/haiku-5.5-cloud/single.yml
+      benchmark-3/graphs/haiku-5.5-cloud/split.yml
+      benchmark-3/graphs/haiku-5.5-cloud/split_fixed_addresses.yml
+      benchmark-3/graphs/haiku-5.5-cloud/split_fixed_finances.yml
+      benchmark-3/graphs/haiku-5.5-cloud/split_fixed_identity.yml
+      benchmark-3/graphs/haiku-5.5-cloud/split_fixed_people.yml
+      benchmark-3/graphs/haiku-5.5-cloud/split_fixed_texts.yml
+      benchmark-3/run_v4.py
+      split-prompt-test/test_split.py
+   different or missing: 0
+== benchmark 4: benchmark-4/results/run_2026-12-04_14-18-03/kept (a-graph 0.14.0)
+   identical byte for byte: 6
+   identical after documented path and description edits: 10
+      benchmark-4/graphs/gemma4-31b-cloud/rules.yml
+      benchmark-4/graphs/gemma4-31b-cloud/rules_people3.yml
+      benchmark-4/graphs/gemma4-31b-cloud/single.yml
+      benchmark-4/graphs/haiku-5.5-cloud/rules.yml
+      benchmark-4/graphs/haiku-5.5-cloud/rules_people3.yml
+      benchmark-4/graphs/haiku-5.5-cloud/single.yml
+      benchmark-4/run_rules.py
+      benchmark-4/sources/rules.yml
+      benchmark-4/sources/rules_people3.yml
+      benchmark-4/utilities/rules.py
+   different or missing: 0
+== multi-input test: multi-input-test/results/haiku-5.5-cloud/kept (a-graph 0.14.0)
+   identical byte for byte: 4
+   identical after documented path and description edits: 1
+      multi-input-test/graphs/haiku-5.5-cloud/people.yml
+   different or missing: 1
+      multi-input-test/run_multi.py
+== multi-input test, random order: multi-input-test/results/haiku-5.5-cloud-random/kept (a-graph 0.14.0)
+   identical byte for byte: 4
+   identical after documented path and description edits: 1
+      multi-input-test/graphs/haiku-5.5-cloud/people.yml
+   different or missing: 1
+      multi-input-test/run_multi.py
+== multi-input test, gemma: multi-input-test/results/gemma4-31b-cloud-random/kept (a-graph 0.14.0)
+   identical byte for byte: 4
+   identical after documented path and description edits: 2
+      multi-input-test/graphs/gemma4-31b-cloud/people.yml
+      multi-input-test/graphs/haiku-5.5-cloud/people.yml
+   different or missing: 1
+      multi-input-test/run_multi.py
+== multi-input test, finances: multi-input-test/results/haiku-5.5-cloud-finances-random/kept (a-graph 0.14.0)
+   identical byte for byte: 4
+   identical after documented path and description edits: 3
+      multi-input-test/graphs/gemma4-31b-cloud/people.yml
+      multi-input-test/graphs/haiku-5.5-cloud/finances.yml
+      multi-input-test/graphs/haiku-5.5-cloud/people.yml
+   different or missing: 1
+      multi-input-test/run_multi.py
+== benchmark 4 on val, gemma: benchmark-4-val/results/gemma4-31b-cloud/kept (a-graph 0.14.0)
+   identical byte for byte: 0
+   identical after documented path and description edits: 0
+   different or missing: 1
+      benchmark-4-val/run_val_rules.py
+== benchmark 4 on val, Haiku: benchmark-4-val/results/haiku-5.5-cloud/kept (a-graph 0.14.0)
+   identical byte for byte: 0
+   identical after documented path and description edits: 0
+   different or missing: 1
+      benchmark-4-val/run_val_rules.py

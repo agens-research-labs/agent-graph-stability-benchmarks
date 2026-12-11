@@ -1,0 +1,36 @@
+== 1. start, then Ctrl+C after 20 s
+== gemma4-31b-cloud: 2160 runs to do of 2160
+stopped: run it again to resume
+== 2. resume, then kill -9 after 20 s, and a half line at the end of answers.jsonl
+== gemma4-31b-cloud: 2031 runs to do of 2160
+== 3. resume to the end
+answers.jsonl: an incomplete last line (15 characters) taken away; its run is done again
+== gemma4-31b-cloud: 1700 runs to do of 2160
+2160 lines, 2160 different (report, configuration, repetition), 108 reports, configurations {'single': 1080, 'rules': 1080}, lines written twice 0
+pairs whose two runs are next to each other in the order: 1080 of 1080
+lines in fails.csv (header included): 53
+== 4. --report-only twice
+report.md identical
+- Runs saved: single 1080/1080, rules 1080/1080. Reports with all 10 repetitions valid in both configurations: 108/108.
+- Failed attempts: rules model 16, rules service 4, single model 21, single service 11.
+- Tokens from the log of a-graph (Ollama does not count the input tokens in its cache, so the cost is a lower bound): single 110,100 in, 11,010 out, 0.02 $; rules 657,600 in, 65,760 out, 0.12 $; in all 0.14 $.
+- Time: first run started 10 Dec 2026 10:39, last 10:43. Between the starts of the two runs of a pair (report, repetition): median 0 s, mean 0 s, largest 30 s (1080 pairs).
+| Mean entropy of the 26 short fields | 108 | 1.762 | 1.768 | -0.007 | [-0.019, 0.005] | 53/55 | 0.923 | 1 | 0.089 | 0.048 | 0.041 [0.025, 0.057] |
+| single | 108 | 33.6% | 34.2% | 25.9% | 38.3% |
+| rules | 108 | 33.4% | 33.3% | 33.2% | 40.7% |
+- Entropy of the 26 short fields lower in graph A: no (single 1.762, A 1.768, difference -0.007, 95% CI [-0.019, 0.005]; test 0.041 [0.025, 0.057]).
+- Empty values of the 26 short fields higher in graph A: no (single 33.6%, A 33.4%; test 25.9% and 33.2%).
+== 5. a resume with the script changed is refused
+these differ from those of the run in progress, kept in results/gemma4-31b-cloud/kept: ['run_val_rules.py']
+== 6. the credit runs out: everything stops at the first failure
+0/2160 runs, 2160 left, about -; failed attempts 1 | 7f960a54 single rep 3: fatal: exit 3: [execution] node(x) (model_failed): model `m` (anthropic): the provider answered 400 (invalid_request_error)
+0/2160 runs, 2160 left, about -; failed attempts 2 | 7f960a54 rules rep 3: fatal: exit 3: [execution] node(x) (model_failed): model `m` (anthropic): the provider answered 400 (invalid_request_error)
+0/2160 runs, 2160 left, about -; failed attempts 3 | 1c0955be single rep 3: fatal: exit 3: [execution] node(x) (model_failed): model `m` (anthropic): the provider answered 400 (invalid_request_error)
+0/2160 runs, 2160 left, about -; failed attempts 4 | 1c0955be rules rep 3: fatal: exit 3: [execution] node(x) (model_failed): model `m` (anthropic): the provider answered 400 (invalid_request_error)
+stopped: a fatal error or an outage of the service, see fails.csv
+failed attempts: 4, answers saved: 0
+== 7. the service is down: everything stops after the errors in a row of run.py
+0/2160 runs, 2160 left, about -; failed attempts 15 | 7f960a54 rules rep 3: outage: exit 3: [execution] node(x) (model_failed): model `m` (ollama): the provider answered 503
+0/2160 runs, 2160 left, about -; failed attempts 16 | 1c0955be rules rep 3: outage: exit 3: [execution] node(x) (model_failed): model `m` (ollama): the provider answered 503
+stopped: a fatal error or an outage of the service, see fails.csv
+failed attempts: 16, answers saved: 0

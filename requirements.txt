@@ -1,0 +1,4 @@
+# Python 3.12 (tested with 3.12.3). All other modules are from the standard library.
+# The a-graph executable (0.14.0) is installed separately and must be in the PATH.
+# Only for the figures (figures/genera_grafici.py): matplotlib (tested with 3.11.2), installed separately.
+PyYAML==6.0.1

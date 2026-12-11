@@ -1,0 +1,29 @@
+__pycache__/
+*.pyc
+.run.lock
+
+# made by bench.py: the saved results of the paper (from paper_results.tar.xz) and the copies where tests run
+/paper_results/
+/paper_results.partial/
+/runs/
+/figures/output/
+*.partial
+
+# the saved results and the data are published in paper_results.tar.xz (bench.py pack), not as files in clear
+/benchmark-1-2/data/
+/benchmark-1-2/results/
+/benchmark-3/results/
+/benchmark-4/results/
+/benchmark-4-val/results/
+/classifier-pilot/results/
+/classifier-pilot/results-clef/
+/classifier-pilot/results-short/
+/context-test/results/
+/context-test/results-2/
+/context-test/results-medium/
+/multi-input-test/results/
+/rules-unseen/data/
+/split-graph-test/results/
+/split-line-test/results/
+/split-prompt-test/results/
+/val-windows/results/

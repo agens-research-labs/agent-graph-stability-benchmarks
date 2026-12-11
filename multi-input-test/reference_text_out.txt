@@ -1,0 +1,122 @@
+# The text of reference (README, "The text of reference"). Threshold ±0.022 bits on all reports.
+
+## gemma4-31b-cloud-random, agent people
+
+Reports complete: 107; with more than one text: 64; repetition of split_fixed: [1].
+
+Control: with repetition 1 the two rows of report.md are given again, and the fast interval equals run.bootstrap: passed.
+
+### Every repetition of the graph as reference (the same for every report)
+
+| Reference | Current, all | All inputs, all | Current − all inputs, all reports | 95% CI | Above / below | p (signs) | Within ±0.022 | Mean abs | Current − all inputs, more than one text | 95% CI | Mean abs |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| repetition 1 (split_fixed) | 0.059 | 0.068 | -0.009 | [-0.018, 0.000] | 22/22 | 1 | yes | 0.022 | -0.014 | [-0.031, 0.001] | 0.037 |
+| repetition 2 | 0.068 | 0.068 | 0.000 | [-0.008, 0.010] | 22/22 | 1 | yes | 0.021 | 0.001 | [-0.014, 0.017] | 0.035 |
+| repetition 3 | 0.067 | 0.068 | -0.001 | [-0.009, 0.008] | 26/18 | 0.291 | yes | 0.020 | -0.002 | [-0.016, 0.012] | 0.033 |
+| repetition 4 | 0.072 | 0.068 | 0.004 | [-0.002, 0.010] | 29/15 | 0.0488 | yes | 0.017 | 0.007 | [-0.003, 0.018] | 0.028 |
+| repetition 5 | 0.064 | 0.068 | -0.004 | [-0.013, 0.004] | 25/19 | 0.451 | yes | 0.019 | -0.007 | [-0.021, 0.006] | 0.032 |
+| repetition 6 | 0.071 | 0.068 | 0.003 | [-0.004, 0.011] | 29/15 | 0.0488 | yes | 0.019 | 0.006 | [-0.007, 0.018] | 0.031 |
+| repetition 7 | 0.070 | 0.068 | 0.003 | [-0.004, 0.011] | 26/18 | 0.291 | yes | 0.017 | 0.004 | [-0.007, 0.018] | 0.029 |
+| repetition 8 | 0.071 | 0.068 | 0.004 | [-0.005, 0.012] | 26/18 | 0.291 | yes | 0.020 | 0.006 | [-0.008, 0.020] | 0.034 |
+| repetition 9 | 0.074 | 0.068 | 0.006 | [-0.003, 0.015] | 29/15 | 0.0488 | yes | 0.022 | 0.010 | [-0.005, 0.025] | 0.037 |
+| repetition 10 | 0.061 | 0.068 | -0.007 | [-0.015, 0.000] | 20/24 | 0.652 | yes | 0.020 | -0.011 | [-0.025, 0.001] | 0.033 |
+
+Mean of the ten differences: -0.000 (all reports), -0.000 (more than one text); zero by construction.
+
+### A repetition at random for every report (1000 draws, seed 20261210)
+
+| Reports | Mean difference: min | 2.5% | 50% | 97.5% | max | Draws with the CI within ±0.022 |
+|---|---|---|---|---|---|---|
+| all reports | -0.012 | -0.008 | 0.000 | 0.009 | 0.014 | 995/1000 (99.5%) |
+| reports with more than one text | -0.020 | -0.014 | 0.000 | 0.014 | 0.023 | 720/1000 (72.0%) |
+
+## haiku-5.5-cloud, agent people
+
+Reports complete: 108; with more than one text: 103; repetition of split_fixed: [1].
+
+Control: with repetition 1 the two rows of report.md are given again, and the fast interval equals run.bootstrap: passed.
+
+### Every repetition of the graph as reference (the same for every report)
+
+| Reference | Current, all | All inputs, all | Current − all inputs, all reports | 95% CI | Above / below | p (signs) | Within ±0.022 | Mean abs | Current − all inputs, more than one text | 95% CI | Mean abs |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| repetition 1 (split_fixed) | 0.132 | 0.135 | -0.003 | [-0.024, 0.019] | 32/58 | 0.00805 | NO | 0.075 | -0.003 | [-0.025, 0.020] | 0.079 |
+| repetition 2 | 0.123 | 0.135 | -0.012 | [-0.034, 0.009] | 37/53 | 0.113 | NO | 0.078 | -0.012 | [-0.036, 0.010] | 0.082 |
+| repetition 3 | 0.150 | 0.135 | 0.014 | [-0.010, 0.039] | 40/50 | 0.343 | NO | 0.093 | 0.015 | [-0.011, 0.041] | 0.097 |
+| repetition 4 | 0.132 | 0.135 | -0.003 | [-0.026, 0.021] | 36/54 | 0.0725 | NO | 0.078 | -0.003 | [-0.027, 0.021] | 0.082 |
+| repetition 5 | 0.146 | 0.135 | 0.011 | [-0.015, 0.036] | 43/47 | 0.752 | NO | 0.084 | 0.011 | [-0.015, 0.038] | 0.088 |
+| repetition 6 | 0.123 | 0.135 | -0.012 | [-0.033, 0.010] | 35/55 | 0.0446 | NO | 0.073 | -0.013 | [-0.035, 0.010] | 0.076 |
+| repetition 7 | 0.136 | 0.135 | 0.001 | [-0.021, 0.024] | 35/55 | 0.0446 | NO | 0.080 | 0.001 | [-0.022, 0.028] | 0.084 |
+| repetition 8 | 0.141 | 0.135 | 0.006 | [-0.016, 0.028] | 40/50 | 0.343 | NO | 0.083 | 0.006 | [-0.017, 0.030] | 0.087 |
+| repetition 9 | 0.139 | 0.135 | 0.004 | [-0.017, 0.025] | 37/53 | 0.113 | NO | 0.077 | 0.004 | [-0.019, 0.027] | 0.081 |
+| repetition 10 | 0.130 | 0.135 | -0.005 | [-0.026, 0.016] | 35/55 | 0.0446 | NO | 0.070 | -0.006 | [-0.027, 0.018] | 0.073 |
+
+Mean of the ten differences: -0.000 (all reports), -0.000 (more than one text); zero by construction.
+
+### A repetition at random for every report (1000 draws, seed 20261210)
+
+| Reports | Mean difference: min | 2.5% | 50% | 97.5% | max | Draws with the CI within ±0.022 |
+|---|---|---|---|---|---|---|
+| all reports | -0.036 | -0.023 | -0.001 | 0.022 | 0.031 | 38/1000 (3.8%) |
+| reports with more than one text | -0.038 | -0.024 | -0.001 | 0.024 | 0.032 | 17/1000 (1.7%) |
+
+## haiku-5.5-cloud-random, agent people
+
+Reports complete: 108; with more than one text: 103; repetition of split_fixed: [1].
+
+Control: with repetition 1 the two rows of report.md are given again, and the fast interval equals run.bootstrap: passed.
+
+### Every repetition of the graph as reference (the same for every report)
+
+| Reference | Current, all | All inputs, all | Current − all inputs, all reports | 95% CI | Above / below | p (signs) | Within ±0.022 | Mean abs | Current − all inputs, more than one text | 95% CI | Mean abs |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| repetition 1 (split_fixed) | 0.154 | 0.150 | 0.003 | [-0.019, 0.028] | 43/46 | 0.832 | NO | 0.078 | 0.004 | [-0.020, 0.029] | 0.082 |
+| repetition 2 | 0.143 | 0.150 | -0.007 | [-0.032, 0.018] | 38/51 | 0.203 | NO | 0.081 | -0.007 | [-0.034, 0.019] | 0.085 |
+| repetition 3 | 0.147 | 0.150 | -0.003 | [-0.025, 0.018] | 38/51 | 0.203 | NO | 0.080 | -0.004 | [-0.027, 0.019] | 0.084 |
+| repetition 4 | 0.145 | 0.150 | -0.005 | [-0.029, 0.020] | 34/55 | 0.0334 | NO | 0.087 | -0.005 | [-0.031, 0.021] | 0.091 |
+| repetition 5 | 0.157 | 0.150 | 0.007 | [-0.019, 0.033] | 47/42 | 0.672 | NO | 0.089 | 0.007 | [-0.019, 0.034] | 0.094 |
+| repetition 6 | 0.141 | 0.150 | -0.009 | [-0.029, 0.012] | 38/51 | 0.203 | NO | 0.070 | -0.010 | [-0.031, 0.012] | 0.074 |
+| repetition 7 | 0.167 | 0.150 | 0.017 | [-0.010, 0.048] | 40/49 | 0.397 | NO | 0.092 | 0.018 | [-0.012, 0.052] | 0.097 |
+| repetition 8 | 0.150 | 0.150 | 0.000 | [-0.026, 0.026] | 36/53 | 0.0893 | NO | 0.092 | 0.000 | [-0.028, 0.029] | 0.096 |
+| repetition 9 | 0.155 | 0.150 | 0.005 | [-0.017, 0.028] | 40/49 | 0.397 | NO | 0.080 | 0.005 | [-0.018, 0.030] | 0.084 |
+| repetition 10 | 0.142 | 0.150 | -0.008 | [-0.029, 0.013] | 45/44 | 1 | NO | 0.073 | -0.009 | [-0.031, 0.013] | 0.076 |
+
+Mean of the ten differences: -0.000 (all reports), -0.000 (more than one text); zero by construction.
+
+### A repetition at random for every report (1000 draws, seed 20261210)
+
+| Reports | Mean difference: min | 2.5% | 50% | 97.5% | max | Draws with the CI within ±0.022 |
+|---|---|---|---|---|---|---|
+| all reports | -0.037 | -0.023 | 0.000 | 0.025 | 0.060 | 10/1000 (1.0%) |
+| reports with more than one text | -0.039 | -0.025 | 0.000 | 0.026 | 0.062 | 5/1000 (0.5%) |
+
+## haiku-5.5-cloud-finances-random, agent finances
+
+Reports complete: 108; with more than one text: 107; repetition of split_fixed: [1].
+
+Control: with repetition 1 the two rows of report.md are given again, and the fast interval equals run.bootstrap: passed.
+
+### Every repetition of the graph as reference (the same for every report)
+
+| Reference | Current, all | All inputs, all | Current − all inputs, all reports | 95% CI | Above / below | p (signs) | Within ±0.022 | Mean abs | Current − all inputs, more than one text | 95% CI | Mean abs |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| repetition 1 (split_fixed) | 0.064 | 0.074 | -0.011 | [-0.034, 0.015] | 14/43 | 0.000154 | NO | 0.066 | -0.011 | [-0.034, 0.015] | 0.067 |
+| repetition 2 | 0.079 | 0.074 | 0.005 | [-0.018, 0.025] | 25/32 | 0.427 | NO | 0.061 | 0.005 | [-0.018, 0.026] | 0.062 |
+| repetition 3 | 0.081 | 0.074 | 0.007 | [-0.013, 0.028] | 20/37 | 0.0331 | NO | 0.058 | 0.007 | [-0.013, 0.028] | 0.059 |
+| repetition 4 | 0.069 | 0.074 | -0.006 | [-0.027, 0.016] | 17/40 | 0.0032 | NO | 0.060 | -0.006 | [-0.027, 0.016] | 0.061 |
+| repetition 5 | 0.074 | 0.074 | -0.000 | [-0.021, 0.023] | 17/40 | 0.0032 | NO | 0.065 | -0.000 | [-0.022, 0.023] | 0.066 |
+| repetition 6 | 0.076 | 0.074 | 0.001 | [-0.026, 0.035] | 16/41 | 0.00126 | NO | 0.065 | 0.001 | [-0.026, 0.037] | 0.066 |
+| repetition 7 | 0.087 | 0.074 | 0.013 | [-0.007, 0.036] | 25/32 | 0.427 | NO | 0.057 | 0.013 | [-0.007, 0.036] | 0.057 |
+| repetition 8 | 0.073 | 0.074 | -0.002 | [-0.025, 0.023] | 19/38 | 0.0163 | NO | 0.069 | -0.002 | [-0.025, 0.023] | 0.069 |
+| repetition 9 | 0.070 | 0.074 | -0.004 | [-0.022, 0.015] | 17/40 | 0.0032 | NO | 0.054 | -0.004 | [-0.022, 0.015] | 0.055 |
+| repetition 10 | 0.071 | 0.074 | -0.003 | [-0.026, 0.020] | 19/38 | 0.0163 | NO | 0.065 | -0.003 | [-0.026, 0.021] | 0.066 |
+
+Mean of the ten differences: -0.000 (all reports), -0.000 (more than one text); zero by construction.
+
+### A repetition at random for every report (1000 draws, seed 20261210)
+
+| Reports | Mean difference: min | 2.5% | 50% | 97.5% | max | Draws with the CI within ±0.022 |
+|---|---|---|---|---|---|---|
+| all reports | -0.035 | -0.021 | -0.002 | 0.024 | 0.036 | 77/1000 (7.7%) |
+| reports with more than one text | -0.035 | -0.021 | -0.002 | 0.025 | 0.037 | 69/1000 (6.9%) |
+

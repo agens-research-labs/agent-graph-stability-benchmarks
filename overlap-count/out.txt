@@ -1,0 +1,45 @@
+== 1. Single node (run of 4 December 2026), 26 short fields
+gemma4-31b-cloud   report x field 2808; identical in all 10 repetitions 92.1%; the 10% of pairs with the highest entropy carry 100% of the total
+haiku-5.5-cloud    report x field 2808; identical in all 10 repetitions 85.9%; the 10% of pairs with the highest entropy carry 87% of the total
+
+== 2. Graph rules: covered pairs with a value of the same kind of another agent's field, on removable lines
+  charity_name                   15 of  101 covered
+  year_ended                      1 of  102 covered
+  bank_name                       4 of   49 covered
+  trustee_name                    0 of   72 covered
+  independent_examiner_name       0 of   78 covered
+  independent_examiner_company   65 of   65 covered
+  examination_date               64 of   64 covered
+  named_employee                  0 of    2 covered
+  named_donor                     1 of    1 covered
+  total 150 of 534
+  example: 1c7ae85a independent_examiner_company <- charity_name: 'THE McDONALD AND TRIMMER ALMSHOUSE CHARITY'
+  example: 1c7ae85a independent_examiner_company <- bank_name: 'National Westminster Bank Plc'
+  example: 8c848612 examination_date <- year_ended: 'Trustees Annual Report for the year ended 31 December 2016'
+  example: 0e766cae charity_name <- independent_examiner_company: 'Independent examiner: Antoinette Gorst FCCA CTA, Anstee Gorst, Unit 4 '
+== 3. Graph rules: entropy of the agent on these pairs
+  gemma4-31b-cloud   with a foreign value   : pairs  150, mean entropy 0.034, not identical in the 10 repetitions 5
+  gemma4-31b-cloud   without a foreign value: pairs  384, mean entropy 0.044, not identical in the 10 repetitions 21
+  haiku-5.5-cloud    with a foreign value   : pairs  150, mean entropy 0.059, not identical in the 10 repetitions 10
+  haiku-5.5-cloud    without a foreign value: pairs  384, mean entropy 0.104, not identical in the 10 repetitions 44
+
+== 2. Graph rules_people3: covered pairs with a value of the same kind of another agent's field, on removable lines
+  charity_name                   15 of  101 covered
+  year_ended                      1 of  102 covered
+  bank_name                       4 of   49 covered
+  trustee_name                   24 of   69 covered
+  independent_examiner_name      26 of   77 covered
+  independent_examiner_company   64 of   64 covered
+  examination_date               63 of   63 covered
+  named_employee                  1 of    1 covered
+  named_donor                     1 of    1 covered
+  total 199 of 527
+  example: 34494626 trustee_name <- independent_examiner_name: 'R. J. Smith , FCA'
+  example: 34494626 independent_examiner_name <- trustee_name: 'The trustees are M Atkinson CMG MBE, R W H Crawford OBE MA, G Hutton a'
+  example: 34494626 independent_examiner_name <- trustee_name: 'I. C. Sargeant, FCA'
+  example: 34494626 independent_examiner_name <- trustee_name: 'The trustees are M Atkinson CMG MBE, R W H Crawford OBE MA, G Hutton a'
+== 3. Graph rules_people3: entropy of the agent on these pairs
+  gemma4-31b-cloud   with a foreign value   : pairs  199, mean entropy 0.050, not identical in the 10 repetitions 11
+  gemma4-31b-cloud   without a foreign value: pairs  328, mean entropy 0.041, not identical in the 10 repetitions 15
+  haiku-5.5-cloud    with a foreign value   : pairs  199, mean entropy 0.101, not identical in the 10 repetitions 21
+  haiku-5.5-cloud    without a foreign value: pairs  328, mean entropy 0.073, not identical in the 10 repetitions 25

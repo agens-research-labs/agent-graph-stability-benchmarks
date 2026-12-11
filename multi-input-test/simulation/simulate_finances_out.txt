@@ -1,0 +1,49 @@
+== 1. the report of 5 December rebuilt with the script of today
+identical to report-threshold.md
+== 2. finances, random order: first start, stopped with Ctrl+C after 20 seconds
+answers after the stop: 521; order.txt: shuffled at random, seed 1
+== resume without --random-order (must be refused)
+results/haiku-5.5-cloud-finances-random/order.txt says the order of this run is "shuffled at random, seed 1": resume it with the same options
+== resume with the same options, after a last line cut by hand
+answers.jsonl: an incomplete last line (15 characters) taken away; its run is done again
+completed: the report is in results/haiku-5.5-cloud-finances-random/report.md
+== 3. answers and order
+answers 8770, different 8770, expected 8770, missing 0
+failed attempts (answers not valid) 170, service errors 46
+position saved = position in the order rebuilt here: 8770 of 8770
+calls sorted by start time: largest distance from the shuffled position 1343 places
+10 calls of one text, distance in places between the first and the last: mean 7218, smallest 3298, of 8770 places
+== 4. report rebuilt with --report-only
+identical to the first
+== the new parts of the report of the simulation
+- Order of the calls: shuffled at random, seed 1.
+Precision threshold (README): the 95% CI of A minus B on all reports must lie within [-0.022, 0.022] bits. CI [-0.008, 0.004]: passed.
+Mean absolute difference per report, |A - B|: 0.021 bits on all reports (108), 0.021 on the reports with more than one text (107).
+## Dependence on the input
+
+Reports with more than one text. A: I(Y;X), real answers. B: I(Y;X) with the answers shuffled (mean).
+
+| Measure | Reports | A | B | A minus B | 95% CI | Reports A > B / A < B | p (signs) |
+|---|---|---|---|---|---|---|---|
+| I(Y;X) real against shuffled | 107 | 0.365 | 0.041 | 0.324 | [0.310, 0.336] | 107/0 | 1.23e-32 |
+| received, current method, against I(Y;X) | 107 | 0.371 | 0.365 | 0.006 | [0.001, 0.011] | 43/64 | 0.0527 |
+
+- Reports whose I(Y;X) is above the shuffles (p < 0.05): 107 of 107.
+- I(Y;X) on empty or not (mean): 0.000 bits, against 0.365 on the whole answer.
+- Empty values: 16.7% of the answers.
+
+## Per field (reports with more than one text)
+
+| Field | own, current | own, all inputs | I(Y;X) | I(Y;X) on empty or not | empty |
+|---|---|---|---|---|---|
+| cash_in_hand_current_year_end | 0.000 | 0.000 | 1.270 | 0.000 | 0.0% |
+| cash_in_hand_previous_year_end | 0.000 | 0.000 | 0.000 | 0.000 | 0.0% |
+| net_assets_current_year_end | 0.000 | 0.000 | 0.859 | 0.000 | 0.0% |
+| net_assets_previous_year_end | 0.000 | 0.000 | 0.000 | 0.000 | 0.0% |
+| net_income_current_year_end | 0.915 | 0.926 | 0.060 | 0.000 | 0.0% |
+| net_income_previous_year_end | 0.000 | 0.000 | 0.000 | 0.000 | 100.0% |
+
+## When the calls on one text ran
+
+Time between the first and the last of the 10 calls on the same text: mean 6.2 minutes, median 6.2, shortest 2.0; the whole run 8.0 minutes (877 texts).
+

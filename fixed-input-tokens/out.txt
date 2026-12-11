@@ -1,0 +1,43 @@
+== benchmark 1 (graph against graph_fixed)
+  gemma4-31b-cloud
+    fixed repetitions with the same input tokens as the graph: 151, different: 2009, without a base to compare: 0, samples with more than one base_rep: 0
+    per agent (same, different): finances 77/1003, people 74/1006
+    document x agent pairs with the same count in every fixed repetition: 6 of 216
+    pairs where the count of the graph at base_rep differs from another repetition of the graph: 216 of 216
+  gpt-oss-20b-cloud
+    fixed repetitions with the same input tokens as the graph: 272, different: 1888, without a base to compare: 0, samples with more than one base_rep: 0
+    per agent (same, different): finances 142/938, people 130/950
+    document x agent pairs with the same count in every fixed repetition: 0 of 216
+    pairs where the count of the graph at base_rep differs from another repetition of the graph: 216 of 216
+  haiku-5.5-cloud
+    fixed repetitions with the same input tokens as the graph: 2160, different: 0, without a base to compare: 0, samples with more than one base_rep: 0
+    per agent (same, different): finances 1080/0, people 1080/0
+    document x agent pairs with the same count in every fixed repetition: 216 of 216
+    pairs where the count of the graph at base_rep differs from another repetition of the graph: 64 of 216
+== benchmark 2 (split against split_fixed)
+  gemma4-31b-cloud
+    fixed repetitions with the same input tokens as the graph: 884, different: 4516, without a base to compare: 0, samples with more than one base_rep: 0
+    per agent (same, different): addresses 272/808, finances 129/951, identity 161/919, people 126/954, texts 196/884
+    document x agent pairs with the same count in every fixed repetition: 27 of 540
+    pairs where the count of the graph at base_rep differs from another repetition of the graph: 518 of 540
+  gpt-oss-20b-cloud
+    fixed repetitions with the same input tokens as the graph: 606, different: 4769, without a base to compare: 0, samples with more than one base_rep: 0
+    per agent (same, different): addresses 180/891, finances 91/986, identity 115/956, people 98/978, texts 122/958
+    document x agent pairs with the same count in every fixed repetition: 10 of 540
+    pairs where the count of the graph at base_rep differs from another repetition of the graph: 529 of 540
+  haiku-5.5-cloud
+    fixed repetitions with the same input tokens as the graph: 5400, different: 0, without a base to compare: 0, samples with more than one base_rep: 0
+    per agent (same, different): addresses 1080/0, finances 1080/0, identity 1080/0, people 1080/0, texts 1080/0
+    document x agent pairs with the same count in every fixed repetition: 540 of 540
+    pairs where the count of the graph at base_rep differs from another repetition of the graph: 524 of 540
+== benchmark 3 (split against split_fixed)
+  gemma4-31b-cloud
+    fixed repetitions with the same input tokens as the graph: 1059, different: 4291, without a base to compare: 0, samples with more than one base_rep: 0
+    per agent (same, different): addresses 279/791, finances 166/904, identity 230/840, people 137/933, texts 247/823
+    document x agent pairs with the same count in every fixed repetition: 23 of 535
+    pairs where the count of the graph at base_rep differs from another repetition of the graph: 515 of 535
+  haiku-5.5-cloud
+    fixed repetitions with the same input tokens as the graph: 5400, different: 0, without a base to compare: 0, samples with more than one base_rep: 0
+    per agent (same, different): addresses 1080/0, finances 1080/0, identity 1080/0, people 1080/0, texts 1080/0
+    document x agent pairs with the same count in every fixed repetition: 540 of 540
+    pairs where the count of the graph at base_rep differs from another repetition of the graph: 457 of 540

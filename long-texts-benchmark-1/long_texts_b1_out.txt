@@ -1,0 +1,30 @@
+
+===== gpt-oss-20b-cloud
+--- single vs graph, objectives_and_activities: reports 107, empty answers single 12.1%, graph 15.6%
+  never empty reports  82 | dispersion single 0.148 graph 0.127 | share of the difference 29.2%
+  some empty  reports  25 | dispersion single 0.288 graph 0.126 | share of the difference 70.8%
+  never empty, per report: diff 0.020 [-0.005, 0.045]  more/less stable in the graph 41/25  p signs 0.064
+--- single vs graph, accounting_basis: reports 107, empty answers single 26.4%, graph 32.5%
+  never empty reports  62 | dispersion single 0.169 graph 0.108 | share of the difference 27.0%
+  some empty  reports  45 | dispersion single 0.413 graph 0.189 | share of the difference 73.0%
+  never empty, per report: diff 0.060 [0.023, 0.100]  more/less stable in the graph 38/17  p signs 0.00646
+
+===== gemma4-31b-cloud
+--- single vs graph, objectives_and_activities: reports 108, empty answers single 12.0%, graph 13.0%
+  never empty reports  94 | dispersion single 0.024 graph 0.019 | share of the difference 100.0%
+  some empty  reports  14 | dispersion single 0.000 graph 0.000 | share of the difference 0.0%
+  never empty, per report: diff 0.005 [-0.010, 0.018]  more/less stable in the graph 22/12  p signs 0.121
+--- single vs graph, accounting_basis: reports 108, empty answers single 24.2%, graph 35.1%
+  never empty reports  69 | dispersion single 0.010 graph 0.020 | share of the difference -21.3%
+  some empty  reports  39 | dispersion single 0.107 graph 0.005 | share of the difference 121.3%
+  never empty, per report: diff -0.010 [-0.032, 0.010]  more/less stable in the graph 6/7  p signs 1
+
+===== haiku-5.5-cloud
+--- single vs graph, objectives_and_activities: reports 108, empty answers single 12.2%, graph 12.6%
+  never empty reports  93 | dispersion single 0.056 graph 0.053 | share of the difference -156.4%
+  some empty  reports  15 | dispersion single 0.040 graph 0.077 | share of the difference 256.4%
+  never empty, per report: diff 0.004 [-0.021, 0.027]  more/less stable in the graph 29/27  p signs 0.894
+--- single vs graph, accounting_basis: reports 108, empty answers single 32.6%, graph 34.0%
+  never empty reports  70 | dispersion single 0.079 graph 0.069 | share of the difference 30.5%
+  some empty  reports  38 | dispersion single 0.086 graph 0.042 | share of the difference 69.5%
+  never empty, per report: diff 0.010 [-0.018, 0.039]  more/less stable in the graph 27/24  p signs 0.78

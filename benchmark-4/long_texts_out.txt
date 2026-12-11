@@ -1,0 +1,36 @@
+
+===== gemma4-31b-cloud
+--- single vs rules, objectives_and_activities: reports 108, empty answers single 12.3%, graph 19.4%
+  never empty reports  87 | dispersion single 0.026 graph 0.026 | share of the difference -0.0%
+  some empty  reports  21 | dispersion single 0.028 graph 0.000 | share of the difference 100.0%
+  never empty, per report: diff -0.000 [-0.019, 0.017]  more/less stable in the graph 19/14  p signs 0.487
+--- single vs rules, accounting_basis: reports 108, empty answers single 23.9%, graph 36.1%
+  never empty reports  69 | dispersion single 0.016 graph 0.014 | share of the difference 3.0%
+  some empty  reports  39 | dispersion single 0.102 graph 0.000 | share of the difference 97.0%
+  never empty, per report: diff 0.002 [-0.018, 0.020]  more/less stable in the graph 8/3  p signs 0.227
+--- single vs rules_people3, objectives_and_activities: reports 108, empty answers single 12.3%, graph 19.4%
+  never empty reports  87 | dispersion single 0.026 graph 0.028 | share of the difference -47.8%
+  some empty  reports  21 | dispersion single 0.028 graph 0.000 | share of the difference 147.8%
+  never empty, per report: diff -0.002 [-0.022, 0.016]  more/less stable in the graph 20/13  p signs 0.296
+--- single vs rules_people3, accounting_basis: reports 108, empty answers single 23.9%, graph 36.1%
+  never empty reports  69 | dispersion single 0.016 graph 0.016 | share of the difference 0.7%
+  some empty  reports  39 | dispersion single 0.102 graph 0.000 | share of the difference 99.3%
+  never empty, per report: diff 0.000 [-0.021, 0.020]  more/less stable in the graph 8/3  p signs 0.227
+
+===== haiku-5.5-cloud
+--- single vs rules, objectives_and_activities: reports 108, empty answers single 12.1%, graph 16.9%
+  never empty reports  88 | dispersion single 0.047 graph 0.061 | share of the difference 251.0%
+  some empty  reports  20 | dispersion single 0.061 graph 0.023 | share of the difference -151.0%
+  never empty, per report: diff -0.014 [-0.042, 0.012]  more/less stable in the graph 25/36  p signs 0.2
+--- single vs rules, accounting_basis: reports 108, empty answers single 33.4%, graph 35.0%
+  never empty reports  69 | dispersion single 0.096 graph 0.058 | share of the difference 54.4%
+  some empty  reports  39 | dispersion single 0.066 graph 0.009 | share of the difference 45.6%
+  never empty, per report: diff 0.038 [0.008, 0.068]  more/less stable in the graph 37/19  p signs 0.0222
+--- single vs rules_people3, objectives_and_activities: reports 108, empty answers single 12.1%, graph 16.9%
+  never empty reports  88 | dispersion single 0.047 graph 0.071 | share of the difference 111.0%
+  some empty  reports  20 | dispersion single 0.061 graph 0.050 | share of the difference -11.0%
+  never empty, per report: diff -0.024 [-0.053, 0.004]  more/less stable in the graph 23/36  p signs 0.117
+--- single vs rules_people3, accounting_basis: reports 108, empty answers single 33.4%, graph 35.1%
+  never empty reports  69 | dispersion single 0.096 graph 0.065 | share of the difference 47.4%
+  some empty  reports  39 | dispersion single 0.066 graph 0.005 | share of the difference 52.6%
+  never empty, per report: diff 0.031 [0.000, 0.062]  more/less stable in the graph 33/24  p signs 0.289

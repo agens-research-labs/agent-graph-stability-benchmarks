@@ -1,0 +1,73 @@
+# Width of the range of the answers
+
+Protocol: PROTOCOL.md. Distances from 0 (same answer) to 1.
+
+## Benchmark v4
+
+Answers: benchmark-3/results/run_2026-12-01_12-17-56
+
+### gemma4-31b-cloud
+
+Documents: 107, complete in all three configurations; left out: e2f2a9ad.
+
+Mean width (A, B, difference A minus B: positive when B is narrower), 95% interval, documents narrower / wider in B, p of the sign test, p corrected with Holm over the 13 comparisons. Then the maximum width (mean over the documents, no test) and the entropy of the v4 report (long texts: their mean width is the text dispersion of the report).
+
+| Comparison | A | B | Documents | Width A | Width B | Difference | 95% CI | Narrower / wider in B | p (signs) | p (Holm) | Max width A | Max width B | Entropy A | Entropy B | Entropy difference |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| The 26 short fields | single | split | 107 | 0.020 | 0.029 | -0.009 | [-0.015, -0.003] | 41/60 | 0.0728 | 0.582 | 0.051 | 0.071 | 0.090 | 0.115 | -0.025 |
+| Group identity (5 fields) | single | split | 107 | 0.002 | 0.005 | -0.003 | [-0.007, 0.000] | 7/14 | 0.189 | 0.946 | 0.004 | 0.014 | 0.014 | 0.025 | -0.011 |
+| Group addresses (6 fields) | single | split | 107 | 0.012 | 0.011 | 0.001 | [-0.006, 0.009] | 20/20 | 1 | 1 | 0.037 | 0.028 | 0.047 | 0.051 | -0.004 |
+| Group people (7 fields) | single | split | 107 | 0.026 | 0.030 | -0.004 | [-0.013, 0.005] | 36/41 | 0.649 | 1 | 0.067 | 0.080 | 0.108 | 0.123 | -0.015 |
+| Group finances (6 fields) | single | split | 107 | 0.014 | 0.034 | -0.021 | [-0.038, -0.004] | 11/28 | 0.00948 | 0.0948 | 0.034 | 0.092 | 0.060 | 0.101 | -0.041 |
+| Group texts (2 fields) | single | split | 107 | 0.085 | 0.121 | -0.035 | [-0.060, -0.010] | 19/34 | 0.0534 | 0.481 | 0.204 | 0.245 | 0.432 | 0.548 | -0.116 |
+| objectives_and_activities (long text) | single | split | 107 | 0.024 | 0.040 | -0.016 | [-0.035, 0.002] | 19/32 | 0.0919 | 0.643 | 0.062 | 0.104 | — | — | — |
+| accounting_basis (long text) | single | split | 107 | 0.047 | 0.024 | 0.023 | [-0.004, 0.052] | 20/14 | 0.392 | 1 | 0.137 | 0.062 | — | — | — |
+| Agent identity | split | split_fixed | 107 | 0.005 | 0.002 | 0.003 | [0.001, 0.005] | 11/4 | 0.118 | 0.711 | 0.014 | 0.008 | 0.025 | 0.013 | 0.012 |
+| Agent addresses | split | split_fixed | 107 | 0.011 | 0.010 | 0.001 | [-0.002, 0.004] | 14/9 | 0.405 | 1 | 0.028 | 0.025 | 0.051 | 0.048 | 0.003 |
+| Agent people | split | split_fixed | 107 | 0.030 | 0.015 | 0.016 | [0.010, 0.022] | 45/12 | 1.31e-05 | 0.000144 | 0.080 | 0.045 | 0.123 | 0.065 | 0.058 |
+| Agent finances | split | split_fixed | 107 | 0.034 | 0.013 | 0.022 | [0.010, 0.034] | 28/3 | 4.65e-06 | 5.58e-05 | 0.092 | 0.038 | 0.101 | 0.035 | 0.065 |
+| Agent texts | split | split_fixed | 107 | 0.121 | 0.030 | 0.090 | [0.064, 0.117] | 45/1 | 1.34e-12 | 1.74e-11 | 0.245 | 0.077 | 0.548 | 0.159 | 0.389 |
+
+Apart, not corrected (as single_vs_fixed.py): the 26 short fields, single against split_fixed.
+
+| A | B | Documents | Width A | Width B | Difference | 95% CI | Narrower / wider in B | p (signs) | Max width A | Max width B | Entropy A | Entropy B | Entropy difference |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| single | split_fixed | 107 | 0.020 | 0.012 | 0.008 | [0.004, 0.013] | 56/40 | 0.125 | 0.051 | 0.034 | 0.090 | 0.052 | 0.038 |
+
+### haiku-5.5-cloud
+
+Documents: 108, complete in all three configurations.
+
+Mean width (A, B, difference A minus B: positive when B is narrower), 95% interval, documents narrower / wider in B, p of the sign test, p corrected with Holm over the 13 comparisons. Then the maximum width (mean over the documents, no test) and the entropy of the v4 report (long texts: their mean width is the text dispersion of the report).
+
+| Comparison | A | B | Documents | Width A | Width B | Difference | 95% CI | Narrower / wider in B | p (signs) | p (Holm) | Max width A | Max width B | Entropy A | Entropy B | Entropy difference |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| The 26 short fields | single | split | 108 | 0.040 | 0.077 | -0.037 | [-0.045, -0.029] | 22/85 | 6.38e-10 | 7.01e-09 | 0.090 | 0.178 | 0.166 | 0.290 | -0.123 |
+| Group identity (5 fields) | single | split | 108 | 0.004 | 0.027 | -0.023 | [-0.032, -0.014] | 5/38 | 2.5e-07 | 1.75e-06 | 0.011 | 0.074 | 0.020 | 0.088 | -0.068 |
+| Group addresses (6 fields) | single | split | 108 | 0.019 | 0.047 | -0.028 | [-0.043, -0.013] | 22/54 | 0.000313 | 0.00125 | 0.054 | 0.124 | 0.093 | 0.171 | -0.078 |
+| Group people (7 fields) | single | split | 108 | 0.051 | 0.099 | -0.047 | [-0.062, -0.033] | 26/73 | 2.48e-06 | 1.49e-05 | 0.121 | 0.237 | 0.193 | 0.359 | -0.166 |
+| Group finances (6 fields) | single | split | 108 | 0.033 | 0.072 | -0.039 | [-0.062, -0.017] | 14/40 | 0.000535 | 0.00161 | 0.077 | 0.170 | 0.103 | 0.266 | -0.163 |
+| Group texts (2 fields) | single | split | 108 | 0.176 | 0.234 | -0.058 | [-0.099, -0.018] | 24/46 | 0.0115 | 0.0115 | 0.327 | 0.420 | 0.849 | 0.978 | -0.129 |
+| objectives_and_activities (long text) | single | split | 108 | 0.043 | 0.166 | -0.123 | [-0.156, -0.090] | 17/70 | 8.35e-09 | 7.52e-08 | 0.120 | 0.398 | — | — | — |
+| accounting_basis (long text) | single | split | 108 | 0.071 | 0.147 | -0.076 | [-0.115, -0.037] | 25/51 | 0.00384 | 0.00767 | 0.176 | 0.350 | — | — | — |
+| Agent identity | split | split_fixed | 108 | 0.027 | 0.003 | 0.023 | [0.015, 0.033] | 37/3 | 1.95e-08 | 1.56e-07 | 0.074 | 0.008 | 0.088 | 0.015 | 0.073 |
+| Agent addresses | split | split_fixed | 108 | 0.047 | 0.027 | 0.020 | [0.010, 0.031] | 46/14 | 4.22e-05 | 0.000211 | 0.124 | 0.070 | 0.171 | 0.103 | 0.068 |
+| Agent people | split | split_fixed | 108 | 0.099 | 0.046 | 0.053 | [0.042, 0.064] | 81/13 | 3.6e-13 | 4.68e-12 | 0.237 | 0.117 | 0.359 | 0.168 | 0.191 |
+| Agent finances | split | split_fixed | 108 | 0.072 | 0.021 | 0.051 | [0.034, 0.069] | 48/6 | 3.26e-09 | 3.26e-08 | 0.170 | 0.053 | 0.266 | 0.072 | 0.194 |
+| Agent texts | split | split_fixed | 108 | 0.234 | 0.104 | 0.130 | [0.095, 0.169] | 55/6 | 5.38e-11 | 6.46e-10 | 0.420 | 0.221 | 0.978 | 0.442 | 0.536 |
+
+Apart, not corrected (as single_vs_fixed.py): the 26 short fields, single against split_fixed.
+
+| A | B | Documents | Width A | Width B | Difference | 95% CI | Narrower / wider in B | p (signs) | Max width A | Max width B | Entropy A | Entropy B | Entropy difference |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| single | split_fixed | 108 | 0.040 | 0.032 | 0.008 | [0.002, 0.014] | 65/40 | 0.0187 | 0.090 | 0.079 | 0.166 | 0.123 | 0.044 |
+
+## Clef pilot
+
+Answers: classifier-pilot/results-clef/answers.jsonl. Lines with all 3 repetitions: 3251 of 3251. Jensen-Shannon divergence (base 2) between two repetitions of a line; per line the mean and the maximum over the 3 pairs.
+
+| Lines | Number | Mean: median | Mean: 90th percentile | Mean: maximum | Max: median | Max: 90th percentile | Max: maximum |
+|---|---|---|---|---|---|---|---|
+| chosen section changes | 103 | 0.0015 | 0.0051 | 0.0125 | 0.0023 | 0.0077 | 0.0187 |
+| chosen section the same | 3148 | 0.0002 | 0.0012 | 0.0149 | 0.0002 | 0.0018 | 0.0225 |
+

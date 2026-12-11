@@ -1,0 +1,16 @@
+
+===== gemma4-31b-cloud: 107 reports complete in single and split_fixed
+class       pairs | empty single empty fixed | H single  H fixed
+covered      1584 |         1.6%        2.1% |    0.057    0.051
+missed        102 |         5.1%       13.7% |    0.298    0.124
+unlabelled   1096 |        63.4%       68.0% |    0.117    0.046
+share of the difference single minus split_fixed, summed over all pairs: covered 9.8%, missed 16.9%, unlabelled 73.3%
+covered only, per report: reports 105  single 0.060  split_fixed 0.050  diff 0.011 [-0.009, 0.031]  more/less stable in split_fixed 39/34  p signs 0.64
+
+===== haiku-5.5-cloud: 108 reports complete in single and split_fixed
+class       pairs | empty single empty fixed | H single  H fixed
+covered      1593 |         1.6%        2.7% |    0.099    0.098
+missed        114 |         7.7%       21.1% |    0.539    0.445
+unlabelled   1101 |        66.0%       69.5% |    0.225    0.125
+share of the difference single minus split_fixed, summed over all pairs: covered 1.6%, missed 8.7%, unlabelled 89.6%
+covered only, per report: reports 105  single 0.101  split_fixed 0.104  diff -0.003 [-0.026, 0.019]  more/less stable in split_fixed 42/47  p signs 0.672

@@ -1,0 +1,32 @@
+== 1. Answers
+gemma4-31b-cloud   single         records 1080, unique 1080, duplicates 0, reports 108, with 10 repetitions 108, nodes [('single',)]
+gemma4-31b-cloud   rules          records 1080, unique 1080, duplicates 0, reports 108, with 10 repetitions 108, nodes [('addresses', 'finances', 'identity', 'people', 'texts', 'validate')]
+gemma4-31b-cloud   rules_people3  records 1080, unique 1080, duplicates 0, reports 108, with 10 repetitions 108, nodes [('addresses', 'examiner', 'finances', 'identity', 'others', 'texts', 'trustees', 'validate')]
+gemma4-31b-cloud: processed.csv rows 3240, fails.csv rows 0
+haiku-5.5-cloud    single         records 1080, unique 1080, duplicates 0, reports 108, with 10 repetitions 108, nodes [('single',)]
+haiku-5.5-cloud    rules          records 1080, unique 1080, duplicates 0, reports 108, with 10 repetitions 108, nodes [('addresses', 'finances', 'identity', 'people', 'texts', 'validate')]
+haiku-5.5-cloud    rules_people3  records 1080, unique 1080, duplicates 0, reports 108, with 10 repetitions 108, nodes [('addresses', 'examiner', 'finances', 'identity', 'others', 'texts', 'trustees', 'validate')]
+haiku-5.5-cloud: processed.csv rows 3240, fails.csv rows 0
+
+== 2. Files kept by the run against the files of the project
+identical 6, identical after documented path and description edits 10, different or missing 0 []; a-graph 0.14.0
+
+== 3. Input tokens of every report x node in the 10 repetitions (Haiku; gemma for comparison)
+gemma4-31b-cloud   single         report x node 108, with 10 repetitions 108, same input tokens in all 0; varying, by node {'single': 108}
+gemma4-31b-cloud   rules          report x node 648, with 10 repetitions 648, same input tokens in all 11; varying, by node {'identity': 108, 'addresses': 99, 'people': 108, 'finances': 108, 'texts': 106, 'validate': 108}
+gemma4-31b-cloud   rules_people3  report x node 864, with 10 repetitions 864, same input tokens in all 12; varying, by node {'identity': 108, 'addresses': 98, 'examiner': 108, 'trustees': 108, 'others': 108, 'finances': 108, 'texts': 106, 'validate': 108}
+haiku-5.5-cloud    single         report x node 108, with 10 repetitions 108, same input tokens in all 108; varying, by node {}
+haiku-5.5-cloud    rules          report x node 648, with 10 repetitions 648, same input tokens in all 543; varying, by node {'validate': 105}
+haiku-5.5-cloud    rules_people3  report x node 864, with 10 repetitions 864, same input tokens in all 759; varying, by node {'validate': 105}
+
+== 4. Utility chain of every agent, run twice on every report
+reports 108, texts compared 864: identical 864, different 0
+
+== 5. Report written again from a copy of the answers
+gemma4-31b-cloud.md: identical
+haiku-5.5-cloud.md: identical
+metrics.csv: identical
+
+== 6. Single node on two days: benchmark v4 (1 December 2026) and this run (4 December 2026)
+gemma4-31b-cloud   mean entropy of the 26 short fields: v4 0.090 (107 reports), this run 0.089 (108 reports); empty values: v4 25.9%, this run 25.9%
+haiku-5.5-cloud    mean entropy of the 26 short fields: v4 0.166 (108 reports), this run 0.171 (108 reports); empty values: v4 27.1%, this run 27.2%

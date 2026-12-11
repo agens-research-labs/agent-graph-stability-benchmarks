@@ -1,0 +1,426 @@
+# Written by run_rules.py: change it or the sources, not this file.
+graph_spec: '1.0'
+passport:
+  adl:
+    adl_spec: 0.3.0
+    name: realkie-rules
+    description: 'The agents of benchmark v4 without split: each agent reads the lines of the report chosen by the keyword
+      rule of its group. People and finances also read lines selected by the identity rule.'
+    version: 1.0.0
+    data_classification:
+      sensitivity: public
+    permissions:
+      network:
+        allowed_hosts:
+        - localhost:11434
+observability:
+  level: info
+verbose:
+  level: 'off'
+models:
+- provider: ollama
+  model: gemma4:31b-cloud
+  host: http://localhost:11434
+  input:
+  - text
+  output:
+  - text
+  id: m
+utilities:
+- id: clean
+  transport: stdio
+  command: python3
+  args:
+  - ../benchmark-1-2/utilities/clean.py
+  timeout: 30
+- id: aggregate
+  transport: stdio
+  command: python3
+  args:
+  - ../benchmark-1-2/utilities/aggregate.py
+  timeout: 30
+- id: rules_identity
+  transport: stdio
+  command: python3
+  args:
+  - utilities/rules.py
+  - identity
+  timeout: 30
+- id: rules_addresses
+  transport: stdio
+  command: python3
+  args:
+  - utilities/rules.py
+  - addresses
+  timeout: 30
+- id: rules_people
+  transport: stdio
+  command: python3
+  args:
+  - utilities/rules.py
+  - people
+  - identity
+  timeout: 30
+- id: rules_finances
+  transport: stdio
+  command: python3
+  args:
+  - utilities/rules.py
+  - finances
+  - identity
+  timeout: 30
+- id: rules_texts
+  transport: stdio
+  command: python3
+  args:
+  - utilities/rules.py
+  - texts
+  timeout: 30
+blackboards:
+- id: identity_answer
+  source: memory
+resources:
+  prompts:
+  - id: p_identity
+    content:
+      system: |
+        You extract information from parts of the annual report and accounts of a charity registered in England and Wales. The parts were selected from the report and copied as they are; the text was produced by OCR and may contain errors and a broken layout. A part written as (nothing) is empty. Fill each field with the value as it is written in the text. Write an empty string when the text does not contain the field, and an empty list for a list field with no values.
+
+        Fields:
+        - charity_name: The name of the charity.
+        - charity_registered_number: The registration number of the charity with the Charity Commission.
+        - company_number: The company registration number, if the charity is also a registered company.
+        - year_ended: The end date of the financial year covered by the report.
+        - bank_name: The name of the bank of the charity.
+      user: |-
+        Parts of the report:
+        {{user_message}}
+  - id: p_addresses
+    content:
+      system: |
+        You extract information from parts of the annual report and accounts of a charity registered in England and Wales. The parts were selected from the report and copied as they are; the text was produced by OCR and may contain errors and a broken layout. A part written as (nothing) is empty. Fill each field with the value as it is written in the text. Write an empty string when the text does not contain the field, and an empty list for a list field with no values.
+
+        Fields:
+        - principal_office_street_address: The street address of the principal office of the charity.
+        - principal_office_city: The town or city of the principal office of the charity.
+        - principal_office_postal_code: The postcode of the principal office of the charity.
+        - independent_examiner_street_address: The street address of the independent examiner (or auditor) of the accounts.
+        - independent_examiner_city: The town or city of the independent examiner (or auditor) of the accounts.
+        - independent_examiner_postal_code: The postcode of the independent examiner (or auditor) of the accounts.
+      user: |-
+        Parts of the report:
+        {{user_message}}
+  - id: p_people
+    content:
+      system: |-
+        You extract information from parts of the annual report and accounts of a charity registered in England and Wales. The parts were selected from the report and copied as they are; the text was produced by OCR and may contain errors and a broken layout. A part written as (nothing) is empty. Fill each field with the value as it is written in the text. Write an empty string when the text does not contain the field, and an empty list for a list field with no values.
+
+        Fields:
+        - trustee_name (list): The names of the trustees.
+        - trustee_title (list): The roles held by the trustees, for example chair, treasurer or secretary.
+        - independent_examiner_name: The name of the independent examiner (or auditor) of the accounts.
+        - independent_examiner_company: The firm of the independent examiner (or auditor).
+        - examination_date: The date of the report of the independent examiner (or auditor).
+        - named_donor (list): The donors named in the report.
+        - named_employee (list): The employees named in the report.
+
+        The parts about the identity of the charity are included as well: use them to identify the right values, for example to tell the current financial year from the previous one.
+      user: |-
+        Parts of the report:
+        {{user_message}}
+  - id: p_finances
+    content:
+      system: |-
+        You extract information from parts of the annual report and accounts of a charity registered in England and Wales. The parts were selected from the report and copied as they are; the text was produced by OCR and may contain errors and a broken layout. A part written as (nothing) is empty. Fill each field with the value as it is written in the text. Write an empty string when the text does not contain the field, and an empty list for a list field with no values.
+
+        Fields:
+        - cash_in_hand_current_year_end: Cash at bank and in hand at the end of the current financial year.
+        - cash_in_hand_previous_year_end: Cash at bank and in hand at the end of the previous financial year.
+        - net_assets_current_year_end: Total net assets (total funds) at the end of the current financial year.
+        - net_assets_previous_year_end: Total net assets (total funds) at the end of the previous financial year.
+        - net_income_current_year_end: Net income or expenditure (surplus or deficit) of the current financial year.
+        - net_income_previous_year_end: Net income or expenditure (surplus or deficit) of the previous financial year.
+
+        The parts about the identity of the charity are included as well: use them to identify the right values, for example to tell the current financial year from the previous one.
+      user: |-
+        Parts of the report:
+        {{user_message}}
+  - id: p_texts
+    content:
+      system: |
+        You extract information from parts of the annual report and accounts of a charity registered in England and Wales. The parts were selected from the report and copied as they are; the text was produced by OCR and may contain errors and a broken layout. A part written as (nothing) is empty. Fill each field with the value as it is written in the text. Write an empty string when the text does not contain the field, and an empty list for a list field with no values.
+
+        Fields:
+        - objectives_and_activities: The statement of the objectives and activities of the charity, copied from the report.
+        - accounting_basis: The statement of the basis on which the accounts are prepared, copied from the report.
+        - event_name (list): The names of fundraising or other events.
+        - project_name (list): The names of projects.
+      user: |-
+        Parts of the report:
+        {{user_message}}
+  - id: p_validate
+    content:
+      system: |-
+        You check a record of information extracted from the annual report of a charity. You cannot see the report: do not judge whether the values are right, only whether the record is consistent with itself.
+        The record is not valid if at least one of these is true:
+        - charity_name is empty;
+        - examination_date and year_ended are both readable dates and examination_date is earlier than year_ended (if either is empty or cannot be read as a date, this check passes);
+        - the current and previous year amounts are identical in every pair that has both values (cash in hand, net assets, net income).
+        Otherwise it is valid. In the reasons, say which check failed, or that all checks passed.
+      user: |-
+        Record:
+        {{agent_message}}
+
+        Identity of the charity, part of the same record:
+        {{identity_answer}}
+graph:
+  nodes:
+  - id: identity
+    model:
+      id: m
+      temperature: 0.7
+      max_tokens: 8000
+      reasoning: 'off'
+    resources:
+      prompt: p_identity
+    message:
+      input:
+        user_message: true
+        utility:
+        - clean
+        - rules_identity
+      output:
+        assistant_message: true
+        node: true
+        schema_prompt:
+          type: object
+          properties:
+            charity_name:
+              type: string
+            charity_registered_number:
+              type: string
+            company_number:
+              type: string
+            year_ended:
+              type: string
+            bank_name:
+              type: string
+          required:
+          - charity_name
+          - charity_registered_number
+          - company_number
+          - year_ended
+          - bank_name
+          additionalProperties: false
+    blackboard:
+      id: identity_answer
+      write:
+        enabled: true
+        place: bottom
+  - id: addresses
+    model:
+      id: m
+      temperature: 0.7
+      max_tokens: 8000
+      reasoning: 'off'
+    resources:
+      prompt: p_addresses
+    message:
+      input:
+        user_message: true
+        utility:
+        - clean
+        - rules_addresses
+      output:
+        assistant_message: true
+        node: true
+        schema_prompt:
+          type: object
+          properties:
+            principal_office_street_address:
+              type: string
+            principal_office_city:
+              type: string
+            principal_office_postal_code:
+              type: string
+            independent_examiner_street_address:
+              type: string
+            independent_examiner_city:
+              type: string
+            independent_examiner_postal_code:
+              type: string
+          required:
+          - principal_office_street_address
+          - principal_office_city
+          - principal_office_postal_code
+          - independent_examiner_street_address
+          - independent_examiner_city
+          - independent_examiner_postal_code
+          additionalProperties: false
+  - id: people
+    model:
+      id: m
+      temperature: 0.7
+      max_tokens: 8000
+      reasoning: 'off'
+    resources:
+      prompt: p_people
+    message:
+      input:
+        user_message: true
+        utility:
+        - clean
+        - rules_people
+      output:
+        assistant_message: true
+        node: true
+        schema_prompt:
+          type: object
+          properties:
+            trustee_name:
+              type: array
+              items:
+                type: string
+            trustee_title:
+              type: array
+              items:
+                type: string
+            independent_examiner_name:
+              type: string
+            independent_examiner_company:
+              type: string
+            examination_date:
+              type: string
+            named_donor:
+              type: array
+              items:
+                type: string
+            named_employee:
+              type: array
+              items:
+                type: string
+          required:
+          - trustee_name
+          - trustee_title
+          - independent_examiner_name
+          - independent_examiner_company
+          - examination_date
+          - named_donor
+          - named_employee
+          additionalProperties: false
+  - id: finances
+    model:
+      id: m
+      temperature: 0.7
+      max_tokens: 8000
+      reasoning: 'off'
+    resources:
+      prompt: p_finances
+    message:
+      input:
+        user_message: true
+        utility:
+        - clean
+        - rules_finances
+      output:
+        assistant_message: true
+        node: true
+        schema_prompt:
+          type: object
+          properties:
+            cash_in_hand_current_year_end:
+              type: string
+            cash_in_hand_previous_year_end:
+              type: string
+            net_assets_current_year_end:
+              type: string
+            net_assets_previous_year_end:
+              type: string
+            net_income_current_year_end:
+              type: string
+            net_income_previous_year_end:
+              type: string
+          required:
+          - cash_in_hand_current_year_end
+          - cash_in_hand_previous_year_end
+          - net_assets_current_year_end
+          - net_assets_previous_year_end
+          - net_income_current_year_end
+          - net_income_previous_year_end
+          additionalProperties: false
+  - id: texts
+    model:
+      id: m
+      temperature: 0.7
+      max_tokens: 8000
+      reasoning: 'off'
+    resources:
+      prompt: p_texts
+    message:
+      input:
+        user_message: true
+        utility:
+        - clean
+        - rules_texts
+      output:
+        assistant_message: true
+        node: true
+        schema_prompt:
+          type: object
+          properties:
+            objectives_and_activities:
+              type: string
+            accounting_basis:
+              type: string
+            event_name:
+              type: array
+              items:
+                type: string
+            project_name:
+              type: array
+              items:
+                type: string
+          required:
+          - objectives_and_activities
+          - accounting_basis
+          - event_name
+          - project_name
+          additionalProperties: false
+  - id: validate
+    model:
+      id: m
+      temperature: 0.7
+      max_tokens: 8000
+      reasoning: 'off'
+    resources:
+      prompt: p_validate
+    message:
+      input:
+        agent_message: true
+        utility: aggregate
+      output:
+        assistant_message: true
+        schema_prompt:
+          type: object
+          properties:
+            valid:
+              type: boolean
+            reasons:
+              type: string
+          required:
+          - valid
+          - reasons
+          additionalProperties: false
+    blackboard:
+      id: identity_answer
+      read: true
+  edges:
+  - parallel:
+    - limit: 2
+    - in: identity
+    - fan:
+      - next: addresses
+      - next: people
+      - next: finances
+      - next: texts
+    - out: validate

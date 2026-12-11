@@ -1,0 +1,38 @@
+model gemma4-31b-cloud, run results/run_2026-12-04_14-18-03
+pairs report x item with two distinct labelled amounts, both in the text of finances in graph A: 158
+  cash_in_hand: 65
+  net_assets: 59
+  net_income: 34
+single: repetitions per report [10], flags 1
+rules: repetitions per report [10], flags 1
+
+flags in all: 2
+
+===== single  07e16183cb8dbde52e517e08cf424e02  net_income
+labelled: current ['7,762']  previous ['9,793.42']
+answered in all 10 repetitions: current ['9793.42']  previous ['7762']
+lines of the report (after clean.py) with the amounts, the two lines with words and the heading with a year
+closest above each of them:
+     95 | To the nearest £ Receipts  Lat t Year  Th..year
+    119 | Retirement gift                              0             120
+    120 | Miscellaneous                                236           0
+    122 | Net Income I {deficit)                       7,762         9,793.42
+
+===== rules  76ea62696c5e3139bc89b9e64ba1b909  net_assets
+labelled: current ['551,402']  previous ['555,108']
+answered in all 10 repetitions: current ['555108']  previous ['551402']
+lines of the report (after clean.py) with the amounts, the two lines with words and the heading with a year
+closest above each of them:
+    286 | Unpaid Clerk cheques in 2015
+    290 | Interest from cash deposits
+    292 | Total funds carried forward
+    294 | 555,108
+    360 | 555,108
+    368 | 551,402  551,402
+    424 | 555,108
+    531 | Total funds
+    533 | to the nearest £
+    535 | 551,402
+    554 | Last year 2015
+    556 | to the nearest £
+    558 | 555,108

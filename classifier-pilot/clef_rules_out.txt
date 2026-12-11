@@ -1,0 +1,11 @@
+Lines: 3251. Lines whose section changes between the repetitions: 103, of which labelled: 2
+Those lines, gap between the first and second probability: median 0.037, 90th percentile 0.099, max 0.198
+All lines, largest change of a probability from repetition 1: median 0.0116, 90th percentile 0.0432, max 0.175
+
+most likely  sections identical in the 3 repetitions 6/25, lines that change 116, labelled lines right in all repetitions 376/435 (86.4%), fields found 94.3%, lines passed per repetition 66.7% of the report (a line can count more than once)
+p >= 0.5     sections identical in the 3 repetitions 9/25, lines that change 98, labelled lines right in all repetitions 283/435 (65.1%), fields found 87.2%, lines passed per repetition 40.2% of the report (a line can count more than once)
+p >= 0.3     sections identical in the 3 repetitions 9/25, lines that change 98, labelled lines right in all repetitions 387/435 (89.0%), fields found 94.3%, lines passed per repetition 72.8% of the report (a line can count more than once)
+p >= 0.2     sections identical in the 3 repetitions 6/25, lines that change 112, labelled lines right in all repetitions 405/435 (93.1%), fields found 96.0%, lines passed per repetition 102.2% of the report (a line can count more than once)
+p >= 0.1     sections identical in the 3 repetitions 2/25, lines that change 207, labelled lines right in all repetitions 420/435 (96.6%), fields found 98.0%, lines passed per repetition 171.2% of the report (a line can count more than once)
+p >= 0.05    sections identical in the 3 repetitions 0/25, lines that change 331, labelled lines right in all repetitions 432/435 (99.3%), fields found 100.0%, lines passed per repetition 325.0% of the report (a line can count more than once)
+p >= 0.02    sections identical in the 3 repetitions 10/25, lines that change 105, labelled lines right in all repetitions 435/435 (100.0%), fields found 100.0%, lines passed per repetition 473.2% of the report (a line can count more than once)

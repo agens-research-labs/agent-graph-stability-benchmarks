@@ -1,0 +1,104 @@
+graph_spec: '1.0'
+passport:
+  adl:
+    adl_spec: 0.3.0
+    name: realkie-context-identity
+    description: The agent identity of split alone, on a window of the report around one labelled value (context test)
+    version: 1.0.0
+    data_classification:
+      sensitivity: public
+    permissions:
+      network:
+        allowed_hosts:
+        - localhost:11434
+observability:
+  level: info
+verbose:
+  level: 'off'
+models:
+- provider: ollama
+  model: gpt-oss:20b-cloud
+  host: http://localhost:11434
+  input:
+  - text
+  output:
+  - text
+  id: m
+utilities:
+- id: window
+  transport: stdio
+  command: python3
+  args:
+  - ../context-test/window.py
+  - data/test.csv
+  timeout: 60
+- id: clean
+  transport: stdio
+  command: python3
+  args:
+  - utilities/clean.py
+  timeout: 30
+- id: score
+  transport: stdio
+  command: python3
+  args:
+  - ../context-test/score.py
+  - run.py
+  timeout: 60
+resources:
+  prompts:
+  - id: p_identity
+    content:
+      system: |
+        You extract information from parts of the annual report and accounts of a charity registered in England and Wales. The parts were selected from the report and copied as they are; the text was produced by OCR and may contain errors and a broken layout. A part written as (nothing) is empty. Fill each field with the value as it is written in the text. Write an empty string when the text does not contain the field, and an empty list for a list field with no values.
+
+        Fields:
+        - charity_name: The name of the charity.
+        - charity_registered_number: The registration number of the charity with the Charity Commission.
+        - company_number: The company registration number, if the charity is also a registered company.
+        - year_ended: The end date of the financial year covered by the report.
+        - bank_name: The name of the bank of the charity.
+      user: |-
+        Parts of the report:
+        {{user_message}}
+graph:
+  nodes:
+  - id: identity
+    model:
+      id: m
+      temperature: 0.7
+      max_tokens: 12000
+      reasoning: medium
+    resources:
+      prompt: p_identity
+    message:
+      input:
+        user_message: true
+        utility:
+        - window
+        - clean
+      output:
+        assistant_message: true
+        schema_prompt:
+          type: object
+          properties:
+            charity_name:
+              type: string
+            charity_registered_number:
+              type: string
+            company_number:
+              type: string
+            year_ended:
+              type: string
+            bank_name:
+              type: string
+          required:
+          - charity_name
+          - charity_registered_number
+          - company_number
+          - year_ended
+          - bank_name
+          additionalProperties: false
+        utility: score
+  edges:
+  - start: identity

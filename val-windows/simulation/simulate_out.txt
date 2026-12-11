@@ -1,0 +1,31 @@
+== 1. start, then Ctrl+C after 15 s
+[gemma4-31b-cloud] 204/1080 answers, 876 left, about 1 min; failed attempts 7 | 56b7b709 rep 1 ok in 0s
+stopped: run it again to resume
+== 2. resume, then kill -9 after 15 s, and a half line at the end of answers.jsonl
+== gemma4-31b-cloud: 876 runs to do of 1080
+== 3. resume to the end
+gemma4-31b-cloud: an incomplete last line was taken away from answers.jsonl (15 characters)
+== gemma4-31b-cloud: 678 runs to do of 1080
+== haiku-5.5-cloud: 1080 runs to do of 1080
+gemma4-31b-cloud: 1080 lines, 1080 different (report, repetition), 108 reports, repetitions [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], lines written twice 0
+haiku-5.5-cloud: 1080 lines, 1080 different (report, repetition), 108 reports, repetitions [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], lines written twice 0
+report-only again: out.txt identical
+Coverage of the 26 short fields with the token-sequence criterion of split-variation/window_coverage.py: a single-value field is covered when one of its labelled values is in the text the agent receives, a list field when all are. An occurrence is a report x labelled field x repetition. People and finances receive the identity section too. Without windows: every window at 0 (only the lines split gives). With windows: the windows of benchmark 3 for the model, unchanged. Both come from the same answer of split.
+Answers: 1080/1080. Reports with all 10 repetitions valid: 108/108. Failed attempts: 22 model, 10 service.
+Coverage, all labelled pairs: without windows 7.985%, with windows 27.161%, difference +19.2 points (test partition: 85.961% / 93.950%, +8.0 points).
+All | 1747 | 1395 (7.985%) / 4745 (27.161%) | 3350 / 0 | 1 / 12 | —
+Answers: 1080/1080. Reports with all 10 repetitions valid: 108/108. Failed attempts: 25 model, 5 service.
+Coverage, all labelled pairs: without windows 8.088%, with windows 24.058%, difference +16.0 points (test partition: 86.462% / 92.970%, +6.5 points).
+All | 1747 | 1413 (8.088%) / 4203 (24.058%) | 2790 / 0 | 0 / 17 | —
+== 4. a mixed-up session file stops everything
+[gemma4-31b-cloud] 0/1080 answers, 1080 left, about -; failed attempts 1 | 662ee446 rep 0: fatal: split: the sections are not those of the numbers on this report (file of the session mixed up)
+[gemma4-31b-cloud] 0/1080 answers, 1080 left, about -; failed attempts 2 | ef8accea rep 0: fatal: split: the sections are not those of the numbers on this report (file of the session mixed up)
+[gemma4-31b-cloud] 0/1080 answers, 1080 left, about -; failed attempts 3 | 42061446 rep 0: fatal: split: the sections are not those of the numbers on this report (file of the session mixed up)
+answers saved: 0
+== 5. the credit runs out: everything stops at the first failure
+[haiku-5.5-cloud] 0/1080 answers, 1080 left, about -; failed attempts 1 | b3a9ea7c rep 0: fatal: exit 3: [execution] node(split) (model_failed): model `m` (anthropic): the provider answered 400 (invalid_request_error)
+[haiku-5.5-cloud] 0/1080 answers, 1080 left, about -; failed attempts 2 | 662ee446 rep 0: fatal: exit 3: [execution] node(split) (model_failed): model `m` (anthropic): the provider answered 400 (invalid_request_error)
+[haiku-5.5-cloud] 0/1080 answers, 1080 left, about -; failed attempts 3 | ef8accea rep 0: fatal: exit 3: [execution] node(split) (model_failed): model `m` (anthropic): the provider answered 400 (invalid_request_error)
+[haiku-5.5-cloud] 0/1080 answers, 1080 left, about -; failed attempts 4 | 42061446 rep 0: fatal: exit 3: [execution] node(split) (model_failed): model `m` (anthropic): the provider answered 400 (invalid_request_error)
+stopped: a fatal error, see fails.csv
+failed attempts: 4, answers saved: 0

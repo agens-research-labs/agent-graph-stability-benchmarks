@@ -6,6 +6,9 @@ authors:
   - family-names: Gagliardi
     given-names: Fabio
 license: MIT
+version: 1.0.0
+date-released: 2026-12-11
+repository-code: "https://github.com/agens-research-labs/agent-graph-stability-benchmarks"
 preferred-citation:
   type: article
   title: "Stability and Context Containment of LLM Agent Graphs"

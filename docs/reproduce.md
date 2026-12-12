@@ -84,7 +84,7 @@ from the saved reports and CSV files. It uses Matplotlib (tested with 3.11.2). F
 The script reads `paper_results/` and writes six PNG files and a vector PDF in `figures/output/`. Figure 3 uses the
 `split` versus `split_fixed` rows in the benchmark 2 and 3 metrics CSVs. It plots the paired entropy difference for
 the short fields of each extraction agent, with 95% bootstrap intervals and Holm-adjusted sign-test markers.
-Figure 4 compares the context and precision estimates. In Figure 5, the area of each marker is proportional to the document count at the reported pair of entropy estimates. Figure 6 contrasts empty answers and entropy contributions.
+Figure 4 compares the context and precision estimates. In Figure 5, the area of each marker is proportional to the document count at the reported pair of entropy estimates. Figure 6 contrasts empty answers and entropy contributions. The first two groups use the labels “Coverage criterion met” and “Incomplete coverage”. A list with only some of its annotated items in the passage belongs to the second group.
 
 ## Commands by hand
 

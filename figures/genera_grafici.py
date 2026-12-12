@@ -279,7 +279,7 @@ def covered_values(benchmark):
                "entropy differences across document–field pairs.", size=(10.5, 4.55))
     left = fig.add_axes([0.287, 0.25, 0.275, 0.49])
     right = fig.add_axes([0.66, 0.25, 0.275, 0.49])
-    descriptions = ["Labeled value in context", "Labeled value outside context", "Unlabeled field"]
+    descriptions = ["Coverage criterion met", "Incomplete coverage", "Unlabeled field"]
     labels = [f"{label}\n{format_number(values[key][0], 0)} pairs" for label, key in zip(descriptions, keys)]
     for ax in (left, right):
         axis_x(ax, [0, 20, 40, 60, 80], 0)

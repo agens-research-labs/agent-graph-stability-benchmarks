@@ -16,7 +16,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.backends.backend_pdf import PdfPages
 from matplotlib.lines import Line2D
-from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
+from matplotlib.patches import FancyArrowPatch, FancyBboxPatch, Patch
 from matplotlib.path import Path as PlotPath
 from matplotlib.ticker import FixedLocator, FuncFormatter
 
@@ -46,6 +46,9 @@ RUNS = [
     ("gemma4-31b-cloud-random", "people · Gemma", GREEN),
 ]
 PRECISION = 0.022
+# Gemma's own precision margin: half of its difference split_fixed against single node, 0.038 bits
+# (benchmark-3/single_vs_fixed.txt; multi-input-test/README.md, "gemma, random order")
+GEMMA_PRECISION = 0.019
 
 plt.rcParams.update({
     "font.family": "DejaVu Sans",
@@ -332,7 +335,7 @@ def multiple_inputs(reports):
     axis_x(right, [-0.04, -0.02, 0, 0.02, 0.04])
     right.axvspan(-PRECISION, PRECISION, color=SHADE, zorder=0)
     right.axvline(0, color=GRAY, linewidth=1, zorder=2)
-    for y, (_, color, report) in enumerate(reports):
+    for y, (run_label, color, report) in enumerate(reports):
         _, actual, shuffled, *_ = select_report_row(report, "I(Y;X) real against shuffled")
         _, _, _, delta, low, high = select_report_row(report, "all reports")
         left.hlines(y, shuffled, actual, color=GRID, linewidth=2, zorder=3)
@@ -341,6 +344,9 @@ def multiple_inputs(reports):
         left.text(actual, y - 0.20, format_number(actual, 3), ha="center", va="bottom", fontsize=8.2)
         left.text(shuffled, y + 0.18, format_number(shuffled, 3), ha="center", va="top", fontsize=8.2, color=MUTED)
         interval(right, y, delta, low, high, color)
+        if run_label == "people · Gemma":
+            right.vlines([-GEMMA_PRECISION, GEMMA_PRECISION], y - 0.3, y + 0.3, color=color,
+                         linestyles=(0, (3, 2)), linewidth=1.2, zorder=2)
     left.set_title("A   Mutual information (bits)", loc="left", fontsize=11, weight="bold", pad=9)
     right.set_title("B   Entropy difference (bits)", loc="left", fontsize=11, weight="bold", pad=9)
     handles = [
@@ -349,8 +355,14 @@ def multiple_inputs(reports):
     ]
     fig.legend(handles=handles, loc="center left", bbox_to_anchor=(0.222, 0.15),
                frameon=False, ncol=2, fontsize=8.7, handletextpad=0.15)
-    fig.text(0.661, 0.119, "One input minus weighted mean across inputs\nPrecision margin ±0.022 bits",
-             fontsize=8.2, color=MUTED, linespacing=1.35)
+    margins = [
+        Patch(facecolor=SHADE, edgecolor="none", label=f"Precision margin ±{PRECISION} bits"),
+        Line2D([], [], color=GREEN, linestyle=(0, (3, 2)), linewidth=1.2,
+               label=f"Gemma precision margin ±{GEMMA_PRECISION} bits"),
+    ]
+    fig.legend(handles=margins, loc="upper left", bbox_to_anchor=(0.655, 0.128),
+               frameon=False, ncol=1, fontsize=8.2, handlelength=1.6, handletextpad=0.5, labelspacing=0.3)
+    fig.text(0.661, 0.155, "One input minus weighted mean across inputs", fontsize=8.2, color=MUTED, va="top")
     return fig
 
 

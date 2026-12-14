@@ -1,0 +1,195 @@
+# context-features: controls and preliminary count
+
+Files read: 76, md5 of the list 0a68e5edd5180adbf1d3558772570d8c.
+
+## Control: the coverage criterion gives again benchmark-3/empties_fixed_out.txt
+
+- gemma4-31b-cloud: 107 reports; covered 1584, missed 102, unlabelled 1096; empties_fixed_out.txt 1584, 102, 1096: equal
+- haiku-5.5-cloud: 108 reports; covered 1593, missed 114, unlabelled 1101; empties_fixed_out.txt 1593, 114, 1101: equal
+
+## Controls of reproduction of multi-input-test
+
+- gemma4-31b-cloud-random: contexts.json rebuilt from benchmark 3 and section.py, equal; report.md rebuilt in memory, byte-identical; I(Y;X) of 749 report x field pairs equal to run_multi.measures (largest difference 0.0e+00).
+- haiku-5.5-cloud-random: contexts.json rebuilt from benchmark 3 and section.py, equal; report.md rebuilt in memory, byte-identical; I(Y;X) of 756 report x field pairs equal to run_multi.measures (largest difference 0.0e+00).
+- haiku-5.5-cloud-finances-random: contexts.json rebuilt from benchmark 3 and section.py, equal; report.md rebuilt in memory, byte-identical; I(Y;X) of 648 report x field pairs equal to run_multi.measures (largest difference 0.0e+00).
+- haiku-5.5-cloud: contexts.json rebuilt from benchmark 3 and section.py, equal; report-threshold.md rebuilt in memory, byte-identical; I(Y;X) of 756 report x field pairs equal to run_multi.measures (largest difference 0.0e+00).
+- haiku-5.5-cloud (secondary) has the same texts and weights as haiku-5.5-cloud-random: its count is the same by construction and is not repeated.
+
+# Preliminary count
+
+Annotated: the field has at least one annotated value with words in the report. f = coverage criterion of the paper (Section 3.2) on the text the agent received, headings included.
+
+## gemma4-31b-cloud-random (people, main)
+
+Reports 107, texts 260, answers 2600; fields 7; report x field pairs 749: annotated 404, not annotated 345 (left out).
+
+| Annotated pairs | Pairs | Reports | Contexts per pair (mean) |
+|---|---|---|---|
+| one context | 152 | 40 | 1.00 |
+| f constant covered | 196 | 62 | 3.34 |
+| f constant not covered | 40 | 30 | 3.80 |
+| f variable | 16 | 13 | 3.50 |
+
+Headings: contexts x annotated fields where f on the received text (with headings) differs from f on the sections joined by a new line: 0.
+
+Pairs with f variable, per field:
+
+| Field | Annotated pairs with more than one context | f variable | Reports | Contexts (mean) | p(covered) (mean) |
+|---|---|---|---|---|---|
+| trustee_name | 60 | 6 | 6 | 3.50 | 0.533 |
+| trustee_title | 51 | 9 | 9 | 3.67 | 0.589 |
+| independent_examiner_name | 48 | 0 | 0 |  |  |
+| independent_examiner_company | 44 | 0 | 0 |  |  |
+| examination_date | 45 | 1 | 1 | 2.00 | 0.900 |
+| named_donor | 3 | 0 | 0 |  |  |
+| named_employee | 1 | 0 | 0 |  |  |
+
+List of the pairs with f variable: report, field, contexts, p(covered).
+
+    0fc65c0b  trustee_title                   5  0.9
+    34494626  trustee_name                    3  0.9
+    34494626  trustee_title                   3  0.9
+    37f95adc  trustee_title                   3  0.3
+    4fce33ce  trustee_name                    2  0.1
+    538e84d5  trustee_name                    3  0.9
+    538e84d5  trustee_title                   3  0.9
+    65eabe67  trustee_title                   4  0.6
+    69467d6f  trustee_title                   4  0.1
+    6e17926c  trustee_title                   4  0.7
+    8519c8a4  trustee_name                    4  0.6
+    9fb1ed85  trustee_name                    5  0.5
+    cc1b348b  trustee_name                    4  0.2
+    cc1b348b  trustee_title                   4  0.2
+    da50d954  examination_date                2  0.9
+    f13ee87d  trustee_title                   3  0.7
+
+## haiku-5.5-cloud-random (people, main)
+
+Reports 108, texts 666, answers 6660; fields 7; report x field pairs 756: annotated 409, not annotated 347 (left out).
+
+| Annotated pairs | Pairs | Reports | Contexts per pair (mean) |
+|---|---|---|---|
+| one context | 13 | 3 | 1.00 |
+| f constant covered | 291 | 101 | 6.20 |
+| f constant not covered | 44 | 32 | 7.34 |
+| f variable | 61 | 42 | 7.36 |
+
+Headings: contexts x annotated fields where f on the received text (with headings) differs from f on the sections joined by a new line: 0.
+
+Pairs with f variable, per field:
+
+| Field | Annotated pairs with more than one context | f variable | Reports | Contexts (mean) | p(covered) (mean) |
+|---|---|---|---|---|---|
+| trustee_name | 94 | 32 | 32 | 7.16 | 0.450 |
+| trustee_title | 78 | 23 | 23 | 7.43 | 0.509 |
+| independent_examiner_name | 80 | 1 | 1 | 5.00 | 0.800 |
+| independent_examiner_company | 64 | 2 | 2 | 7.00 | 0.600 |
+| examination_date | 73 | 1 | 1 | 10.00 | 0.900 |
+| named_donor | 4 | 1 | 1 | 10.00 | 0.100 |
+| named_employee | 3 | 1 | 1 | 10.00 | 0.100 |
+
+List of the pairs with f variable: report, field, contexts, p(covered).
+
+    04c04a3e  trustee_title                   6  0.9
+    0e766cae  independent_examiner_name       5  0.8
+    0fc65c0b  trustee_title                   8  0.9
+    1d9e2fd3  trustee_name                   10  0.9
+    1d9e2fd3  trustee_title                  10  0.8
+    29d675c6  trustee_name                   10  0.2
+    29d675c6  trustee_title                  10  0.1
+    29d675c6  examination_date               10  0.9
+    2ffec7de  trustee_name                   10  0.6
+    2ffec7de  trustee_title                  10  0.9
+    37f95adc  trustee_title                   9  0.1
+    381e377d  trustee_name                    6  0.2
+    381e377d  trustee_title                   6  0.3
+    4fce33ce  trustee_name                    8  0.1
+    538e84d5  trustee_title                   9  0.2
+    57f2f1b6  trustee_name                   10  0.9
+    57f2f1b6  trustee_title                  10  0.6
+    597b8709  trustee_name                    4  0.6
+    597b8709  trustee_title                   4  0.6
+    634ad0ab  trustee_name                    7  0.1
+    65c384d2  named_donor                    10  0.1
+    76d70cb4  trustee_name                    4  0.8
+    76d70cb4  trustee_title                   4  0.8
+    78a4f0cb  trustee_name                    4  0.2
+    78a4f0cb  trustee_title                   4  0.7
+    7df2918e  trustee_name                    9  0.3
+    83bb85f3  trustee_name                    5  0.4
+    8fbbeaa6  trustee_name                    7  0.1
+    95634e4b  trustee_name                    5  0.3
+    95634e4b  trustee_title                   5  0.3
+    9d771ccc  trustee_name                    4  0.1
+    9fb1ed85  trustee_title                   9  0.4
+    a89c60a1  trustee_name                   10  0.9
+    a9e8b5c5  trustee_name                    7  0.2
+    adc45340  trustee_name                   10  0.9
+    adc45340  trustee_title                  10  0.8
+    b6507049  trustee_name                    3  0.4
+    b6507049  trustee_title                   3  0.4
+    c11a2599  trustee_name                    3  0.7
+    c11a2599  trustee_title                   3  0.7
+    c5e0ffbd  trustee_name                   10  0.2
+    c5e0ffbd  trustee_title                  10  0.1
+    c66d7e10  independent_examiner_company    5  0.8
+    c8a97f88  trustee_name                   10  0.6
+    c8a97f88  trustee_title                  10  0.1
+    cc1b348b  trustee_name                    6  0.9
+    cc1b348b  trustee_title                   6  0.9
+    cc7f0a5c  trustee_name                    5  0.5
+    cefe7bd2  trustee_name                    8  0.1
+    d121ea37  trustee_name                    9  0.1
+    d121ea37  trustee_title                   9  0.3
+    da50d954  trustee_name                    9  0.1
+    dc9d94bb  trustee_name                    6  0.1
+    dd074bd0  trustee_name                    9  0.9
+    e16c277b  trustee_name                    5  0.7
+    e2f2a9ad  trustee_title                  10  0.2
+    e2f2a9ad  named_employee                 10  0.1
+    e71e6900  trustee_name                    6  0.6
+    e71e6900  trustee_title                   6  0.6
+    f13ee87d  independent_examiner_company    9  0.4
+    fea96b89  trustee_name                   10  0.7
+
+## haiku-5.5-cloud-finances-random (finances, main)
+
+Reports 108, texts 877, answers 8770; fields 6; report x field pairs 648: annotated 388, not annotated 260 (left out).
+
+| Annotated pairs | Pairs | Reports | Contexts per pair (mean) |
+|---|---|---|---|
+| one context | 0 | 0 |  |
+| f constant covered | 372 | 87 | 8.64 |
+| f constant not covered | 3 | 2 | 10.00 |
+| f variable | 13 | 10 | 8.23 |
+
+Headings: contexts x annotated fields where f on the received text (with headings) differs from f on the sections joined by a new line: 0.
+
+Pairs with f variable, per field:
+
+| Field | Annotated pairs with more than one context | f variable | Reports | Contexts (mean) | p(covered) (mean) |
+|---|---|---|---|---|---|
+| cash_in_hand_current_year_end | 81 | 1 | 1 | 7.00 | 0.200 |
+| cash_in_hand_previous_year_end | 78 | 4 | 4 | 8.75 | 0.425 |
+| net_assets_current_year_end | 69 | 1 | 1 | 8.00 | 0.100 |
+| net_assets_previous_year_end | 69 | 0 | 0 |  |  |
+| net_income_current_year_end | 46 | 4 | 4 | 8.25 | 0.525 |
+| net_income_previous_year_end | 45 | 3 | 3 | 8.00 | 0.433 |
+
+List of the pairs with f variable: report, field, contexts, p(covered).
+
+    4c9841b4  cash_in_hand_previous_year_end  8  0.9
+    63c81e57  cash_in_hand_previous_year_end 10  0.3
+    76ea6269  cash_in_hand_previous_year_end 10  0.3
+    7df2918e  net_income_current_year_end     7  0.5
+    7df2918e  net_income_previous_year_end    7  0.5
+    8fbbeaa6  net_income_current_year_end     7  0.6
+    8fbbeaa6  net_income_previous_year_end    7  0.6
+    92f8faea  net_assets_current_year_end     8  0.1
+    a89c60a1  net_income_current_year_end     9  0.2
+    dcd35119  cash_in_hand_current_year_end   7  0.2
+    dcd35119  cash_in_hand_previous_year_end  7  0.2
+    f13ee87d  net_income_current_year_end    10  0.8
+    fea96b89  net_income_previous_year_end   10  0.2
+
+md5 of the 76 files read: the same before and after.

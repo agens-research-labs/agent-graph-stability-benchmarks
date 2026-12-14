@@ -1,0 +1,575 @@
+# context-features: controls, preliminary count and measures
+
+Files read: 76, md5 of the list 0a68e5edd5180adbf1d3558772570d8c.
+
+## Control: the coverage criterion gives again benchmark-3/empties_fixed_out.txt
+
+- gemma4-31b-cloud: 107 reports; covered 1584, missed 102, unlabelled 1096; empties_fixed_out.txt 1584, 102, 1096: equal
+- haiku-5.5-cloud: 108 reports; covered 1593, missed 114, unlabelled 1101; empties_fixed_out.txt 1593, 114, 1101: equal
+
+## Controls of reproduction of multi-input-test
+
+- gemma4-31b-cloud-random: contexts.json rebuilt from benchmark 3 and section.py, equal; report.md rebuilt in memory, byte-identical; I(Y;X) of 749 report x field pairs equal to run_multi.measures (largest difference 0.0e+00).
+- haiku-5.5-cloud-random: contexts.json rebuilt from benchmark 3 and section.py, equal; report.md rebuilt in memory, byte-identical; I(Y;X) of 756 report x field pairs equal to run_multi.measures (largest difference 0.0e+00).
+- haiku-5.5-cloud-finances-random: contexts.json rebuilt from benchmark 3 and section.py, equal; report.md rebuilt in memory, byte-identical; I(Y;X) of 648 report x field pairs equal to run_multi.measures (largest difference 0.0e+00).
+- haiku-5.5-cloud: contexts.json rebuilt from benchmark 3 and section.py, equal; report-threshold.md rebuilt in memory, byte-identical; I(Y;X) of 756 report x field pairs equal to run_multi.measures (largest difference 0.0e+00).
+- haiku-5.5-cloud (secondary) has the same texts and weights as haiku-5.5-cloud-random: its count is the same by construction and is not repeated.
+
+# Preliminary count
+
+Annotated: the field has at least one annotated value with words in the report. f = coverage criterion of the paper (Section 3.2) on the text the agent received, headings included.
+
+## gemma4-31b-cloud-random (people, main)
+
+Reports 107, texts 260, answers 2600; fields 7; report x field pairs 749: annotated 404, not annotated 345 (left out).
+
+| Annotated pairs | Pairs | Reports | Contexts per pair (mean) |
+|---|---|---|---|
+| one context | 152 | 40 | 1.00 |
+| f constant covered | 196 | 62 | 3.34 |
+| f constant not covered | 40 | 30 | 3.80 |
+| f variable | 16 | 13 | 3.50 |
+
+Headings: contexts x annotated fields where f on the received text (with headings) differs from f on the sections joined by a new line: 0.
+
+Pairs with f variable, per field:
+
+| Field | Annotated pairs with more than one context | f variable | Reports | Contexts (mean) | p(covered) (mean) |
+|---|---|---|---|---|---|
+| trustee_name | 60 | 6 | 6 | 3.50 | 0.533 |
+| trustee_title | 51 | 9 | 9 | 3.67 | 0.589 |
+| independent_examiner_name | 48 | 0 | 0 |  |  |
+| independent_examiner_company | 44 | 0 | 0 |  |  |
+| examination_date | 45 | 1 | 1 | 2.00 | 0.900 |
+| named_donor | 3 | 0 | 0 |  |  |
+| named_employee | 1 | 0 | 0 |  |  |
+
+List of the pairs with f variable: report, field, contexts, p(covered).
+
+    0fc65c0b  trustee_title                   5  0.9
+    34494626  trustee_name                    3  0.9
+    34494626  trustee_title                   3  0.9
+    37f95adc  trustee_title                   3  0.3
+    4fce33ce  trustee_name                    2  0.1
+    538e84d5  trustee_name                    3  0.9
+    538e84d5  trustee_title                   3  0.9
+    65eabe67  trustee_title                   4  0.6
+    69467d6f  trustee_title                   4  0.1
+    6e17926c  trustee_title                   4  0.7
+    8519c8a4  trustee_name                    4  0.6
+    9fb1ed85  trustee_name                    5  0.5
+    cc1b348b  trustee_name                    4  0.2
+    cc1b348b  trustee_title                   4  0.2
+    da50d954  examination_date                2  0.9
+    f13ee87d  trustee_title                   3  0.7
+
+## haiku-5.5-cloud-random (people, main)
+
+Reports 108, texts 666, answers 6660; fields 7; report x field pairs 756: annotated 409, not annotated 347 (left out).
+
+| Annotated pairs | Pairs | Reports | Contexts per pair (mean) |
+|---|---|---|---|
+| one context | 13 | 3 | 1.00 |
+| f constant covered | 291 | 101 | 6.20 |
+| f constant not covered | 44 | 32 | 7.34 |
+| f variable | 61 | 42 | 7.36 |
+
+Headings: contexts x annotated fields where f on the received text (with headings) differs from f on the sections joined by a new line: 0.
+
+Pairs with f variable, per field:
+
+| Field | Annotated pairs with more than one context | f variable | Reports | Contexts (mean) | p(covered) (mean) |
+|---|---|---|---|---|---|
+| trustee_name | 94 | 32 | 32 | 7.16 | 0.450 |
+| trustee_title | 78 | 23 | 23 | 7.43 | 0.509 |
+| independent_examiner_name | 80 | 1 | 1 | 5.00 | 0.800 |
+| independent_examiner_company | 64 | 2 | 2 | 7.00 | 0.600 |
+| examination_date | 73 | 1 | 1 | 10.00 | 0.900 |
+| named_donor | 4 | 1 | 1 | 10.00 | 0.100 |
+| named_employee | 3 | 1 | 1 | 10.00 | 0.100 |
+
+List of the pairs with f variable: report, field, contexts, p(covered).
+
+    04c04a3e  trustee_title                   6  0.9
+    0e766cae  independent_examiner_name       5  0.8
+    0fc65c0b  trustee_title                   8  0.9
+    1d9e2fd3  trustee_name                   10  0.9
+    1d9e2fd3  trustee_title                  10  0.8
+    29d675c6  trustee_name                   10  0.2
+    29d675c6  trustee_title                  10  0.1
+    29d675c6  examination_date               10  0.9
+    2ffec7de  trustee_name                   10  0.6
+    2ffec7de  trustee_title                  10  0.9
+    37f95adc  trustee_title                   9  0.1
+    381e377d  trustee_name                    6  0.2
+    381e377d  trustee_title                   6  0.3
+    4fce33ce  trustee_name                    8  0.1
+    538e84d5  trustee_title                   9  0.2
+    57f2f1b6  trustee_name                   10  0.9
+    57f2f1b6  trustee_title                  10  0.6
+    597b8709  trustee_name                    4  0.6
+    597b8709  trustee_title                   4  0.6
+    634ad0ab  trustee_name                    7  0.1
+    65c384d2  named_donor                    10  0.1
+    76d70cb4  trustee_name                    4  0.8
+    76d70cb4  trustee_title                   4  0.8
+    78a4f0cb  trustee_name                    4  0.2
+    78a4f0cb  trustee_title                   4  0.7
+    7df2918e  trustee_name                    9  0.3
+    83bb85f3  trustee_name                    5  0.4
+    8fbbeaa6  trustee_name                    7  0.1
+    95634e4b  trustee_name                    5  0.3
+    95634e4b  trustee_title                   5  0.3
+    9d771ccc  trustee_name                    4  0.1
+    9fb1ed85  trustee_title                   9  0.4
+    a89c60a1  trustee_name                   10  0.9
+    a9e8b5c5  trustee_name                    7  0.2
+    adc45340  trustee_name                   10  0.9
+    adc45340  trustee_title                  10  0.8
+    b6507049  trustee_name                    3  0.4
+    b6507049  trustee_title                   3  0.4
+    c11a2599  trustee_name                    3  0.7
+    c11a2599  trustee_title                   3  0.7
+    c5e0ffbd  trustee_name                   10  0.2
+    c5e0ffbd  trustee_title                  10  0.1
+    c66d7e10  independent_examiner_company    5  0.8
+    c8a97f88  trustee_name                   10  0.6
+    c8a97f88  trustee_title                  10  0.1
+    cc1b348b  trustee_name                    6  0.9
+    cc1b348b  trustee_title                   6  0.9
+    cc7f0a5c  trustee_name                    5  0.5
+    cefe7bd2  trustee_name                    8  0.1
+    d121ea37  trustee_name                    9  0.1
+    d121ea37  trustee_title                   9  0.3
+    da50d954  trustee_name                    9  0.1
+    dc9d94bb  trustee_name                    6  0.1
+    dd074bd0  trustee_name                    9  0.9
+    e16c277b  trustee_name                    5  0.7
+    e2f2a9ad  trustee_title                  10  0.2
+    e2f2a9ad  named_employee                 10  0.1
+    e71e6900  trustee_name                    6  0.6
+    e71e6900  trustee_title                   6  0.6
+    f13ee87d  independent_examiner_company    9  0.4
+    fea96b89  trustee_name                   10  0.7
+
+## haiku-5.5-cloud-finances-random (finances, main)
+
+Reports 108, texts 877, answers 8770; fields 6; report x field pairs 648: annotated 388, not annotated 260 (left out).
+
+| Annotated pairs | Pairs | Reports | Contexts per pair (mean) |
+|---|---|---|---|
+| one context | 0 | 0 |  |
+| f constant covered | 372 | 87 | 8.64 |
+| f constant not covered | 3 | 2 | 10.00 |
+| f variable | 13 | 10 | 8.23 |
+
+Headings: contexts x annotated fields where f on the received text (with headings) differs from f on the sections joined by a new line: 0.
+
+Pairs with f variable, per field:
+
+| Field | Annotated pairs with more than one context | f variable | Reports | Contexts (mean) | p(covered) (mean) |
+|---|---|---|---|---|---|
+| cash_in_hand_current_year_end | 81 | 1 | 1 | 7.00 | 0.200 |
+| cash_in_hand_previous_year_end | 78 | 4 | 4 | 8.75 | 0.425 |
+| net_assets_current_year_end | 69 | 1 | 1 | 8.00 | 0.100 |
+| net_assets_previous_year_end | 69 | 0 | 0 |  |  |
+| net_income_current_year_end | 46 | 4 | 4 | 8.25 | 0.525 |
+| net_income_previous_year_end | 45 | 3 | 3 | 8.00 | 0.433 |
+
+List of the pairs with f variable: report, field, contexts, p(covered).
+
+    4c9841b4  cash_in_hand_previous_year_end  8  0.9
+    63c81e57  cash_in_hand_previous_year_end 10  0.3
+    76ea6269  cash_in_hand_previous_year_end 10  0.3
+    7df2918e  net_income_current_year_end     7  0.5
+    7df2918e  net_income_previous_year_end    7  0.5
+    8fbbeaa6  net_income_current_year_end     7  0.6
+    8fbbeaa6  net_income_previous_year_end    7  0.6
+    92f8faea  net_assets_current_year_end     8  0.1
+    a89c60a1  net_income_current_year_end     9  0.2
+    dcd35119  cash_in_hand_current_year_end   7  0.2
+    dcd35119  cash_in_hand_previous_year_end  7  0.2
+    f13ee87d  net_income_current_year_end    10  0.8
+    fea96b89  net_income_previous_year_end   10  0.2
+
+# Measures
+
+I(Y;X) and I(Y;f(X)) plug-in, no Miller-Madow correction; the contexts of a class of f aggregated with their weights p(x). Δ = I(Y;X) − I(Y;f(X)). Inequality I(Y;f(X)) ≤ I(Y;X) checked on every pair and every shuffle. The difference is not an effect of coverage (PROTOCOL.md). The secondary run is a sensitivity analysis on other answers to the same contexts, never pooled with the main runs.
+
+## gemma4-31b-cloud-random (people, main)
+
+Annotated pairs with more than one context: 252 in 63 reports (annotated pairs with one context, I = 0 by construction, left out: 152). Shuffles: 1000 per pair, seed 20261214, the same permutation for I(Y;X) and I(Y;f(X)).
+
+### Where the observed I(Y;X) lies
+
+Sum of I(Y;X) over the pairs of a group, as a share of the sum over all the pairs; beside it the same share for the mean of the shuffles (the empirical reference with no association between context and answer).
+
+| Group | Pairs | Reports | Sum I(Y;X) | Share | Sum I(Y;X) shuffled | Share shuffled |
+|---|---|---|---|---|---|---|
+| f variable | 16 | 13 | 4.485 | 20.6% | 0.727 | 18.4% |
+| f constant covered | 196 | 62 | 11.858 | 54.4% | 2.219 | 56.1% |
+| f constant not covered | 40 | 30 | 5.454 | 25.0% | 1.010 | 25.5% |
+| all | 252 | 63 | 21.798 | 100.0% | 3.956 | 100.0% |
+
+### Pooled over the pairs (means)
+
+On the constant groups I(Y;f(X)) = 0 and Δ = I(Y;X) by construction. Share kept: sum I(Y;f(X)) / sum I(Y;X).
+
+| Group | Pairs | I(Y;X) | shuffled | I(Y;f(X)) | shuffled | Δ | shuffled | Share kept | Share kept, shuffled | H(f) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| f variable | 16 | 0.280 | 0.045 | 0.251 | 0.020 | 0.029 | 0.025 | 89.7% | 44.6% | 0.674 |
+| f constant covered | 196 | 0.061 | 0.011 | 0.000 | 0.000 | 0.061 | 0.011 | 0.0% | 0.0% | 0.000 |
+| f constant not covered | 40 | 0.136 | 0.025 | 0.000 | 0.000 | 0.136 | 0.025 | 0.0% | 0.0% | 0.000 |
+| all | 252 | 0.086 | 0.016 | 0.016 | 0.001 | 0.071 | 0.014 | 18.5% | 8.2% | 0.043 |
+
+### Per report (mean over its pairs of the group), then mean over the reports
+
+95% bootstrap interval over the reports (4,000 resamples, seed 0), I(Y;X), I(Y;f(X)) and Δ of a report resampled together. Descriptive, no test.
+
+| Group | Reports | I(Y;X) [95% CI] | I(Y;f(X)) [95% CI] | Δ [95% CI] |
+|---|---|---|---|---|
+| f variable | 13 | 0.278 [0.127, 0.446] | 0.247 [0.108, 0.403] | 0.031 [0.008, 0.063] |
+| f constant covered | 62 | 0.060 [0.035, 0.091] | 0.000 [0.000, 0.000] | 0.060 [0.035, 0.091] |
+| f constant not covered | 30 | 0.123 [0.025, 0.238] | 0.000 [0.000, 0.000] | 0.123 [0.025, 0.238] |
+| all | 63 | 0.089 [0.058, 0.127] | 0.024 [0.006, 0.052] | 0.065 [0.041, 0.093] |
+
+### Per field, pairs with f variable
+
+| Field | Pairs | Reports | I(Y;X) | shuffled | I(Y;f(X)) | shuffled | Share kept |
+|---|---|---|---|---|---|---|---|
+| trustee_name | 6 | 6 | 0.168 | 0.048 | 0.118 | 0.021 | 70.6% |
+| trustee_title | 9 | 9 | 0.335 | 0.047 | 0.316 | 0.021 | 94.4% |
+| independent_examiner_name | 0 | 0 | | | | | |
+| independent_examiner_company | 0 | 0 | | | | | |
+| examination_date | 1 | 1 | 0.469 | 0.014 | 0.469 | 0.014 | 100.0% |
+| named_donor | 0 | 0 | | | | | |
+| named_employee | 0 | 0 | | | | | |
+
+### Pairs with f variable
+
+Share ≥: share of the shuffles with a value at least as large as the real one (descriptive).
+
+| Report | Field | Contexts | p(covered) | I(Y;X) | shuffled | share ≥ | I(Y;f(X)) | shuffled | share ≥ | H(f) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 0fc65c0b | trustee_title | 5 | 0.9 | 0.000 | 0.000 | 1.000 | 0.000 | 0.000 | 1.000 | 0.469 |
+| 34494626 | trustee_name | 3 | 0.9 | 0.036 | 0.053 | 0.641 | 0.025 | 0.013 | 0.171 | 0.469 |
+| 34494626 | trustee_title | 3 | 0.9 | 0.469 | 0.043 | 0.000 | 0.469 | 0.010 | 0.000 | 0.469 |
+| 37f95adc | trustee_title | 3 | 0.3 | 0.054 | 0.051 | 0.353 | 0.054 | 0.031 | 0.353 | 0.881 |
+| 4fce33ce | trustee_name | 2 | 0.1 | 0.000 | 0.000 | 1.000 | 0.000 | 0.000 | 1.000 | 0.469 |
+| 538e84d5 | trustee_name | 3 | 0.9 | 0.547 | 0.124 | 0.000 | 0.469 | 0.063 | 0.000 | 0.469 |
+| 538e84d5 | trustee_title | 3 | 0.9 | 0.000 | 0.000 | 1.000 | 0.000 | 0.000 | 1.000 | 0.469 |
+| 65eabe67 | trustee_title | 4 | 0.6 | 0.046 | 0.041 | 0.512 | 0.046 | 0.025 | 0.260 | 0.971 |
+| 69467d6f | trustee_title | 4 | 0.1 | 0.000 | 0.000 | 1.000 | 0.000 | 0.000 | 1.000 | 0.469 |
+| 6e17926c | trustee_title | 4 | 0.7 | 0.774 | 0.052 | 0.000 | 0.736 | 0.016 | 0.000 | 0.881 |
+| 8519c8a4 | trustee_name | 4 | 0.6 | 0.034 | 0.044 | 1.000 | 0.007 | 0.025 | 1.000 | 0.971 |
+| 9fb1ed85 | trustee_name | 5 | 0.5 | 0.389 | 0.069 | 0.000 | 0.209 | 0.024 | 0.000 | 1.000 |
+| cc1b348b | trustee_name | 4 | 0.2 | 0.000 | 0.000 | 1.000 | 0.000 | 0.000 | 1.000 | 0.722 |
+| cc1b348b | trustee_title | 4 | 0.2 | 0.690 | 0.156 | 0.000 | 0.657 | 0.044 | 0.000 | 0.722 |
+| da50d954 | examination_date | 2 | 0.9 | 0.469 | 0.014 | 0.000 | 0.469 | 0.014 | 0.000 | 0.469 |
+| f13ee87d | trustee_title | 3 | 0.7 | 0.978 | 0.081 | 0.000 | 0.881 | 0.058 | 0.000 | 0.881 |
+
+## haiku-5.5-cloud-random (people, main)
+
+Annotated pairs with more than one context: 396 in 101 reports (annotated pairs with one context, I = 0 by construction, left out: 13). Shuffles: 1000 per pair, seed 20261214, the same permutation for I(Y;X) and I(Y;f(X)).
+
+### Where the observed I(Y;X) lies
+
+Sum of I(Y;X) over the pairs of a group, as a share of the sum over all the pairs; beside it the same share for the mean of the shuffles (the empirical reference with no association between context and answer).
+
+| Group | Pairs | Reports | Sum I(Y;X) | Share | Sum I(Y;X) shuffled | Share shuffled |
+|---|---|---|---|---|---|---|
+| f variable | 61 | 42 | 40.747 | 37.0% | 10.631 | 37.1% |
+| f constant covered | 291 | 101 | 51.979 | 47.2% | 13.454 | 47.0% |
+| f constant not covered | 44 | 32 | 17.325 | 15.7% | 4.563 | 15.9% |
+| all | 396 | 101 | 110.051 | 100.0% | 28.649 | 100.0% |
+
+### Pooled over the pairs (means)
+
+On the constant groups I(Y;f(X)) = 0 and Δ = I(Y;X) by construction. Share kept: sum I(Y;f(X)) / sum I(Y;X).
+
+| Group | Pairs | I(Y;X) | shuffled | I(Y;f(X)) | shuffled | Δ | shuffled | Share kept | Share kept, shuffled | H(f) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| f variable | 61 | 0.668 | 0.174 | 0.233 | 0.028 | 0.435 | 0.146 | 34.9% | 16.3% | 0.698 |
+| f constant covered | 291 | 0.179 | 0.046 | 0.000 | 0.000 | 0.179 | 0.046 | 0.0% | 0.0% | 0.000 |
+| f constant not covered | 44 | 0.394 | 0.104 | 0.000 | 0.000 | 0.394 | 0.104 | 0.0% | 0.0% | 0.000 |
+| all | 396 | 0.278 | 0.072 | 0.036 | 0.004 | 0.242 | 0.068 | 12.9% | 6.1% | 0.108 |
+
+### Per report (mean over its pairs of the group), then mean over the reports
+
+95% bootstrap interval over the reports (4,000 resamples, seed 0), I(Y;X), I(Y;f(X)) and Δ of a report resampled together. Descriptive, no test.
+
+| Group | Reports | I(Y;X) [95% CI] | I(Y;f(X)) [95% CI] | Δ [95% CI] |
+|---|---|---|---|---|
+| f variable | 42 | 0.626 [0.456, 0.817] | 0.220 [0.148, 0.299] | 0.406 [0.264, 0.568] |
+| f constant covered | 101 | 0.172 [0.135, 0.214] | 0.000 [0.000, 0.000] | 0.172 [0.135, 0.214] |
+| f constant not covered | 32 | 0.344 [0.203, 0.507] | 0.000 [0.000, 0.000] | 0.344 [0.203, 0.507] |
+| all | 101 | 0.263 [0.213, 0.318] | 0.033 [0.021, 0.048] | 0.229 [0.185, 0.278] |
+
+### Per field, pairs with f variable
+
+| Field | Pairs | Reports | I(Y;X) | shuffled | I(Y;f(X)) | shuffled | Share kept |
+|---|---|---|---|---|---|---|---|
+| trustee_name | 32 | 32 | 0.529 | 0.140 | 0.174 | 0.025 | 32.9% |
+| trustee_title | 23 | 23 | 0.778 | 0.201 | 0.276 | 0.031 | 35.5% |
+| independent_examiner_name | 1 | 1 | 0.846 | 0.106 | 0.722 | 0.029 | 85.4% |
+| independent_examiner_company | 2 | 2 | 0.461 | 0.062 | 0.361 | 0.011 | 78.3% |
+| examination_date | 1 | 1 | 0.792 | 0.070 | 0.074 | 0.007 | 9.3% |
+| named_donor | 1 | 1 | 2.450 | 0.851 | 0.331 | 0.105 | 13.5% |
+| named_employee | 1 | 1 | 0.922 | 0.399 | 0.469 | 0.049 | 50.9% |
+
+### Pairs with f variable
+
+Share ≥: share of the shuffles with a value at least as large as the real one (descriptive).
+
+| Report | Field | Contexts | p(covered) | I(Y;X) | shuffled | share ≥ | I(Y;f(X)) | shuffled | share ≥ | H(f) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 04c04a3e | trustee_title | 6 | 0.9 | 0.781 | 0.134 | 0.000 | 0.034 | 0.019 | 0.174 | 0.469 |
+| 0e766cae | independent_examiner_name | 5 | 0.8 | 0.846 | 0.106 | 0.000 | 0.722 | 0.029 | 0.000 | 0.722 |
+| 0fc65c0b | trustee_title | 8 | 0.9 | 0.000 | 0.000 | 1.000 | 0.000 | 0.000 | 1.000 | 0.469 |
+| 1d9e2fd3 | trustee_name | 10 | 0.9 | 2.573 | 1.125 | 0.000 | 0.469 | 0.134 | 0.000 | 0.469 |
+| 1d9e2fd3 | trustee_title | 10 | 0.8 | 1.411 | 0.260 | 0.000 | 0.435 | 0.030 | 0.000 | 0.722 |
+| 29d675c6 | trustee_name | 10 | 0.2 | 0.752 | 0.151 | 0.000 | 0.043 | 0.017 | 0.068 | 0.722 |
+| 29d675c6 | trustee_title | 10 | 0.1 | 1.497 | 0.267 | 0.000 | 0.269 | 0.031 | 0.000 | 0.469 |
+| 29d675c6 | examination_date | 10 | 0.9 | 0.792 | 0.070 | 0.000 | 0.074 | 0.007 | 0.006 | 0.469 |
+| 2ffec7de | trustee_name | 10 | 0.6 | 0.666 | 0.110 | 0.000 | 0.161 | 0.017 | 0.000 | 0.971 |
+| 2ffec7de | trustee_title | 10 | 0.9 | 0.469 | 0.079 | 0.000 | 0.469 | 0.009 | 0.000 | 0.469 |
+| 37f95adc | trustee_title | 9 | 0.1 | 1.729 | 0.477 | 0.000 | 0.186 | 0.059 | 0.001 | 0.469 |
+| 381e377d | trustee_name | 6 | 0.2 | 0.000 | 0.000 | 1.000 | 0.000 | 0.000 | 1.000 | 0.722 |
+| 381e377d | trustee_title | 6 | 0.3 | 0.000 | 0.000 | 1.000 | 0.000 | 0.000 | 1.000 | 0.881 |
+| 4fce33ce | trustee_name | 8 | 0.1 | 0.469 | 0.077 | 0.000 | 0.016 | 0.009 | 0.331 | 0.469 |
+| 538e84d5 | trustee_title | 9 | 0.2 | 0.000 | 0.000 | 1.000 | 0.000 | 0.000 | 1.000 | 0.722 |
+| 57f2f1b6 | trustee_name | 10 | 0.9 | 0.771 | 0.164 | 0.000 | 0.133 | 0.020 | 0.001 | 0.469 |
+| 57f2f1b6 | trustee_title | 10 | 0.6 | 1.547 | 0.356 | 0.000 | 0.971 | 0.041 | 0.000 | 0.971 |
+| 597b8709 | trustee_name | 4 | 0.6 | 0.650 | 0.185 | 0.000 | 0.480 | 0.068 | 0.000 | 0.971 |
+| 597b8709 | trustee_title | 4 | 0.6 | 0.000 | 0.000 | 1.000 | 0.000 | 0.000 | 1.000 | 0.971 |
+| 634ad0ab | trustee_name | 7 | 0.1 | 0.000 | 0.000 | 1.000 | 0.000 | 0.000 | 1.000 | 0.469 |
+| 65c384d2 | named_donor | 10 | 0.1 | 2.450 | 0.851 | 0.000 | 0.331 | 0.105 | 0.000 | 0.469 |
+| 76d70cb4 | trustee_name | 4 | 0.8 | 0.000 | 0.000 | 1.000 | 0.000 | 0.000 | 1.000 | 0.722 |
+| 76d70cb4 | trustee_title | 4 | 0.8 | 0.722 | 0.055 | 0.000 | 0.722 | 0.018 | 0.000 | 0.722 |
+| 78a4f0cb | trustee_name | 4 | 0.2 | 0.000 | 0.000 | 1.000 | 0.000 | 0.000 | 1.000 | 0.722 |
+| 78a4f0cb | trustee_title | 4 | 0.7 | 0.535 | 0.061 | 0.000 | 0.200 | 0.023 | 0.004 | 0.881 |
+| 7df2918e | trustee_name | 9 | 0.3 | 0.034 | 0.036 | 1.000 | 0.018 | 0.010 | 0.356 | 0.881 |
+| 83bb85f3 | trustee_name | 5 | 0.4 | 1.290 | 0.127 | 0.000 | 0.971 | 0.057 | 0.000 | 0.971 |
+| 8fbbeaa6 | trustee_name | 7 | 0.1 | 0.000 | 0.000 | 1.000 | 0.000 | 0.000 | 1.000 | 0.469 |
+| 95634e4b | trustee_name | 5 | 0.3 | 0.230 | 0.067 | 0.002 | 0.111 | 0.016 | 0.003 | 0.881 |
+| 95634e4b | trustee_title | 5 | 0.3 | 0.230 | 0.068 | 0.005 | 0.111 | 0.017 | 0.006 | 0.881 |
+| 9d771ccc | trustee_name | 4 | 0.1 | 0.034 | 0.035 | 1.000 | 0.034 | 0.012 | 0.255 | 0.469 |
+| 9fb1ed85 | trustee_title | 9 | 0.4 | 0.608 | 0.174 | 0.000 | 0.169 | 0.029 | 0.000 | 0.971 |
+| a89c60a1 | trustee_name | 10 | 0.9 | 0.000 | 0.000 | 1.000 | 0.000 | 0.000 | 1.000 | 0.469 |
+| a9e8b5c5 | trustee_name | 7 | 0.2 | 0.922 | 0.145 | 0.000 | 0.722 | 0.018 | 0.000 | 0.722 |
+| adc45340 | trustee_name | 10 | 0.9 | 0.815 | 0.070 | 0.000 | 0.136 | 0.007 | 0.000 | 0.469 |
+| adc45340 | trustee_title | 10 | 0.8 | 1.561 | 0.229 | 0.000 | 0.722 | 0.024 | 0.000 | 0.722 |
+| b6507049 | trustee_name | 3 | 0.4 | 0.407 | 0.057 | 0.000 | 0.407 | 0.033 | 0.000 | 0.971 |
+| b6507049 | trustee_title | 3 | 0.4 | 0.616 | 0.166 | 0.000 | 0.616 | 0.097 | 0.000 | 0.971 |
+| c11a2599 | trustee_name | 3 | 0.7 | 0.000 | 0.000 | 1.000 | 0.000 | 0.000 | 1.000 | 0.881 |
+| c11a2599 | trustee_title | 3 | 0.7 | 0.000 | 0.000 | 1.000 | 0.000 | 0.000 | 1.000 | 0.881 |
+| c5e0ffbd | trustee_name | 10 | 0.2 | 0.721 | 0.147 | 0.000 | 0.368 | 0.015 | 0.000 | 0.722 |
+| c5e0ffbd | trustee_title | 10 | 0.1 | 0.766 | 0.102 | 0.000 | 0.101 | 0.012 | 0.002 | 0.469 |
+| c66d7e10 | independent_examiner_company | 5 | 0.8 | 0.922 | 0.123 | 0.000 | 0.722 | 0.022 | 0.000 | 0.722 |
+| c8a97f88 | trustee_name | 10 | 0.6 | 2.119 | 1.005 | 0.000 | 0.916 | 0.207 | 0.000 | 0.971 |
+| c8a97f88 | trustee_title | 10 | 0.1 | 1.106 | 0.691 | 0.000 | 0.062 | 0.085 | 0.772 | 0.469 |
+| cc1b348b | trustee_name | 6 | 0.9 | 0.000 | 0.000 | 1.000 | 0.000 | 0.000 | 1.000 | 0.469 |
+| cc1b348b | trustee_title | 6 | 0.9 | 0.761 | 0.432 | 0.000 | 0.429 | 0.069 | 0.000 | 0.469 |
+| cc7f0a5c | trustee_name | 5 | 0.5 | 0.485 | 0.125 | 0.000 | 0.169 | 0.062 | 0.044 | 1.000 |
+| cefe7bd2 | trustee_name | 8 | 0.1 | 0.390 | 0.075 | 0.000 | 0.014 | 0.009 | 0.347 | 0.469 |
+| d121ea37 | trustee_name | 9 | 0.1 | 1.707 | 0.410 | 0.000 | 0.122 | 0.048 | 0.011 | 0.469 |
+| d121ea37 | trustee_title | 9 | 0.3 | 0.899 | 0.218 | 0.000 | 0.222 | 0.025 | 0.000 | 0.881 |
+| da50d954 | trustee_name | 9 | 0.1 | 0.000 | 0.000 | 1.000 | 0.000 | 0.000 | 1.000 | 0.469 |
+| dc9d94bb | trustee_name | 6 | 0.1 | 0.766 | 0.058 | 0.000 | 0.001 | 0.009 | 0.690 | 0.469 |
+| dd074bd0 | trustee_name | 9 | 0.9 | 0.469 | 0.164 | 0.000 | 0.016 | 0.020 | 0.674 | 0.469 |
+| e16c277b | trustee_name | 5 | 0.7 | 0.362 | 0.064 | 0.000 | 0.208 | 0.016 | 0.000 | 0.881 |
+| e2f2a9ad | trustee_title | 10 | 0.2 | 2.201 | 0.774 | 0.000 | 0.553 | 0.104 | 0.000 | 0.722 |
+| e2f2a9ad | named_employee | 10 | 0.1 | 0.922 | 0.399 | 0.000 | 0.469 | 0.049 | 0.000 | 0.469 |
+| e71e6900 | trustee_name | 6 | 0.6 | 0.000 | 0.000 | 1.000 | 0.000 | 0.000 | 1.000 | 0.971 |
+| e71e6900 | trustee_title | 6 | 0.6 | 0.457 | 0.068 | 0.000 | 0.078 | 0.018 | 0.039 | 0.971 |
+| f13ee87d | independent_examiner_company | 9 | 0.4 | 0.000 | 0.000 | 1.000 | 0.000 | 0.000 | 1.000 | 0.971 |
+| fea96b89 | trustee_name | 10 | 0.7 | 0.288 | 0.072 | 0.000 | 0.050 | 0.008 | 0.011 | 0.881 |
+
+## haiku-5.5-cloud-finances-random (finances, main)
+
+Annotated pairs with more than one context: 388 in 88 reports (annotated pairs with one context, I = 0 by construction, left out: 0). Shuffles: 1000 per pair, seed 20261214, the same permutation for I(Y;X) and I(Y;f(X)).
+
+### Where the observed I(Y;X) lies
+
+Sum of I(Y;X) over the pairs of a group, as a share of the sum over all the pairs; beside it the same share for the mean of the shuffles (the empirical reference with no association between context and answer).
+
+| Group | Pairs | Reports | Sum I(Y;X) | Share | Sum I(Y;X) shuffled | Share shuffled |
+|---|---|---|---|---|---|---|
+| f variable | 13 | 10 | 4.988 | 11.2% | 1.207 | 12.5% |
+| f constant covered | 372 | 87 | 38.979 | 87.7% | 8.183 | 84.7% |
+| f constant not covered | 3 | 2 | 0.457 | 1.0% | 0.267 | 2.8% |
+| all | 388 | 88 | 44.423 | 100.0% | 9.656 | 100.0% |
+
+### Pooled over the pairs (means)
+
+On the constant groups I(Y;f(X)) = 0 and Δ = I(Y;X) by construction. Share kept: sum I(Y;f(X)) / sum I(Y;X).
+
+| Group | Pairs | I(Y;X) | shuffled | I(Y;f(X)) | shuffled | Δ | shuffled | Share kept | Share kept, shuffled | H(f) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| f variable | 13 | 0.384 | 0.093 | 0.081 | 0.012 | 0.303 | 0.080 | 21.1% | 13.4% | 0.789 |
+| f constant covered | 372 | 0.105 | 0.022 | 0.000 | 0.000 | 0.105 | 0.022 | 0.0% | 0.0% | 0.000 |
+| f constant not covered | 3 | 0.152 | 0.089 | 0.000 | 0.000 | 0.152 | 0.089 | 0.0% | 0.0% | 0.000 |
+| all | 388 | 0.114 | 0.025 | 0.003 | 0.000 | 0.112 | 0.024 | 2.4% | 1.7% | 0.026 |
+
+### Per report (mean over its pairs of the group), then mean over the reports
+
+95% bootstrap interval over the reports (4,000 resamples, seed 0), I(Y;X), I(Y;f(X)) and Δ of a report resampled together. Descriptive, no test.
+
+| Group | Reports | I(Y;X) [95% CI] | I(Y;f(X)) [95% CI] | Δ [95% CI] |
+|---|---|---|---|---|
+| f variable | 10 | 0.499 [0.125, 0.974] | 0.105 [0.016, 0.216] | 0.394 [0.099, 0.759] |
+| f constant covered | 87 | 0.118 [0.069, 0.174] | 0.000 [0.000, 0.000] | 0.118 [0.069, 0.174] |
+| f constant not covered | 2 | 0.114 [0.000, 0.228] | 0.000 [0.000, 0.000] | 0.114 [0.000, 0.228] |
+| all | 88 | 0.124 [0.073, 0.184] | 0.003 [0.000, 0.009] | 0.121 [0.072, 0.178] |
+
+### Per field, pairs with f variable
+
+| Field | Pairs | Reports | I(Y;X) | shuffled | I(Y;f(X)) | shuffled | Share kept |
+|---|---|---|---|---|---|---|---|
+| cash_in_hand_current_year_end | 1 | 1 | 0.000 | 0.000 | 0.000 | 0.000 |  |
+| cash_in_hand_previous_year_end | 4 | 4 | 0.913 | 0.238 | 0.211 | 0.032 | 23.2% |
+| net_assets_current_year_end | 1 | 1 | 0.000 | 0.000 | 0.000 | 0.000 |  |
+| net_assets_previous_year_end | 0 | 0 | | | | | |
+| net_income_current_year_end | 4 | 4 | 0.182 | 0.028 | 0.020 | 0.004 | 11.0% |
+| net_income_previous_year_end | 3 | 3 | 0.203 | 0.048 | 0.042 | 0.006 | 20.7% |
+
+### Pairs with f variable
+
+Share ≥: share of the shuffles with a value at least as large as the real one (descriptive).
+
+| Report | Field | Contexts | p(covered) | I(Y;X) | shuffled | share ≥ | I(Y;f(X)) | shuffled | share ≥ | H(f) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 4c9841b4 | cash_in_hand_previous_year_end | 8 | 0.9 | 1.623 | 0.300 | 0.000 | 0.391 | 0.037 | 0.000 | 0.469 |
+| 63c81e57 | cash_in_hand_previous_year_end | 10 | 0.3 | 2.029 | 0.650 | 0.000 | 0.455 | 0.092 | 0.000 | 0.881 |
+| 76ea6269 | cash_in_hand_previous_year_end | 10 | 0.3 | 0.000 | 0.000 | 1.000 | 0.000 | 0.000 | 1.000 | 0.881 |
+| 7df2918e | net_income_current_year_end | 7 | 0.5 | 0.000 | 0.000 | 1.000 | 0.000 | 0.000 | 1.000 | 1.000 |
+| 7df2918e | net_income_previous_year_end | 7 | 0.5 | 0.000 | 0.000 | 1.000 | 0.000 | 0.000 | 1.000 | 1.000 |
+| 8fbbeaa6 | net_income_current_year_end | 7 | 0.6 | 0.000 | 0.000 | 1.000 | 0.000 | 0.000 | 1.000 | 0.971 |
+| 8fbbeaa6 | net_income_previous_year_end | 7 | 0.6 | 0.000 | 0.000 | 1.000 | 0.000 | 0.000 | 1.000 | 0.971 |
+| 92f8faea | net_assets_current_year_end | 8 | 0.1 | 0.000 | 0.000 | 1.000 | 0.000 | 0.000 | 1.000 | 0.469 |
+| a89c60a1 | net_income_current_year_end | 9 | 0.2 | 0.695 | 0.077 | 0.000 | 0.077 | 0.008 | 0.001 | 0.722 |
+| dcd35119 | cash_in_hand_current_year_end | 7 | 0.2 | 0.000 | 0.000 | 1.000 | 0.000 | 0.000 | 1.000 | 0.722 |
+| dcd35119 | cash_in_hand_previous_year_end | 7 | 0.2 | 0.000 | 0.000 | 1.000 | 0.000 | 0.000 | 1.000 | 0.722 |
+| f13ee87d | net_income_current_year_end | 10 | 0.8 | 0.034 | 0.034 | 1.000 | 0.003 | 0.007 | 1.000 | 0.722 |
+| fea96b89 | net_income_previous_year_end | 10 | 0.2 | 0.608 | 0.145 | 0.000 | 0.126 | 0.018 | 0.000 | 0.722 |
+
+## haiku-5.5-cloud (people, secondary)
+
+Annotated pairs with more than one context: 396 in 101 reports (annotated pairs with one context, I = 0 by construction, left out: 13). Shuffles: 1000 per pair, seed 20261214, the same permutation for I(Y;X) and I(Y;f(X)).
+
+### Where the observed I(Y;X) lies
+
+Sum of I(Y;X) over the pairs of a group, as a share of the sum over all the pairs; beside it the same share for the mean of the shuffles (the empirical reference with no association between context and answer).
+
+| Group | Pairs | Reports | Sum I(Y;X) | Share | Sum I(Y;X) shuffled | Share shuffled |
+|---|---|---|---|---|---|---|
+| f variable | 61 | 42 | 40.182 | 34.2% | 10.699 | 36.7% |
+| f constant covered | 291 | 101 | 57.880 | 49.3% | 13.606 | 46.7% |
+| f constant not covered | 44 | 32 | 19.324 | 16.5% | 4.812 | 16.5% |
+| all | 396 | 101 | 117.385 | 100.0% | 29.117 | 100.0% |
+
+### Pooled over the pairs (means)
+
+On the constant groups I(Y;f(X)) = 0 and Δ = I(Y;X) by construction. Share kept: sum I(Y;f(X)) / sum I(Y;X).
+
+| Group | Pairs | I(Y;X) | shuffled | I(Y;f(X)) | shuffled | Δ | shuffled | Share kept | Share kept, shuffled | H(f) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| f variable | 61 | 0.659 | 0.175 | 0.241 | 0.030 | 0.418 | 0.145 | 36.6% | 17.2% | 0.698 |
+| f constant covered | 291 | 0.199 | 0.047 | 0.000 | 0.000 | 0.199 | 0.047 | 0.0% | 0.0% | 0.000 |
+| f constant not covered | 44 | 0.439 | 0.109 | 0.000 | 0.000 | 0.439 | 0.109 | 0.0% | 0.0% | 0.000 |
+| all | 396 | 0.296 | 0.074 | 0.037 | 0.005 | 0.259 | 0.069 | 12.5% | 6.3% | 0.108 |
+
+### Per report (mean over its pairs of the group), then mean over the reports
+
+95% bootstrap interval over the reports (4,000 resamples, seed 0), I(Y;X), I(Y;f(X)) and Δ of a report resampled together. Descriptive, no test.
+
+| Group | Reports | I(Y;X) [95% CI] | I(Y;f(X)) [95% CI] | Δ [95% CI] |
+|---|---|---|---|---|
+| f variable | 42 | 0.610 [0.439, 0.802] | 0.222 [0.153, 0.296] | 0.388 [0.250, 0.553] |
+| f constant covered | 101 | 0.192 [0.151, 0.236] | 0.000 [0.000, 0.000] | 0.192 [0.151, 0.236] |
+| f constant not covered | 32 | 0.397 [0.253, 0.562] | 0.000 [0.000, 0.000] | 0.397 [0.253, 0.562] |
+| all | 101 | 0.287 [0.237, 0.344] | 0.036 [0.021, 0.052] | 0.252 [0.207, 0.301] |
+
+### Per field, pairs with f variable
+
+| Field | Pairs | Reports | I(Y;X) | shuffled | I(Y;f(X)) | shuffled | Share kept |
+|---|---|---|---|---|---|---|---|
+| trustee_name | 32 | 32 | 0.501 | 0.139 | 0.179 | 0.026 | 35.7% |
+| trustee_title | 23 | 23 | 0.814 | 0.211 | 0.292 | 0.036 | 35.9% |
+| independent_examiner_name | 1 | 1 | 0.746 | 0.132 | 0.722 | 0.044 | 96.7% |
+| independent_examiner_company | 2 | 2 | 0.437 | 0.061 | 0.361 | 0.011 | 82.6% |
+| examination_date | 1 | 1 | 0.726 | 0.103 | 0.149 | 0.012 | 20.5% |
+| named_donor | 1 | 1 | 2.122 | 0.641 | 0.199 | 0.077 | 9.4% |
+| named_employee | 1 | 1 | 0.953 | 0.379 | 0.469 | 0.046 | 49.2% |
+
+### Pairs with f variable
+
+Share ≥: share of the shuffles with a value at least as large as the real one (descriptive).
+
+| Report | Field | Contexts | p(covered) | I(Y;X) | shuffled | share ≥ | I(Y;f(X)) | shuffled | share ≥ | H(f) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 04c04a3e | trustee_title | 6 | 0.9 | 1.370 | 0.191 | 0.000 | 0.082 | 0.027 | 0.012 | 0.469 |
+| 0e766cae | independent_examiner_name | 5 | 0.8 | 0.746 | 0.132 | 0.000 | 0.722 | 0.044 | 0.000 | 0.722 |
+| 0fc65c0b | trustee_title | 8 | 0.9 | 0.000 | 0.000 | 1.000 | 0.000 | 0.000 | 1.000 | 0.469 |
+| 1d9e2fd3 | trustee_name | 10 | 0.9 | 2.486 | 0.975 | 0.000 | 0.469 | 0.116 | 0.000 | 0.469 |
+| 1d9e2fd3 | trustee_title | 10 | 0.8 | 1.509 | 0.466 | 0.000 | 0.446 | 0.071 | 0.000 | 0.722 |
+| 29d675c6 | trustee_name | 10 | 0.2 | 0.775 | 0.199 | 0.000 | 0.050 | 0.025 | 0.093 | 0.722 |
+| 29d675c6 | trustee_title | 10 | 0.1 | 1.508 | 0.265 | 0.000 | 0.279 | 0.031 | 0.000 | 0.469 |
+| 29d675c6 | examination_date | 10 | 0.9 | 0.726 | 0.103 | 0.000 | 0.149 | 0.012 | 0.000 | 0.469 |
+| 2ffec7de | trustee_name | 10 | 0.6 | 0.514 | 0.078 | 0.000 | 0.142 | 0.008 | 0.000 | 0.971 |
+| 2ffec7de | trustee_title | 10 | 0.9 | 0.449 | 0.078 | 0.000 | 0.348 | 0.008 | 0.000 | 0.469 |
+| 37f95adc | trustee_title | 9 | 0.1 | 1.794 | 0.490 | 0.000 | 0.218 | 0.058 | 0.000 | 0.469 |
+| 381e377d | trustee_name | 6 | 0.2 | 0.000 | 0.000 | 1.000 | 0.000 | 0.000 | 1.000 | 0.722 |
+| 381e377d | trustee_title | 6 | 0.3 | 0.000 | 0.000 | 1.000 | 0.000 | 0.000 | 1.000 | 0.881 |
+| 4fce33ce | trustee_name | 8 | 0.1 | 0.558 | 0.107 | 0.000 | 0.065 | 0.014 | 0.016 | 0.469 |
+| 538e84d5 | trustee_title | 9 | 0.2 | 0.000 | 0.000 | 1.000 | 0.000 | 0.000 | 1.000 | 0.722 |
+| 57f2f1b6 | trustee_name | 10 | 0.9 | 0.883 | 0.201 | 0.000 | 0.102 | 0.024 | 0.005 | 0.469 |
+| 57f2f1b6 | trustee_title | 10 | 0.6 | 1.624 | 0.353 | 0.000 | 0.971 | 0.042 | 0.000 | 0.971 |
+| 597b8709 | trustee_name | 4 | 0.6 | 0.000 | 0.000 | 1.000 | 0.000 | 0.000 | 1.000 | 0.971 |
+| 597b8709 | trustee_title | 4 | 0.6 | 0.000 | 0.000 | 1.000 | 0.000 | 0.000 | 1.000 | 0.971 |
+| 634ad0ab | trustee_name | 7 | 0.1 | 0.106 | 0.063 | 0.018 | 0.106 | 0.009 | 0.003 | 0.469 |
+| 65c384d2 | named_donor | 10 | 0.1 | 2.122 | 0.641 | 0.000 | 0.199 | 0.077 | 0.002 | 0.469 |
+| 76d70cb4 | trustee_name | 4 | 0.8 | 0.151 | 0.062 | 0.034 | 0.151 | 0.021 | 0.010 | 0.722 |
+| 76d70cb4 | trustee_title | 4 | 0.8 | 0.753 | 0.053 | 0.000 | 0.499 | 0.018 | 0.000 | 0.722 |
+| 78a4f0cb | trustee_name | 4 | 0.2 | 0.098 | 0.063 | 0.217 | 0.013 | 0.017 | 0.725 | 0.722 |
+| 78a4f0cb | trustee_title | 4 | 0.7 | 0.726 | 0.058 | 0.000 | 0.647 | 0.021 | 0.000 | 0.881 |
+| 7df2918e | trustee_name | 9 | 0.3 | 0.535 | 0.128 | 0.000 | 0.201 | 0.020 | 0.000 | 0.881 |
+| 83bb85f3 | trustee_name | 5 | 0.4 | 0.375 | 0.062 | 0.001 | 0.079 | 0.027 | 0.112 | 0.971 |
+| 8fbbeaa6 | trustee_name | 7 | 0.1 | 0.000 | 0.000 | 1.000 | 0.000 | 0.000 | 1.000 | 0.469 |
+| 95634e4b | trustee_name | 5 | 0.3 | 0.469 | 0.066 | 0.000 | 0.194 | 0.016 | 0.000 | 0.881 |
+| 95634e4b | trustee_title | 5 | 0.3 | 0.469 | 0.060 | 0.000 | 0.194 | 0.015 | 0.000 | 0.881 |
+| 9d771ccc | trustee_name | 4 | 0.1 | 0.106 | 0.080 | 0.088 | 0.106 | 0.025 | 0.008 | 0.469 |
+| 9fb1ed85 | trustee_title | 9 | 0.4 | 0.485 | 0.112 | 0.000 | 0.166 | 0.020 | 0.000 | 0.971 |
+| a89c60a1 | trustee_name | 10 | 0.9 | 0.000 | 0.000 | 1.000 | 0.000 | 0.000 | 1.000 | 0.469 |
+| a9e8b5c5 | trustee_name | 7 | 0.2 | 0.922 | 0.183 | 0.000 | 0.722 | 0.030 | 0.000 | 0.722 |
+| adc45340 | trustee_name | 10 | 0.9 | 0.853 | 0.070 | 0.000 | 0.099 | 0.007 | 0.001 | 0.469 |
+| adc45340 | trustee_title | 10 | 0.8 | 1.560 | 0.229 | 0.000 | 0.674 | 0.024 | 0.000 | 0.722 |
+| b6507049 | trustee_name | 3 | 0.4 | 1.022 | 0.112 | 0.000 | 0.971 | 0.064 | 0.000 | 0.971 |
+| b6507049 | trustee_title | 3 | 0.4 | 1.341 | 0.276 | 0.000 | 0.971 | 0.164 | 0.000 | 0.971 |
+| c11a2599 | trustee_name | 3 | 0.7 | 0.000 | 0.000 | 1.000 | 0.000 | 0.000 | 1.000 | 0.881 |
+| c11a2599 | trustee_title | 3 | 0.7 | 0.000 | 0.000 | 1.000 | 0.000 | 0.000 | 1.000 | 0.881 |
+| c5e0ffbd | trustee_name | 10 | 0.2 | 0.822 | 0.151 | 0.000 | 0.332 | 0.016 | 0.000 | 0.722 |
+| c5e0ffbd | trustee_title | 10 | 0.1 | 0.507 | 0.105 | 0.000 | 0.092 | 0.013 | 0.000 | 0.469 |
+| c66d7e10 | independent_examiner_company | 5 | 0.8 | 0.874 | 0.122 | 0.000 | 0.722 | 0.022 | 0.000 | 0.722 |
+| c8a97f88 | trustee_name | 10 | 0.6 | 2.133 | 1.004 | 0.000 | 0.971 | 0.216 | 0.000 | 0.971 |
+| c8a97f88 | trustee_title | 10 | 0.1 | 0.877 | 0.703 | 0.000 | 0.050 | 0.092 | 0.901 | 0.469 |
+| cc1b348b | trustee_name | 6 | 0.9 | 0.034 | 0.039 | 1.000 | 0.002 | 0.008 | 1.000 | 0.469 |
+| cc1b348b | trustee_title | 6 | 0.9 | 0.881 | 0.279 | 0.000 | 0.469 | 0.044 | 0.000 | 0.469 |
+| cc7f0a5c | trustee_name | 5 | 0.5 | 0.444 | 0.120 | 0.000 | 0.251 | 0.057 | 0.008 | 1.000 |
+| cefe7bd2 | trustee_name | 8 | 0.1 | 0.000 | 0.000 | 1.000 | 0.000 | 0.000 | 1.000 | 0.469 |
+| d121ea37 | trustee_name | 9 | 0.1 | 1.116 | 0.365 | 0.000 | 0.229 | 0.048 | 0.000 | 0.469 |
+| d121ea37 | trustee_title | 9 | 0.3 | 0.456 | 0.188 | 0.000 | 0.172 | 0.028 | 0.000 | 0.881 |
+| da50d954 | trustee_name | 9 | 0.1 | 0.106 | 0.060 | 0.001 | 0.106 | 0.007 | 0.000 | 0.469 |
+| dc9d94bb | trustee_name | 6 | 0.1 | 0.391 | 0.061 | 0.000 | 0.202 | 0.009 | 0.000 | 0.469 |
+| dd074bd0 | trustee_name | 9 | 0.9 | 0.469 | 0.078 | 0.000 | 0.016 | 0.009 | 0.368 | 0.469 |
+| e16c277b | trustee_name | 5 | 0.7 | 0.179 | 0.064 | 0.036 | 0.093 | 0.015 | 0.018 | 0.881 |
+| e2f2a9ad | trustee_title | 10 | 0.2 | 2.319 | 0.847 | 0.000 | 0.438 | 0.113 | 0.000 | 0.722 |
+| e2f2a9ad | named_employee | 10 | 0.1 | 0.953 | 0.379 | 0.000 | 0.469 | 0.046 | 0.000 | 0.469 |
+| e71e6900 | trustee_name | 6 | 0.6 | 0.000 | 0.000 | 1.000 | 0.000 | 0.000 | 1.000 | 0.971 |
+| e71e6900 | trustee_title | 6 | 0.6 | 0.102 | 0.107 | 0.531 | 0.008 | 0.035 | 0.950 | 0.971 |
+| f13ee87d | independent_examiner_company | 9 | 0.4 | 0.000 | 0.000 | 1.000 | 0.000 | 0.000 | 1.000 | 0.971 |
+| fea96b89 | trustee_name | 10 | 0.7 | 0.484 | 0.071 | 0.000 | 0.048 | 0.008 | 0.018 | 0.881 |
+
+Inequality I(Y;f(X)) ≤ I(Y;X): no violation on any pair or shuffle.
+
+md5 of the 76 files read: the same before and after.

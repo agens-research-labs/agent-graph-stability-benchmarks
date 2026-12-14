@@ -311,6 +311,8 @@ ANALYSES = [
     ("list-candidates", "annotation-agreement", [PY, "list_candidates.py"], None, ""),
     ("annotation-agreement", "annotation-agreement", [PY, "annotation_agreement.py"], None, ""),
     ("response-disagreement", "response-disagreement", [PY, "response_disagreement.py"], None, ""),
+    ("context-features-count", "context-features", [PY, "context_features.py", "--count"], "out_count.txt", ""),
+    ("context-features", "context-features", [PY, "context_features.py"], "out.txt", ""),
 ]
 # the reports of the saved runs, rewritten from their answers, are analyses without models too
 DECLARED = {"report-benchmark-4-val": "report.md: the folder names (benchmark-4-val/README.md)",
@@ -685,7 +687,7 @@ def menu_report():
 
 
 def menu_verify():
-    how = ask("Analyses without models", [(f"all {len(ANALYSES)} (about 57 minutes on the machine of the paper)", "all"),
+    how = ask("Analyses without models", [(f"all {len(ANALYSES)} (about 65 minutes on the machine of the paper)", "all"),
                                           ("one of them", "one")])
     if how == "all":
         verify_cmd(argparse.Namespace(analyses=[]))

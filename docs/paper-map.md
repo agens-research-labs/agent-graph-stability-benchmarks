@@ -51,7 +51,7 @@ The README of each folder says which outputs were checked to be identical when r
 | | second | The same simulation, calls in random order; then for the agent finances | (by hand) | `multi-input-test/simulation/` | `bash simulate_random.sh > simulate_random_out.txt`; `bash simulate_finances.sh > simulate_finances_out.txt` |
 | | 10 December 2026 | The run of `run_val.py` simulated with a fake a-graph (random line numbers: other numbers at every run) | (by hand) | `val-windows/simulation/` | `bash simulate.sh > simulate_out.txt` |
 | | third | The run of `run_val_rules.py` simulated with a fake a-graph (random answers), both models | (by hand) | `benchmark-4-val/simulation/` | `bash simulate.sh > simulate_out.txt` |
-| Figures 1–6 | | The configuration diagram in §5.3 and the plots of §6, §6.2, §6.3 and §6.5 (needs Matplotlib) | (by hand) | the top folder | `python3 figures/genera_grafici.py --benchmark paper_results` (writes `figures/output/`) |
+| Figures 1–7 | | The configuration diagram in §5.3 and the plots of §6, §6.2, §6.3 and §6.5 (needs Matplotlib); Figure 7 (§6.5) reads `response-disagreement/report.md` and `annotation-agreement/report.md` | (by hand) | the top folder | `python3 figures/genera_grafici.py --benchmark paper_results` (writes `figures/output/`) |
 | Reproduction material | | The published code is the code that ran ([provenance.md](provenance.md)) | `check-kept` | the top folder | `python3 check_kept.py > check_kept_out.txt` |
 
 The simulations are not part of `verify`: their fake answers are random, so a rerun gives other numbers. `verify` also

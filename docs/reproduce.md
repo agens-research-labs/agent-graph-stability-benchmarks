@@ -77,17 +77,17 @@ For an updated release, start in a fresh directory, since setup reuses an existi
 
 ## Figures
 
-The script `figures/genera_grafici.py` draws the benchmark configurations in Figure 1 and generates Figures 2–6
+The script `figures/genera_grafici.py` draws the benchmark configurations in Figure 1 and generates Figures 2–7
 from the saved reports and CSV files. It uses Matplotlib (tested with 3.11.2). From the top folder, after
 `bench.py setup`:
 
     pip install matplotlib
     python3 figures/genera_grafici.py --benchmark paper_results
 
-The script reads `paper_results/` and writes six PNG files and a vector PDF in `figures/output/`. Figure 3 uses the
+The script reads `paper_results/` and writes seven PNG files and a vector PDF in `figures/output/`. Figure 3 uses the
 `split` versus `split_fixed` rows in the benchmark 2 and 3 metrics CSVs. It plots the paired entropy difference for
 the short fields of each extraction agent, with 95% bootstrap intervals and Holm-adjusted sign-test markers.
-Figure 4 compares the context and precision estimates. In its panel B the shaded band is the precision margin of ±0.022 bits, and two short dashed markers on the Gemma row show Gemma's own margin of ±0.019 bits, half of its difference `split_fixed` against single node (0.038 bits, `benchmark-3/single_vs_fixed.txt`; `multi-input-test/README.md`). In Figure 5, the area of each marker is proportional to the document count at the reported pair of entropy estimates. Figure 6 contrasts empty answers and entropy contributions. The first two groups use the labels “Coverage criterion met” and “Incomplete coverage”. A list with only some of its annotated items in the passage belongs to the second group.
+Figure 4 compares the context and precision estimates. In its panel B the shaded band is the precision margin of ±0.022 bits, and two short dashed markers on the Gemma row show Gemma's own margin of ±0.019 bits, half of its difference `split_fixed` against single node (0.038 bits, `benchmark-3/single_vs_fixed.txt`; `multi-input-test/README.md`). In Figure 5, the area of each marker is proportional to the document count at the reported pair of entropy estimates. Figure 6 contrasts empty answers and entropy contributions. The first two groups use the labels “Coverage criterion met” and “Incomplete coverage”. A list with only some of its annotated items in the passage belongs to the second group. Figure 7 (`06-stabilita-corrispondenza.png`) compares the single node with graph A of benchmark 4, Gemma and Haiku, test and validation. Panel A splits the 2,808 document–field pairs of the 26 short fields into always empty, identical non-empty and variable answers across the 10 repetitions; the counts are the pooled invariant pairs and the invariant empty pairs, “26 short fields”, “single vs A”, of `response-disagreement/report.md`. Panel B shows the strict recall difference, single node minus graph A, with its 95% paired bootstrap interval, for the covered and the missed pairs (labels “Coverage criterion met” and “Incomplete coverage”) of `annotation-agreement/report.md`; unlabelled pairs are not included. The script reads every number from the two reports.
 
 ## Commands by hand
 

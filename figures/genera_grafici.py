@@ -409,6 +409,150 @@ def document_agreement(reports):
     return fig
 
 
+STABILITY_CASES = (
+    ("gemma4-31b-cloud", "Gemma", "test"),
+    ("gemma4-31b-cloud", "Gemma", "validation"),
+    ("haiku-5.5-cloud", "Haiku", "test"),
+    ("haiku-5.5-cloud", "Haiku", "validation"),
+)
+
+
+def report_section(text, heading, level):
+    """The lines under a heading of the given level, up to the next heading of the same or a higher level."""
+    lines = text.splitlines() if isinstance(text, str) else text
+    start = lines.index(heading)
+    end = next((i for i in range(start + 1, len(lines))
+                if re.match(rf"^#{{1,{level}}} ", lines[i])), len(lines))
+    return lines[start + 1:end]
+
+
+def table_cells(lines, *labels):
+    """The cells of the only table row whose first cells are the given labels."""
+    rows = [[cell.strip() for cell in line.strip().strip("|").split("|")]
+            for line in lines if line.startswith("|")]
+    found = [row for row in rows if row[:len(labels)] == list(labels)]
+    assert len(found) == 1, labels
+    return found[0]
+
+
+def stability_composition(benchmark, model, partition):
+    """Pooled counts of the 26 short fields, single node and graph A: (always empty, identical non-empty, variable)."""
+    text = (benchmark / "response-disagreement/report.md").read_text(encoding="utf-8")
+    name = "test" if partition == "test" else "validation replica"
+    section = report_section(text, f"## Benchmark 4, {name}, {model}", 2)
+    invariant = table_cells(report_section(section, "### Share of invariant pairs", 3),
+                            "**26 short fields**", "single vs A")
+    empty = table_cells(report_section(section, "### Invariant pairs whose answer is empty", 3),
+                        "26 short fields", "single vs A")
+    pairs = int(invariant[3])
+    assert pairs == 2808
+    counts = []
+    for pooled, empty_cell in ((invariant[7], empty[2]), (invariant[8], empty[4])):
+        n_invariant = int(re.fullmatch(r"[\d.]+ \((\d+)\)", pooled)[1])
+        n_empty, total = map(int, re.fullmatch(r"[\d.]+ \((\d+)/(\d+)\)", empty_cell).groups())
+        assert total == pairs
+        counts.append((n_empty, n_invariant - n_empty, pairs - n_invariant))
+        assert sum(counts[-1]) == pairs
+    return pairs, counts
+
+
+def recall_by_coverage(benchmark, model, partition):
+    """Strict recall, single node minus graph A, for covered and missed pairs: {class: (pairs, reports, d, low, high)}."""
+    text = (benchmark / "annotation-agreement/report.md").read_text(encoding="utf-8")
+    name = "test (benchmark 4)" if partition == "test" else "validation replica"
+    section = report_section(report_section(text, f"## {model}, {name}", 2), "### single against A", 3)
+    values = {}
+    for key, title in (("covered", "Covered pairs"), ("missed", "Missed pairs")):
+        heading = next(line for line in section if line.startswith(f"#### {title} ("))
+        pairs = int(re.fullmatch(rf"#### {title} \((\d+)\)", heading)[1])
+        cells = table_cells(report_section(section, heading, 4), "Recall, strict")
+        match = re.fullmatch(r"(-?[\d.]+) \[(-?[\d.]+), (-?[\d.]+)\]", cells[4])
+        values[key] = (pairs, int(cells[1]), *map(float, match.groups()))
+    return values
+
+
+def stability_and_annotations(benchmark):
+    composition = [stability_composition(benchmark, model, partition)
+                   for model, _, partition in STABILITY_CASES]
+    recall = [recall_by_coverage(benchmark, model, partition)
+              for model, _, partition in STABILITY_CASES]
+    # the classes of coverage are those of graph A: the same pairs for both models in a partition
+    by_partition = {}
+    for (_, _, partition), values in zip(STABILITY_CASES, recall):
+        key = {cls: values[cls][:2] for cls in ("covered", "missed")}
+        assert by_partition.setdefault(partition, key) == key, partition
+    test, val = by_partition["test"], by_partition["validation"]
+
+    def thousands(value):
+        return f"{value:,}"
+
+    fig = page(7, "Response stability and annotation agreement",
+               "Benchmark 4, single node against graph A, 26 short fields. Panel A: all "
+               f"{thousands(composition[0][0])} document–field pairs per configuration, 10 repetitions.\n"
+               "Panel B: annotated pairs only, strict criterion, 95% paired bootstrap intervals over documents. "
+               f"Coverage criterion met: {thousands(test['covered'][0])} pairs (test),\n"
+               f"{thousands(val['covered'][0])} (validation). Incomplete coverage: {test['missed'][0]} pairs in "
+               f"{test['missed'][1]} documents (test), {val['missed'][0]} in {val['missed'][1]} (validation). "
+               "Exploratory; annotations do not mark every value.",
+               size=(10.5, 6.1))
+    left = fig.add_axes([0.215, 0.315, 0.375, 0.45])
+    right = fig.add_axes([0.665, 0.315, 0.275, 0.45])
+    groups = [f"{label}\n{partition}" for _, label, partition in STABILITY_CASES]
+    half = 0.2
+    positions = [(g - half, g + half) for g in range(len(groups))]
+    ticks = [y for pair in positions for y in pair]
+    for ax in (left, right):
+        ax.set_ylim(len(groups) - 0.45, -0.55)
+        ax.tick_params(axis="y", length=0, pad=6)
+        ax.spines["left"].set_visible(False)
+    left.set_yticks(ticks, ["Single node", "Graph A"] * len(groups), fontsize=8.8)
+    right.set_yticks(range(len(groups)), [""] * len(groups))
+    for g, label in enumerate(groups):
+        left.text(-0.235, g, label, transform=left.get_yaxis_transform(), ha="right", va="center",
+                  fontsize=10, weight="bold")
+    categories = (
+        ("Always empty", "#D3DBE0", "////", INK),
+        ("Identical non-empty", GREEN, None, "white"),
+        ("Variable", ORANGE, None, "white"),
+    )
+    axis_x(left, [0, 20, 40, 60, 80, 100], 0)
+    left.set_xlim(0, 100)
+    for (pairs, counts), ys in zip(composition, positions):
+        for y, row in zip(ys, counts):
+            start = 0
+            for count, (_, color, hatch, text_color) in zip(row, categories):
+                share = 100 * count / pairs
+                left.barh(y, share, left=start, height=0.34, color=color, hatch=hatch,
+                          edgecolor="white", linewidth=0.8, zorder=3)
+                if share >= 4.5:
+                    left.text(start + share / 2, y, format_number(share, 1), ha="center", va="center",
+                              fontsize=7.8, color=text_color, zorder=4)
+                start += share
+    left.set_xlabel("Document–field pairs (%)", labelpad=8)
+    left.set_title("A   Composition of response stability", loc="left", fontsize=11, weight="bold", pad=10)
+    classes = (("covered", "Coverage criterion met", BLUE, "o", True, -0.13),
+               ("missed", "Incomplete coverage", INK, "s", False, 0.13))
+    right.set_xlim(-0.05, 0.70)
+    axis_x(right, [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6], 1)
+    right.axvline(0, color=GRAY, linewidth=1.0, zorder=2)
+    for g, values in enumerate(recall):
+        for key, _, color, marker, filled, offset in classes:
+            _, _, difference, low, high = values[key]
+            interval(right, g + offset, difference, low, high, color, marker, filled)
+    right.set_xlabel("Recall difference (single node − graph A)", labelpad=8)
+    right.set_title("B   Annotation recall by coverage", loc="left", fontsize=11, weight="bold", pad=10)
+    shares = [Patch(facecolor=color, hatch=hatch, edgecolor="white", label=label)
+              for label, color, hatch, _ in categories]
+    fig.legend(handles=shares, loc="center left", bbox_to_anchor=(0.208, 0.2), ncol=3,
+               frameon=False, fontsize=8.6, handletextpad=0.4, columnspacing=1.1)
+    markers = [Line2D([], [], marker=marker, color=color, markerfacecolor=color if filled else "white",
+                      linestyle="none", label=label)
+               for _, label, color, marker, filled, _ in classes]
+    fig.legend(handles=markers, loc="center left", bbox_to_anchor=(0.655, 0.2), ncol=2,
+               frameon=False, fontsize=8.6, handletextpad=0.2, columnspacing=0.8)
+    return fig
+
+
 def main():
     here = Path(__file__).resolve().parent
     parser = argparse.ArgumentParser(description=__doc__)
@@ -424,6 +568,7 @@ def main():
         ("03-prove-su-piu-ingressi", multiple_inputs(reports)),
         ("04-accordo-per-documento", document_agreement(reports)),
         ("05-risposte-vuote", covered_values(args.benchmark)),
+        ("06-stabilita-corrispondenza", stability_and_annotations(args.benchmark)),
     ]
     with PdfPages(args.output / "figure-paper-a-graph.pdf", metadata={"Title": "Figures for the A-Graph paper"}) as pdf:
         for name, fig in figures:

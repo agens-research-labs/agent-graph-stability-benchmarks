@@ -46,9 +46,11 @@ anything.
 
 ## The analyses without models
 
-`verify` reruns 42 analyses: those of [paper-map.md](paper-map.md), the reports of the saved runs and the reports of
-the earlier tests read by the scripts. The last one, `permutation-test`, was added on 14 December 2026 and run on its
-own in the package, twice (about 12 minutes each, `out.txt` identical). On 11 December 2026, on a copy of the package as published, the other 41 ended
+`verify` reruns 44 analyses: those of [paper-map.md](paper-map.md), the reports of the saved runs and the reports of
+the earlier tests read by the scripts. `permutation-test` was added on 14 December 2026 and run on its
+own in the package, twice (about 12 minutes each, `out.txt` identical). The last two, `list-candidates` and
+`annotation-agreement`, were added the same day and run on their own in the package, twice (about 4 minutes each,
+files identical to those of the working project). On 11 December 2026, on a copy of the package as published, the other 41 ended
 without errors in about 31 minutes. Every file they wrote was identical to the paper except three differences that
 the READMEs of the folders declare and `verify` names:
 

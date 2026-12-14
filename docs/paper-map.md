@@ -26,7 +26,7 @@ The README of each folder says which outputs were checked to be identical when r
 
 | Paper | Review | What | `bench.py verify` | Folder | Command |
 |---|---|---|---|---|---|
-| §4 | | Same input in the graph and with the fixed input | `fixed-input-tokens` | `fixed-input-tokens/` | `python3 fixed_input_tokens.py > out.txt` |
+| §5.3 | | Same input in the graph and with the fixed input | `fixed-input-tokens` | `fixed-input-tokens/` | `python3 fixed_input_tokens.py > out.txt` |
 | §5.2 | | gpt-oss as split on line numbers (283 of 324 runs completed) | `split-line-test` | `split-line-test/` | `python3 test_split_line.py --report-only` (rewrites `report.md` from the saved answers, identical) |
 | §5.2 | | gpt-oss as split on line numbers at reasoning `medium` (324 of 324 runs completed) | `split-line-test-medium` | `split-line-test/` | `python3 test_split_line.py --medium --report-only` (rewrites `report-medium.md` from the saved answers, identical) |
 | §5.2 | | gpt-oss giving up on long reports | `debug-calls` | `split-prompt-test/` | `python3 debug_calls.py > debug_calls_out.txt` (reads the log at the level `debug` in `results/v4-debug/`) |
@@ -43,6 +43,7 @@ The README of each folder says which outputs were checked to be identical when r
 | §6.6 | | Width of the answers | `range-measure` | `range-measure/` | `python3 range_measure.py` |
 | §6.7 | | Empty answers in the long texts, benchmark 4 | `long-texts` | `benchmark-4/` | `python3 long_texts.py > long_texts_out.txt` |
 | §6.7 | | Empty answers in the long texts, benchmark 1 | `long-texts-benchmark-1` | `long-texts-benchmark-1/` | `python3 long_texts_b1.py > long_texts_b1_out.txt` |
+| §3.5 | 14 December 2026 | Paired permutation test (sign flips) beside the sign test, on the same differences, with Holm in the same families (benchmarks 1 to 4 and the validation replica) | `permutation-test` | `permutation-test/` | `python3 permutation_test.py > out.txt` |
 | | first | The run of `run_multi.py` simulated with a fake a-graph (random answers: other numbers at every run) | (by hand) | `multi-input-test/simulation/` | `bash simulate.sh > simulate_out.txt` |
 | | second | The same simulation, calls in random order; then for the agent finances | (by hand) | `multi-input-test/simulation/` | `bash simulate_random.sh > simulate_random_out.txt`; `bash simulate_finances.sh > simulate_finances_out.txt` |
 | | 10 December 2026 | The run of `run_val.py` simulated with a fake a-graph (random line numbers: other numbers at every run) | (by hand) | `val-windows/simulation/` | `bash simulate.sh > simulate_out.txt` |

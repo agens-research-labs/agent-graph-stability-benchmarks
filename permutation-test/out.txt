@@ -1,0 +1,247 @@
+# Permutation test beside the sign test
+
+Protocol in README.md. Differences recorded while the code of every benchmark rebuilt its saved reports.
+Permutations: 10,000 sign flips per comparison, random.Random(20261214) started again for every comparison; two-sided p = (1 + permutations with |sum| >= observed |sum|) / 10,001. Holm in every family, separately for the two tests.
+
+## Controls
+
+- Reports rebuilt in memory and byte-identical to the saved ones: 16 of 16 (the two of benchmark-4-val/ after rules-graph/ is written benchmark-4/ in the saved ones).
+- Families found from the calls of Holm: Benchmark 1 gpt-oss-20b-cloud 11; Benchmark 2 gpt-oss-20b-cloud 14; Benchmark 1 gemma4-31b-cloud 11; Benchmark 2 gemma4-31b-cloud 14; Benchmark 1 haiku-5.5-cloud 11; Benchmark 2 haiku-5.5-cloud 14; Benchmark 3 gemma4-31b-cloud 14; Benchmark 3 haiku-5.5-cloud 14; Benchmark 4 gemma4-31b-cloud 21; Benchmark 4 haiku-5.5-cloud 21; Benchmark 4, validation replica gemma4-31b-cloud 8; Benchmark 4, validation replica haiku-5.5-cloud 8. Sizes as in the paper (§3.5).
+- Holm computed again on the recorded sign tests equals the p (Holm) of the reports: yes.
+- Number of reports equal to the number of differences in every comparison: yes.
+- Files of the four benchmark folders unchanged (md5 before and after): 275 files.
+
+## Benchmark 1, gpt-oss-20b-cloud
+
+| Comparison | Reports | Mean difference | 95% CI | p (signs) | p (permutation) | p Holm (signs) | p Holm (permutation) |
+|---|---|---|---|---|---|---|---|
+| Mean entropy of the 26 short fields (single vs graph) | 107 | 0.032 | [-0.000, 0.061] | 0.0645 | 0.0514 | 0.322 | 0.206 |
+| Joint entropy of the 26 short fields (single vs graph) | 107 | -0.013 | [-0.135, 0.101] | 1 | 0.839 | 1 | 0.839 |
+| Group identity: mean entropy of its 5 fields (single vs graph) | 107 | 0.071 | [0.040, 0.105] | 1.01e-05 | 0.0001 | 8.08e-05 | 0.0011 |
+| Group addresses: mean entropy of its 6 fields (single vs graph) | 107 | 0.165 | [0.103, 0.224] | 1.46e-06 | 0.0001 | 1.46e-05 | 0.0011 |
+| Group people: mean entropy of its 7 fields (single vs graph) | 107 | -0.050 | [-0.106, 0.005] | 0.488 | 0.0778 | 1 | 0.233 |
+| Group finances: mean entropy of its 6 fields (single vs graph) | 107 | 0.103 | [0.043, 0.160] | 0.000901 | 0.0011 | 0.00631 | 0.0077 |
+| Group texts: mean entropy of its 2 fields (single vs graph) | 107 | -0.395 | [-0.524, -0.274] | 2e-08 | 0.0001 | 2.2e-07 | 0.0011 |
+| objectives_and_activities: text dispersion (1 - ROUGE-L) (single vs graph) | 107 | 0.053 | [0.024, 0.085] | 0.00667 | 0.0012 | 0.04 | 0.0077 |
+| accounting_basis: text dispersion (1 - ROUGE-L) (single vs graph) | 107 | 0.129 | [0.085, 0.176] | 2.2e-06 | 0.0001 | 1.98e-05 | 0.0011 |
+| people (graph vs graph_fixed) | 108 | 0.034 | [0.007, 0.062] | 0.315 | 0.02 | 1 | 0.1 |
+| finances (graph vs graph_fixed) | 108 | -0.030 | [-0.066, 0.005] | 0.545 | 0.109 | 1 | 0.233 |
+
+## Benchmark 2, gpt-oss-20b-cloud
+
+| Comparison | Reports | Mean difference | 95% CI | p (signs) | p (permutation) | p Holm (signs) | p Holm (permutation) |
+|---|---|---|---|---|---|---|---|
+| Mean entropy of the 26 short fields (single vs split) | 107 | -0.301 | [-0.345, -0.258] | 6.45e-22 | 0.0001 | 7.75e-21 | 0.0014 |
+| Joint entropy of the 26 short fields (single vs split) | 107 | -0.296 | [-0.410, -0.182] | 1.83e-08 | 0.0001 | 9.16e-08 | 0.0014 |
+| Group identity: mean entropy of its 5 fields (single vs split) | 107 | -0.279 | [-0.337, -0.220] | 4.83e-13 | 0.0001 | 3.86e-12 | 0.0014 |
+| Group addresses: mean entropy of its 6 fields (single vs split) | 107 | -0.243 | [-0.323, -0.170] | 3.18e-06 | 0.0001 | 1.27e-05 | 0.0014 |
+| Group people: mean entropy of its 7 fields (single vs split) | 107 | -0.296 | [-0.363, -0.228] | 5.32e-15 | 0.0001 | 5.32e-14 | 0.0014 |
+| Group finances: mean entropy of its 6 fields (single vs split) | 107 | -0.411 | [-0.509, -0.308] | 6.42e-09 | 0.0001 | 3.85e-08 | 0.0014 |
+| Group texts: mean entropy of its 2 fields (single vs split) | 107 | -0.213 | [-0.346, -0.083] | 0.000142 | 0.0014 | 0.000425 | 0.0028 |
+| objectives_and_activities: text dispersion (1 - ROUGE-L) (single vs split) | 107 | -0.080 | [-0.121, -0.038] | 0.00231 | 0.0004 | 0.00463 | 0.0014 |
+| accounting_basis: text dispersion (1 - ROUGE-L) (single vs split) | 107 | -0.103 | [-0.166, -0.043] | 0.00863 | 0.0019 | 0.00863 | 0.0028 |
+| identity (split vs split_fixed) | 108 | 0.362 | [0.315, 0.413] | 6.25e-28 | 0.0001 | 8.75e-27 | 0.0014 |
+| addresses (split vs split_fixed) | 108 | 0.471 | [0.389, 0.561] | 1.09e-18 | 0.0001 | 1.2e-17 | 0.0014 |
+| people (split vs split_fixed) | 108 | 0.420 | [0.360, 0.483] | 9.54e-24 | 0.0001 | 1.24e-22 | 0.0014 |
+| finances (split vs split_fixed) | 108 | 0.542 | [0.440, 0.649] | 7.52e-15 | 0.0001 | 6.77e-14 | 0.0014 |
+| texts (split vs split_fixed) | 108 | 0.424 | [0.293, 0.568] | 4.47e-09 | 0.0001 | 3.13e-08 | 0.0014 |
+
+## Benchmark 1, gemma4-31b-cloud
+
+| Comparison | Reports | Mean difference | 95% CI | p (signs) | p (permutation) | p Holm (signs) | p Holm (permutation) |
+|---|---|---|---|---|---|---|---|
+| Mean entropy of the 26 short fields (single vs graph) | 108 | 0.009 | [-0.006, 0.025] | 0.151 | 0.238 | 1 | 1 |
+| Joint entropy of the 26 short fields (single vs graph) | 108 | 0.141 | [-0.038, 0.325] | 0.208 | 0.136 | 1 | 0.815 |
+| Group identity: mean entropy of its 5 fields (single vs graph) | 108 | 0.001 | [-0.010, 0.013] | 1 | 0.84 | 1 | 1 |
+| Group addresses: mean entropy of its 6 fields (single vs graph) | 108 | -0.008 | [-0.036, 0.017] | 0.281 | 0.574 | 1 | 1 |
+| Group people: mean entropy of its 7 fields (single vs graph) | 108 | -0.005 | [-0.039, 0.029] | 0.724 | 0.787 | 1 | 1 |
+| Group finances: mean entropy of its 6 fields (single vs graph) | 108 | 0.032 | [-0.002, 0.069] | 0.0525 | 0.0765 | 0.472 | 0.765 |
+| Group texts: mean entropy of its 2 fields (single vs graph) | 108 | 0.064 | [-0.009, 0.135] | 0.027 | 0.0837 | 0.297 | 0.765 |
+| objectives_and_activities: text dispersion (1 - ROUGE-L) (single vs graph) | 108 | 0.005 | [-0.008, 0.015] | 0.121 | 0.466 | 0.972 | 1 |
+| accounting_basis: text dispersion (1 - ROUGE-L) (single vs graph) | 108 | 0.030 | [0.005, 0.057] | 0.029 | 0.0207 | 0.297 | 0.228 |
+| people (graph vs graph_fixed) | 108 | 0.011 | [-0.001, 0.024] | 0.253 | 0.0833 | 1 | 0.765 |
+| finances (graph vs graph_fixed) | 108 | -0.011 | [-0.025, 0.001] | 0.424 | 0.0982 | 1 | 0.765 |
+
+## Benchmark 2, gemma4-31b-cloud
+
+| Comparison | Reports | Mean difference | 95% CI | p (signs) | p (permutation) | p Holm (signs) | p Holm (permutation) |
+|---|---|---|---|---|---|---|---|
+| Mean entropy of the 26 short fields (single vs split) | 108 | -0.102 | [-0.121, -0.082] | 5.46e-19 | 0.0001 | 7.64e-18 | 0.0014 |
+| Joint entropy of the 26 short fields (single vs split) | 108 | -0.884 | [-1.066, -0.689] | 1.24e-11 | 0.0001 | 1.24e-10 | 0.0014 |
+| Group identity: mean entropy of its 5 fields (single vs split) | 108 | -0.010 | [-0.027, 0.004] | 0.332 | 0.181 | 0.332 | 0.361 |
+| Group addresses: mean entropy of its 6 fields (single vs split) | 108 | -0.059 | [-0.099, -0.023] | 0.00948 | 0.0014 | 0.0569 | 0.0084 |
+| Group people: mean entropy of its 7 fields (single vs split) | 108 | -0.136 | [-0.182, -0.093] | 3.28e-06 | 0.0001 | 2.62e-05 | 0.0014 |
+| Group finances: mean entropy of its 6 fields (single vs split) | 108 | -0.159 | [-0.215, -0.102] | 4.59e-07 | 0.0001 | 4.13e-06 | 0.0014 |
+| Group texts: mean entropy of its 2 fields (single vs split) | 108 | -0.161 | [-0.276, -0.059] | 0.0141 | 0.0032 | 0.0704 | 0.0128 |
+| objectives_and_activities: text dispersion (1 - ROUGE-L) (single vs split) | 108 | -0.023 | [-0.036, -0.010] | 0.00041 | 0.0005 | 0.00287 | 0.0035 |
+| accounting_basis: text dispersion (1 - ROUGE-L) (single vs split) | 108 | 0.012 | [-0.015, 0.039] | 0.117 | 0.417 | 0.261 | 0.417 |
+| identity (split vs split_fixed) | 108 | 0.016 | [0.005, 0.029] | 0.0225 | 0.0038 | 0.0898 | 0.0128 |
+| addresses (split vs split_fixed) | 108 | 0.052 | [0.022, 0.087] | 0.0872 | 0.0015 | 0.261 | 0.0084 |
+| people (split vs split_fixed) | 108 | 0.184 | [0.141, 0.227] | 4.25e-17 | 0.0001 | 5.53e-16 | 0.0014 |
+| finances (split vs split_fixed) | 108 | 0.191 | [0.142, 0.240] | 1.2e-14 | 0.0001 | 1.44e-13 | 0.0014 |
+| texts (split vs split_fixed) | 108 | 0.512 | [0.387, 0.658] | 2.08e-14 | 0.0001 | 2.29e-13 | 0.0014 |
+
+## Benchmark 1, haiku-5.5-cloud
+
+| Comparison | Reports | Mean difference | 95% CI | p (signs) | p (permutation) | p Holm (signs) | p Holm (permutation) |
+|---|---|---|---|---|---|---|---|
+| Mean entropy of the 26 short fields (single vs graph) | 108 | -0.017 | [-0.037, 0.002] | 0.771 | 0.0882 | 1 | 0.882 |
+| Joint entropy of the 26 short fields (single vs graph) | 108 | -0.056 | [-0.275, 0.164] | 0.53 | 0.618 | 1 | 1 |
+| Group identity: mean entropy of its 5 fields (single vs graph) | 108 | 0.005 | [-0.013, 0.021] | 1 | 0.607 | 1 | 1 |
+| Group addresses: mean entropy of its 6 fields (single vs graph) | 108 | -0.008 | [-0.042, 0.025] | 0.532 | 0.629 | 1 | 1 |
+| Group people: mean entropy of its 7 fields (single vs graph) | 108 | -0.033 | [-0.075, 0.009] | 0.834 | 0.133 | 1 | 1 |
+| Group finances: mean entropy of its 6 fields (single vs graph) | 108 | 0.015 | [-0.029, 0.055] | 0.0895 | 0.497 | 0.895 | 1 |
+| Group texts: mean entropy of its 2 fields (single vs graph) | 108 | -0.138 | [-0.271, -0.010] | 0.00109 | 0.0341 | 0.012 | 0.375 |
+| objectives_and_activities: text dispersion (1 - ROUGE-L) (single vs graph) | 108 | -0.002 | [-0.027, 0.022] | 1 | 0.879 | 1 | 1 |
+| accounting_basis: text dispersion (1 - ROUGE-L) (single vs graph) | 108 | 0.022 | [-0.007, 0.050] | 0.374 | 0.133 | 1 | 1 |
+| people (graph vs graph_fixed) | 108 | 0.019 | [-0.005, 0.043] | 0.356 | 0.14 | 1 | 1 |
+| finances (graph vs graph_fixed) | 108 | -0.005 | [-0.040, 0.022] | 0.839 | 0.851 | 1 | 1 |
+
+## Benchmark 2, haiku-5.5-cloud
+
+| Comparison | Reports | Mean difference | 95% CI | p (signs) | p (permutation) | p Holm (signs) | p Holm (permutation) |
+|---|---|---|---|---|---|---|---|
+| Mean entropy of the 26 short fields (single vs split) | 108 | -0.280 | [-0.316, -0.245] | 2.52e-27 | 0.0001 | 3.52e-26 | 0.0014 |
+| Joint entropy of the 26 short fields (single vs split) | 108 | -1.175 | [-1.380, -0.964] | 3.69e-22 | 0.0001 | 4.43e-21 | 0.0014 |
+| Group identity: mean entropy of its 5 fields (single vs split) | 108 | -0.046 | [-0.071, -0.022] | 0.000182 | 0.0005 | 0.000182 | 0.0014 |
+| Group addresses: mean entropy of its 6 fields (single vs split) | 108 | -0.204 | [-0.266, -0.147] | 8.54e-09 | 0.0001 | 2.56e-08 | 0.0014 |
+| Group people: mean entropy of its 7 fields (single vs split) | 108 | -0.395 | [-0.457, -0.334] | 2.77e-20 | 0.0001 | 2.77e-19 | 0.0014 |
+| Group finances: mean entropy of its 6 fields (single vs split) | 108 | -0.200 | [-0.271, -0.136] | 1.03e-11 | 0.0001 | 7.19e-11 | 0.0014 |
+| Group texts: mean entropy of its 2 fields (single vs split) | 108 | -0.935 | [-1.110, -0.764] | 3.85e-18 | 0.0001 | 3.08e-17 | 0.0014 |
+| objectives_and_activities: text dispersion (1 - ROUGE-L) (single vs split) | 108 | -0.181 | [-0.222, -0.141] | 4.45e-10 | 0.0001 | 2.22e-09 | 0.0014 |
+| accounting_basis: text dispersion (1 - ROUGE-L) (single vs split) | 108 | -0.177 | [-0.225, -0.132] | 1.92e-09 | 0.0001 | 7.66e-09 | 0.0014 |
+| identity (split vs split_fixed) | 108 | 0.051 | [0.032, 0.072] | 2.43e-05 | 0.0001 | 4.87e-05 | 0.0014 |
+| addresses (split vs split_fixed) | 108 | 0.190 | [0.139, 0.244] | 7.03e-11 | 0.0001 | 4.22e-10 | 0.0014 |
+| people (split vs split_fixed) | 108 | 0.413 | [0.355, 0.473] | 9.08e-25 | 0.0001 | 1.18e-23 | 0.0014 |
+| finances (split vs split_fixed) | 108 | 0.253 | [0.187, 0.326] | 1.82e-18 | 0.0001 | 1.63e-17 | 0.0014 |
+| texts (split vs split_fixed) | 108 | 1.176 | [0.985, 1.374] | 6.17e-22 | 0.0001 | 6.78e-21 | 0.0014 |
+
+## Benchmark 3, gemma4-31b-cloud
+
+| Comparison | Reports | Mean difference | 95% CI | p (signs) | p (permutation) | p Holm (signs) | p Holm (permutation) |
+|---|---|---|---|---|---|---|---|
+| Mean entropy of the 26 short fields (single vs split) | 107 | -0.025 | [-0.045, -0.006] | 0.232 | 0.0121 | 1 | 0.133 |
+| Joint entropy of the 26 short fields (single vs split) | 107 | -0.246 | [-0.453, -0.030] | 0.0417 | 0.0262 | 0.459 | 0.21 |
+| Group identity: mean entropy of its 5 fields (single vs split) | 107 | -0.011 | [-0.028, 0.007] | 0.189 | 0.243 | 1 | 0.974 |
+| Group addresses: mean entropy of its 6 fields (single vs split) | 107 | -0.004 | [-0.030, 0.022] | 1 | 0.779 | 1 | 1 |
+| Group people: mean entropy of its 7 fields (single vs split) | 107 | -0.015 | [-0.050, 0.019] | 0.909 | 0.388 | 1 | 1 |
+| Group finances: mean entropy of its 6 fields (single vs split) | 107 | -0.041 | [-0.090, 0.007] | 0.108 | 0.104 | 0.827 | 0.675 |
+| Group texts: mean entropy of its 2 fields (single vs split) | 107 | -0.116 | [-0.210, -0.022] | 0.0984 | 0.0172 | 0.827 | 0.172 |
+| objectives_and_activities: text dispersion (1 - ROUGE-L) (single vs split) | 107 | -0.016 | [-0.035, 0.002] | 0.0919 | 0.0965 | 0.827 | 0.675 |
+| accounting_basis: text dispersion (1 - ROUGE-L) (single vs split) | 107 | 0.023 | [-0.004, 0.052] | 0.392 | 0.115 | 1 | 0.675 |
+| identity (split vs split_fixed) | 107 | 0.012 | [0.002, 0.022] | 0.0574 | 0.0172 | 0.574 | 0.172 |
+| addresses (split vs split_fixed) | 107 | 0.003 | [-0.007, 0.013] | 0.678 | 0.591 | 1 | 1 |
+| people (split vs split_fixed) | 107 | 0.058 | [0.037, 0.078] | 3.31e-06 | 0.0001 | 4.31e-05 | 0.0014 |
+| finances (split vs split_fixed) | 107 | 0.065 | [0.034, 0.100] | 4.65e-06 | 0.0001 | 5.58e-05 | 0.0014 |
+| texts (split vs split_fixed) | 107 | 0.389 | [0.268, 0.514] | 2.84e-14 | 0.0001 | 3.98e-13 | 0.0014 |
+
+## Benchmark 3, haiku-5.5-cloud
+
+| Comparison | Reports | Mean difference | 95% CI | p (signs) | p (permutation) | p Holm (signs) | p Holm (permutation) |
+|---|---|---|---|---|---|---|---|
+| Mean entropy of the 26 short fields (single vs split) | 108 | -0.123 | [-0.152, -0.095] | 3.79e-09 | 0.0001 | 3.79e-08 | 0.0014 |
+| Joint entropy of the 26 short fields (single vs split) | 108 | -0.707 | [-0.925, -0.487] | 3.1e-09 | 0.0001 | 3.58e-08 | 0.0014 |
+| Group identity: mean entropy of its 5 fields (single vs split) | 108 | -0.068 | [-0.093, -0.045] | 1.41e-07 | 0.0001 | 8.43e-07 | 0.0014 |
+| Group addresses: mean entropy of its 6 fields (single vs split) | 108 | -0.078 | [-0.127, -0.030] | 0.000256 | 0.0018 | 0.000769 | 0.0036 |
+| Group people: mean entropy of its 7 fields (single vs split) | 108 | -0.166 | [-0.219, -0.115] | 3.9e-08 | 0.0001 | 2.73e-07 | 0.0014 |
+| Group finances: mean entropy of its 6 fields (single vs split) | 108 | -0.163 | [-0.246, -0.088] | 0.000175 | 0.0001 | 0.000701 | 0.0014 |
+| Group texts: mean entropy of its 2 fields (single vs split) | 108 | -0.129 | [-0.281, 0.017] | 0.188 | 0.0883 | 0.188 | 0.0883 |
+| objectives_and_activities: text dispersion (1 - ROUGE-L) (single vs split) | 108 | -0.123 | [-0.156, -0.090] | 8.35e-09 | 0.0001 | 6.68e-08 | 0.0014 |
+| accounting_basis: text dispersion (1 - ROUGE-L) (single vs split) | 108 | -0.076 | [-0.115, -0.037] | 0.00384 | 0.0003 | 0.00767 | 0.0014 |
+| identity (split vs split_fixed) | 108 | 0.073 | [0.050, 0.097] | 5.63e-09 | 0.0001 | 5.07e-08 | 0.0014 |
+| addresses (split vs split_fixed) | 108 | 0.068 | [0.040, 0.098] | 6.53e-05 | 0.0001 | 0.000327 | 0.0014 |
+| people (split vs split_fixed) | 108 | 0.191 | [0.151, 0.233] | 8e-15 | 0.0001 | 1.12e-13 | 0.0014 |
+| finances (split vs split_fixed) | 108 | 0.194 | [0.138, 0.255] | 2.92e-12 | 0.0001 | 3.79e-11 | 0.0014 |
+| texts (split vs split_fixed) | 108 | 0.536 | [0.394, 0.694] | 2.99e-09 | 0.0001 | 3.58e-08 | 0.0014 |
+
+## Benchmark 4, gemma4-31b-cloud
+
+| Comparison | Reports | Mean difference | 95% CI | p (signs) | p (permutation) | p Holm (signs) | p Holm (permutation) |
+|---|---|---|---|---|---|---|---|
+| Mean entropy of the 26 short fields (single vs rules) | 108 | 0.041 | [0.025, 0.057] | 0.000509 | 0.0001 | 0.00928 | 0.0021 |
+| Group identity: mean entropy of its 5 fields (single vs rules) | 108 | 0.005 | [-0.008, 0.018] | 0.754 | 0.504 | 1 | 1 |
+| Group addresses: mean entropy of its 6 fields (single vs rules) | 108 | 0.011 | [-0.012, 0.035] | 0.572 | 0.376 | 1 | 1 |
+| Group people: mean entropy of its 7 fields (single vs rules) | 108 | 0.041 | [0.011, 0.071] | 0.0226 | 0.0064 | 0.339 | 0.102 |
+| Group finances: mean entropy of its 6 fields (single vs rules) | 108 | 0.034 | [0.002, 0.070] | 0.248 | 0.0559 | 1 | 0.783 |
+| Group texts: mean entropy of its 2 fields (single vs rules) | 108 | 0.244 | [0.144, 0.347] | 3.85e-05 | 0.0001 | 0.000769 | 0.0021 |
+| objectives_and_activities: text dispersion (1 - ROUGE-L) (single vs rules) | 108 | 0.005 | [-0.011, 0.022] | 0.311 | 0.544 | 1 | 1 |
+| accounting_basis: text dispersion (1 - ROUGE-L) (single vs rules) | 108 | 0.038 | [0.014, 0.064] | 0.000488 | 0.0046 | 0.00928 | 0.0782 |
+| Mean entropy of the 26 short fields (single vs rules_people3) | 108 | 0.037 | [0.020, 0.054] | 0.0124 | 0.0001 | 0.198 | 0.0021 |
+| Group identity: mean entropy of its 5 fields (single vs rules_people3) | 108 | 0.008 | [-0.003, 0.020] | 0.508 | 0.185 | 1 | 1 |
+| Group addresses: mean entropy of its 6 fields (single vs rules_people3) | 108 | 0.006 | [-0.019, 0.031] | 0.856 | 0.62 | 1 | 1 |
+| Group people: mean entropy of its 7 fields (single vs rules_people3) | 108 | 0.033 | [-0.004, 0.070] | 0.321 | 0.0742 | 1 | 0.965 |
+| Group finances: mean entropy of its 6 fields (single vs rules_people3) | 108 | 0.029 | [-0.005, 0.066] | 0.86 | 0.122 | 1 | 1 |
+| Group texts: mean entropy of its 2 fields (single vs rules_people3) | 108 | 0.239 | [0.139, 0.343] | 2.39e-05 | 0.0001 | 0.000501 | 0.0021 |
+| objectives_and_activities: text dispersion (1 - ROUGE-L) (single vs rules_people3) | 108 | 0.004 | [-0.014, 0.021] | 0.175 | 0.693 | 1 | 1 |
+| accounting_basis: text dispersion (1 - ROUGE-L) (single vs rules_people3) | 108 | 0.037 | [0.012, 0.064] | 0.000488 | 0.0064 | 0.00928 | 0.102 |
+| People: mean entropy of its 7 fields (rules vs rules_people3) | 108 | -0.008 | [-0.035, 0.018] | 0.358 | 0.549 | 1 | 1 |
+| Fields of the agent examiner of B (3) (rules vs rules_people3) | 108 | -0.008 | [-0.032, 0.016] | 0.69 | 0.513 | 1 | 1 |
+| Fields of the agent trustees of B (2) (rules vs rules_people3) | 108 | -0.029 | [-0.084, 0.022] | 1 | 0.282 | 1 | 1 |
+| Fields of the agent others of B (2) (rules vs rules_people3) | 108 | 0.013 | [-0.044, 0.067] | 0.69 | 0.662 | 1 | 1 |
+| Control: the 19 short fields of the other groups (same agents in A and B) (rules vs rules_people3) | 108 | -0.003 | [-0.009, 0.003] | 0.551 | 0.412 | 1 | 1 |
+
+## Benchmark 4, haiku-5.5-cloud
+
+| Comparison | Reports | Mean difference | 95% CI | p (signs) | p (permutation) | p Holm (signs) | p Holm (permutation) |
+|---|---|---|---|---|---|---|---|
+| Mean entropy of the 26 short fields (single vs rules) | 108 | 0.025 | [0.005, 0.045] | 0.0504 | 0.016 | 0.958 | 0.272 |
+| Group identity: mean entropy of its 5 fields (single vs rules) | 108 | -0.001 | [-0.016, 0.013] | 0.839 | 0.877 | 1 | 1 |
+| Group addresses: mean entropy of its 6 fields (single vs rules) | 108 | 0.007 | [-0.030, 0.041] | 0.185 | 0.707 | 1 | 1 |
+| Group people: mean entropy of its 7 fields (single vs rules) | 108 | 0.033 | [-0.001, 0.069] | 0.289 | 0.0681 | 1 | 0.885 |
+| Group finances: mean entropy of its 6 fields (single vs rules) | 108 | 0.055 | [0.010, 0.105] | 0.0725 | 0.0268 | 1 | 0.402 |
+| Group texts: mean entropy of its 2 fields (single vs rules) | 108 | 0.023 | [-0.136, 0.180] | 0.182 | 0.769 | 1 | 1 |
+| objectives_and_activities: text dispersion (1 - ROUGE-L) (single vs rules) | 108 | -0.005 | [-0.030, 0.022] | 0.328 | 0.73 | 1 | 1 |
+| accounting_basis: text dispersion (1 - ROUGE-L) (single vs rules) | 108 | 0.045 | [0.018, 0.073] | 0.00369 | 0.002 | 0.0775 | 0.042 |
+| Mean entropy of the 26 short fields (single vs rules_people3) | 108 | 0.013 | [-0.007, 0.032] | 0.202 | 0.229 | 1 | 1 |
+| Group identity: mean entropy of its 5 fields (single vs rules_people3) | 108 | 0.000 | [-0.014, 0.015] | 1 | 0.967 | 1 | 1 |
+| Group addresses: mean entropy of its 6 fields (single vs rules_people3) | 108 | 0.011 | [-0.022, 0.043] | 0.117 | 0.5 | 1 | 1 |
+| Group people: mean entropy of its 7 fields (single vs rules_people3) | 108 | -0.028 | [-0.075, 0.015] | 0.752 | 0.242 | 1 | 1 |
+| Group finances: mean entropy of its 6 fields (single vs rules_people3) | 108 | 0.052 | [0.007, 0.102] | 0.135 | 0.0369 | 1 | 0.517 |
+| Group texts: mean entropy of its 2 fields (single vs rules_people3) | 108 | 0.074 | [-0.075, 0.228] | 0.0864 | 0.345 | 1 | 1 |
+| objectives_and_activities: text dispersion (1 - ROUGE-L) (single vs rules_people3) | 108 | -0.017 | [-0.043, 0.011] | 0.136 | 0.218 | 1 | 1 |
+| accounting_basis: text dispersion (1 - ROUGE-L) (single vs rules_people3) | 108 | 0.042 | [0.015, 0.070] | 0.0817 | 0.0026 | 1 | 0.052 |
+| People: mean entropy of its 7 fields (rules vs rules_people3) | 108 | -0.062 | [-0.104, -0.022] | 0.0178 | 0.0039 | 0.357 | 0.0741 |
+| Fields of the agent examiner of B (3) (rules vs rules_people3) | 108 | -0.057 | [-0.106, -0.011] | 0.41 | 0.024 | 1 | 0.384 |
+| Fields of the agent trustees of B (2) (rules vs rules_people3) | 108 | -0.010 | [-0.092, 0.068] | 0.795 | 0.809 | 1 | 1 |
+| Fields of the agent others of B (2) (rules vs rules_people3) | 108 | -0.120 | [-0.220, -0.031] | 0.382 | 0.0102 | 1 | 0.184 |
+| Control: the 19 short fields of the other groups (same agents in A and B) (rules vs rules_people3) | 108 | 0.006 | [-0.003, 0.016] | 0.219 | 0.209 | 1 | 1 |
+
+## Benchmark 4, validation replica, gemma4-31b-cloud
+
+| Comparison | Reports | Mean difference | 95% CI | p (signs) | p (permutation) | p Holm (signs) | p Holm (permutation) |
+|---|---|---|---|---|---|---|---|
+| Mean entropy of the 26 short fields (single vs rules) | 108 | 0.020 | [0.007, 0.033] | 0.000306 | 0.0026 | 0.00244 | 0.0182 |
+| Group identity: mean entropy of its 5 fields (single vs rules) | 108 | -0.006 | [-0.014, 0.000] | 0.219 | 0.0884 | 0.875 | 0.354 |
+| Group addresses: mean entropy of its 6 fields (single vs rules) | 108 | 0.028 | [0.006, 0.051] | 0.041 | 0.0175 | 0.25 | 0.105 |
+| Group people: mean entropy of its 7 fields (single vs rules) | 108 | 0.014 | [-0.014, 0.044] | 0.653 | 0.362 | 1 | 0.725 |
+| Group finances: mean entropy of its 6 fields (single vs rules) | 108 | 0.022 | [-0.003, 0.048] | 0.248 | 0.0943 | 0.875 | 0.354 |
+| Group texts: mean entropy of its 2 fields (single vs rules) | 108 | 0.075 | [0.014, 0.138] | 0.0357 | 0.0229 | 0.25 | 0.114 |
+| objectives_and_activities: text dispersion (1 - ROUGE-L) (single vs rules) | 108 | 0.003 | [-0.009, 0.015] | 0.72 | 0.64 | 1 | 0.725 |
+| accounting_basis: text dispersion (1 - ROUGE-L) (single vs rules) | 108 | 0.028 | [0.011, 0.048] | 0.0639 | 0.0012 | 0.32 | 0.0096 |
+
+## Benchmark 4, validation replica, haiku-5.5-cloud
+
+| Comparison | Reports | Mean difference | 95% CI | p (signs) | p (permutation) | p Holm (signs) | p Holm (permutation) |
+|---|---|---|---|---|---|---|---|
+| Mean entropy of the 26 short fields (single vs rules) | 108 | 0.026 | [0.006, 0.046] | 0.0982 | 0.0126 | 0.589 | 0.0756 |
+| Group identity: mean entropy of its 5 fields (single vs rules) | 108 | 0.007 | [-0.006, 0.021] | 1 | 0.343 | 1 | 1 |
+| Group addresses: mean entropy of its 6 fields (single vs rules) | 108 | -0.013 | [-0.053, 0.024] | 0.59 | 0.51 | 1 | 1 |
+| Group people: mean entropy of its 7 fields (single vs rules) | 108 | 0.017 | [-0.029, 0.061] | 0.105 | 0.457 | 0.589 | 1 |
+| Group finances: mean entropy of its 6 fields (single vs rules) | 108 | 0.019 | [-0.024, 0.062] | 1 | 0.417 | 1 | 1 |
+| Group texts: mean entropy of its 2 fields (single vs rules) | 108 | 0.241 | [0.095, 0.395] | 0.0319 | 0.002 | 0.223 | 0.016 |
+| objectives_and_activities: text dispersion (1 - ROUGE-L) (single vs rules) | 108 | -0.000 | [-0.019, 0.018] | 0.801 | 0.983 | 1 | 1 |
+| accounting_basis: text dispersion (1 - ROUGE-L) (single vs rules) | 108 | 0.039 | [0.012, 0.065] | 0.00622 | 0.0038 | 0.0497 | 0.0266 |
+
+## Comparisons where only one of the two tests has p Holm below 0.05
+
+- Benchmark 2, gemma4-31b-cloud: Group addresses: mean entropy of its 6 fields (single vs split): p Holm signs 0.0569, permutation 0.0084
+- Benchmark 2, gemma4-31b-cloud: Group texts: mean entropy of its 2 fields (single vs split): p Holm signs 0.0704, permutation 0.0128
+- Benchmark 2, gemma4-31b-cloud: identity (split vs split_fixed): p Holm signs 0.0898, permutation 0.0128
+- Benchmark 2, gemma4-31b-cloud: addresses (split vs split_fixed): p Holm signs 0.261, permutation 0.0084
+- Benchmark 1, haiku-5.5-cloud: Group texts: mean entropy of its 2 fields (single vs graph): p Holm signs 0.012, permutation 0.375
+- Benchmark 4, gemma4-31b-cloud: accounting_basis: text dispersion (1 - ROUGE-L) (single vs rules): p Holm signs 0.00928, permutation 0.0782
+- Benchmark 4, gemma4-31b-cloud: Mean entropy of the 26 short fields (single vs rules_people3): p Holm signs 0.198, permutation 0.0021
+- Benchmark 4, gemma4-31b-cloud: accounting_basis: text dispersion (1 - ROUGE-L) (single vs rules_people3): p Holm signs 0.00928, permutation 0.102
+- Benchmark 4, haiku-5.5-cloud: accounting_basis: text dispersion (1 - ROUGE-L) (single vs rules): p Holm signs 0.0775, permutation 0.042
+- Benchmark 4, validation replica, gemma4-31b-cloud: accounting_basis: text dispersion (1 - ROUGE-L) (single vs rules): p Holm signs 0.32, permutation 0.0096
+- Benchmark 4, validation replica, haiku-5.5-cloud: Group texts: mean entropy of its 2 fields (single vs rules): p Holm signs 0.223, permutation 0.016

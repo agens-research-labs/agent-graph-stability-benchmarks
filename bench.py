@@ -307,6 +307,7 @@ ANALYSES = [
      "report-short.md: one line of input tokens more (classifier-pilot/README.md)"),
     ("clef-rules", "classifier-pilot", [PY, "clef_rules.py"], "clef_rules_out.txt", ""),
     ("check-kept", ".", [PY, "check_kept.py"], "check_kept_out.txt", ""),
+    ("permutation-test", "permutation-test", [PY, "permutation_test.py"], "out.txt", ""),
 ]
 # the reports of the saved runs, rewritten from their answers, are analyses without models too
 DECLARED = {"report-benchmark-4-val": "report.md: the folder names (benchmark-4-val/README.md)",
@@ -681,7 +682,7 @@ def menu_report():
 
 
 def menu_verify():
-    how = ask("Analyses without models", [(f"all {len(ANALYSES)} (about 35 minutes on the machine of the paper)", "all"),
+    how = ask("Analyses without models", [(f"all {len(ANALYSES)} (about 47 minutes on the machine of the paper)", "all"),
                                           ("one of them", "one")])
     if how == "all":
         verify_cmd(argparse.Namespace(analyses=[]))

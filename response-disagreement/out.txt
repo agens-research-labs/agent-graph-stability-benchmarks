@@ -1,0 +1,674 @@
+Controls (PROTOCOL.md); the script stops at the first failure
+- published figure, benchmark 4, test, single, pooled share of invariant pairs: gemma4-31b-cloud 2586/2808 = 92.1%; haiku-5.5-cloud 2411/2808 = 85.9% (as in overlap-count/out.txt)
+- Benchmark 1, gpt-oss-20b-cloud: 8 comparisons; reports and mean entropies equal to the original rows (metrics.csv 8); every pair with 10 answers; invariant = entropy 0 = D 0 and D by counting = D by the formula on every pair
+- Benchmark 1, gemma4-31b-cloud: 8 comparisons; reports and mean entropies equal to the original rows (metrics.csv 8); every pair with 10 answers; invariant = entropy 0 = D 0 and D by counting = D by the formula on every pair
+- Benchmark 1, haiku-5.5-cloud: 8 comparisons; reports and mean entropies equal to the original rows (metrics.csv 8); every pair with 10 answers; invariant = entropy 0 = D 0 and D by counting = D by the formula on every pair
+- Benchmark 2, gpt-oss-20b-cloud: 11 comparisons; reports and mean entropies equal to the original rows (metrics.csv 11); every pair with 10 answers; invariant = entropy 0 = D 0 and D by counting = D by the formula on every pair
+- Benchmark 2, gemma4-31b-cloud: 11 comparisons; reports and mean entropies equal to the original rows (metrics.csv 11); every pair with 10 answers; invariant = entropy 0 = D 0 and D by counting = D by the formula on every pair
+- Benchmark 2, haiku-5.5-cloud: 11 comparisons; reports and mean entropies equal to the original rows (metrics.csv 11); every pair with 10 answers; invariant = entropy 0 = D 0 and D by counting = D by the formula on every pair
+- Benchmark 3, gemma4-31b-cloud: 17 comparisons; reports and mean entropies equal to the original rows (metrics.csv 11, single_vs_fixed.txt 1, no saved row 5); every pair with 10 answers; invariant = entropy 0 = D 0 and D by counting = D by the formula on every pair
+- Benchmark 3, haiku-5.5-cloud: 17 comparisons; reports and mean entropies equal to the original rows (metrics.csv 11, single_vs_fixed.txt 1, no saved row 5); every pair with 10 answers; invariant = entropy 0 = D 0 and D by counting = D by the formula on every pair
+- Benchmark 4, test, gemma4-31b-cloud: 17 comparisons; reports and mean entropies equal to the original rows (metrics.csv 17); every pair with 10 answers; invariant = entropy 0 = D 0 and D by counting = D by the formula on every pair
+- Benchmark 4, test, haiku-5.5-cloud: 17 comparisons; reports and mean entropies equal to the original rows (metrics.csv 17); every pair with 10 answers; invariant = entropy 0 = D 0 and D by counting = D by the formula on every pair
+- Benchmark 4, validation replica, gemma4-31b-cloud: 6 comparisons; reports and mean entropies equal to the original rows (report.md 6); every pair with 10 answers; invariant = entropy 0 = D 0 and D by counting = D by the formula on every pair
+- Benchmark 4, validation replica, haiku-5.5-cloud: 6 comparisons; reports and mean entropies equal to the original rows (report.md 6); every pair with 10 answers; invariant = entropy 0 = D 0 and D by counting = D by the formula on every pair
+- classes covered / missed / unlabelled: test A 1577 / 130 / 1101; test B 1568 / 139 / 1101; val A 1638 / 109 / 1061, 2,808 pairs each
+- gemma4-31b-cloud test: 28,080 answers per configuration, 108 complete reports; categories add up; lists complete and exact equal to annotation-agreement
+- gemma4-31b-cloud val: 28,080 answers per configuration, 108 complete reports; categories add up; lists complete and exact equal to annotation-agreement
+- haiku-5.5-cloud test: 28,080 answers per configuration, 108 complete reports; categories add up; lists complete and exact equal to annotation-agreement
+- haiku-5.5-cloud val: 28,080 answers per configuration, 108 complete reports; categories add up; lists complete and exact equal to annotation-agreement
+- rows of annotation-agreement/report.md rebuilt from the measures of this script and found in the same section: 176
+
+Questions 1 and 2, per field
+Benchmark 1, gpt-oss-20b-cloud, single vs graph: per field, pooled (invariant pairs / pairs, mean D)
+  charity_name                   single 91/107 0.044; graph 92/107 0.045
+  charity_registered_number      single 101/107 0.018; graph 105/107 0.008
+  company_number                 single 99/107 0.026; graph 106/107 0.003
+  year_ended                     single 99/107 0.027; graph 101/107 0.018
+  bank_name                      single 56/107 0.186; graph 85/107 0.080
+  principal_office_street_address single 51/107 0.231; graph 64/107 0.180
+  principal_office_city          single 65/107 0.178; graph 73/107 0.133
+  principal_office_postal_code   single 82/107 0.099; graph 89/107 0.074
+  independent_examiner_street_address single 39/107 0.345; graph 58/107 0.208
+  independent_examiner_city      single 68/107 0.117; graph 88/107 0.077
+  independent_examiner_postal_code single 73/107 0.112; graph 95/107 0.054
+  trustee_name                   single 61/107 0.190; graph 57/107 0.194
+  trustee_title                  single 33/107 0.337; graph 36/107 0.311
+  independent_examiner_name      single 51/107 0.238; graph 49/107 0.236
+  independent_examiner_company   single 58/107 0.178; graph 75/107 0.125
+  examination_date               single 64/107 0.172; graph 66/107 0.179
+  named_donor                    single 83/107 0.086; graph 68/107 0.199
+  named_employee                 single 84/107 0.076; graph 75/107 0.146
+  cash_in_hand_current_year_end  single 72/107 0.141; graph 83/107 0.108
+  cash_in_hand_previous_year_end single 67/107 0.179; graph 76/107 0.148
+  net_assets_current_year_end    single 69/107 0.171; graph 71/107 0.152
+  net_assets_previous_year_end   single 69/107 0.179; graph 72/107 0.160
+  net_income_current_year_end    single 67/107 0.173; graph 81/107 0.106
+  net_income_previous_year_end   single 54/107 0.245; graph 66/107 0.166
+  event_name                     single 74/107 0.193; graph 63/107 0.263
+  project_name                   single 72/107 0.182; graph 57/107 0.327
+Benchmark 1, gemma4-31b-cloud, single vs graph: per field, pooled (invariant pairs / pairs, mean D)
+  charity_name                   single 102/108 0.026; graph 103/108 0.016
+  charity_registered_number      single 107/108 0.003; graph 108/108 0.000
+  company_number                 single 108/108 0.000; graph 108/108 0.000
+  year_ended                     single 107/108 0.004; graph 108/108 0.000
+  bank_name                      single 108/108 0.000; graph 106/108 0.012
+  principal_office_street_address single 99/108 0.026; graph 104/108 0.019
+  principal_office_city          single 99/108 0.031; graph 102/108 0.025
+  principal_office_postal_code   single 108/108 0.000; graph 106/108 0.009
+  independent_examiner_street_address single 102/108 0.020; graph 102/108 0.025
+  independent_examiner_city      single 103/108 0.016; graph 104/108 0.017
+  independent_examiner_postal_code single 106/108 0.005; graph 101/108 0.025
+  trustee_name                   single 100/108 0.035; graph 96/108 0.042
+  trustee_title                  single 93/108 0.060; graph 89/108 0.076
+  independent_examiner_name      single 93/108 0.048; graph 88/108 0.072
+  independent_examiner_company   single 107/108 0.004; graph 107/108 0.005
+  examination_date               single 97/108 0.057; graph 95/108 0.049
+  named_donor                    single 93/108 0.057; graph 99/108 0.044
+  named_employee                 single 91/108 0.066; graph 92/108 0.063
+  cash_in_hand_current_year_end  single 101/108 0.021; graph 104/108 0.010
+  cash_in_hand_previous_year_end single 100/108 0.033; graph 106/108 0.008
+  net_assets_current_year_end    single 102/108 0.024; graph 104/108 0.010
+  net_assets_previous_year_end   single 103/108 0.027; graph 105/108 0.008
+  net_income_current_year_end    single 103/108 0.015; graph 104/108 0.013
+  net_income_previous_year_end   single 101/108 0.019; graph 104/108 0.015
+  event_name                     single 80/108 0.147; graph 82/108 0.130
+  project_name                   single 69/108 0.204; graph 77/108 0.165
+Benchmark 1, haiku-5.5-cloud, single vs graph: per field, pooled (invariant pairs / pairs, mean D)
+  charity_name                   single 101/108 0.032; graph 103/108 0.018
+  charity_registered_number      single 105/108 0.009; graph 107/108 0.003
+  company_number                 single 107/108 0.005; graph 108/108 0.000
+  year_ended                     single 105/108 0.010; graph 105/108 0.012
+  bank_name                      single 106/108 0.008; graph 105/108 0.015
+  principal_office_street_address single 86/108 0.079; graph 87/108 0.078
+  principal_office_city          single 81/108 0.092; graph 87/108 0.077
+  principal_office_postal_code   single 103/108 0.017; graph 105/108 0.012
+  independent_examiner_street_address single 96/108 0.038; graph 98/108 0.041
+  independent_examiner_city      single 93/108 0.052; graph 89/108 0.070
+  independent_examiner_postal_code single 108/108 0.000; graph 102/108 0.019
+  trustee_name                   single 91/108 0.061; graph 80/108 0.108
+  trustee_title                  single 56/108 0.207; graph 60/108 0.198
+  independent_examiner_name      single 88/108 0.081; graph 83/108 0.101
+  independent_examiner_company   single 95/108 0.041; graph 99/108 0.033
+  examination_date               single 99/108 0.037; graph 97/108 0.044
+  named_donor                    single 96/108 0.059; graph 92/108 0.087
+  named_employee                 single 88/108 0.086; graph 84/108 0.101
+  cash_in_hand_current_year_end  single 94/108 0.054; graph 100/108 0.039
+  cash_in_hand_previous_year_end single 92/108 0.060; graph 101/108 0.029
+  net_assets_current_year_end    single 97/108 0.037; graph 99/108 0.040
+  net_assets_previous_year_end   single 100/108 0.031; graph 99/108 0.032
+  net_income_current_year_end    single 99/108 0.033; graph 101/108 0.021
+  net_income_previous_year_end   single 98/108 0.034; graph 100/108 0.030
+  event_name                     single 75/108 0.181; graph 66/108 0.251
+  project_name                   single 55/108 0.355; graph 53/108 0.350
+Benchmark 2, gpt-oss-20b-cloud, single vs split: per field, pooled (invariant pairs / pairs, mean D)
+  charity_name                   single 91/107 0.044; split 42/107 0.223
+  charity_registered_number      single 101/107 0.018; split 71/107 0.097
+  company_number                 single 99/107 0.026; split 88/107 0.055
+  year_ended                     single 99/107 0.027; split 61/107 0.156
+  bank_name                      single 56/107 0.186; split 25/107 0.345
+  principal_office_street_address single 51/107 0.231; split 33/107 0.293
+  principal_office_city          single 65/107 0.178; split 38/107 0.249
+  principal_office_postal_code   single 82/107 0.099; split 56/107 0.166
+  independent_examiner_street_address single 39/107 0.345; split 27/107 0.421
+  independent_examiner_city      single 68/107 0.117; split 38/107 0.288
+  independent_examiner_postal_code single 73/107 0.112; split 47/107 0.242
+  trustee_name                   single 61/107 0.190; split 20/107 0.427
+  trustee_title                  single 33/107 0.337; split 22/107 0.407
+  independent_examiner_name      single 51/107 0.238; split 20/107 0.405
+  independent_examiner_company   single 58/107 0.178; split 28/107 0.347
+  examination_date               single 64/107 0.172; split 22/107 0.356
+  named_donor                    single 83/107 0.086; split 95/107 0.026
+  named_employee                 single 84/107 0.076; split 76/107 0.118
+  cash_in_hand_current_year_end  single 72/107 0.141; split 44/107 0.256
+  cash_in_hand_previous_year_end single 67/107 0.179; split 31/107 0.343
+  net_assets_current_year_end    single 69/107 0.171; split 34/107 0.334
+  net_assets_previous_year_end   single 69/107 0.179; split 31/107 0.352
+  net_income_current_year_end    single 67/107 0.173; split 28/107 0.343
+  net_income_previous_year_end   single 54/107 0.245; split 23/107 0.377
+  event_name                     single 74/107 0.193; split 47/107 0.306
+  project_name                   single 72/107 0.182; split 55/107 0.224
+Benchmark 2, gemma4-31b-cloud, single vs split: per field, pooled (invariant pairs / pairs, mean D)
+  charity_name                   single 102/108 0.026; split 100/108 0.029
+  charity_registered_number      single 107/108 0.003; split 108/108 0.000
+  company_number                 single 108/108 0.000; split 108/108 0.000
+  year_ended                     single 107/108 0.004; split 103/108 0.016
+  bank_name                      single 108/108 0.000; split 105/108 0.009
+  principal_office_street_address single 99/108 0.026; split 91/108 0.060
+  principal_office_city          single 99/108 0.031; split 90/108 0.062
+  principal_office_postal_code   single 108/108 0.000; split 100/108 0.032
+  independent_examiner_street_address single 102/108 0.020; split 99/108 0.041
+  independent_examiner_city      single 103/108 0.016; split 99/108 0.035
+  independent_examiner_postal_code single 106/108 0.005; split 98/108 0.036
+  trustee_name                   single 100/108 0.035; split 78/108 0.131
+  trustee_title                  single 93/108 0.060; split 75/108 0.135
+  independent_examiner_name      single 93/108 0.048; split 65/108 0.162
+  independent_examiner_company   single 107/108 0.004; split 92/108 0.065
+  examination_date               single 97/108 0.057; split 88/108 0.070
+  named_donor                    single 93/108 0.057; split 101/108 0.027
+  named_employee                 single 91/108 0.066; split 73/108 0.150
+  cash_in_hand_current_year_end  single 101/108 0.021; split 89/108 0.099
+  cash_in_hand_previous_year_end single 100/108 0.033; split 85/108 0.101
+  net_assets_current_year_end    single 102/108 0.024; split 87/108 0.075
+  net_assets_previous_year_end   single 103/108 0.027; split 90/108 0.062
+  net_income_current_year_end    single 103/108 0.015; split 81/108 0.115
+  net_income_previous_year_end   single 101/108 0.019; split 81/108 0.115
+  event_name                     single 80/108 0.147; split 75/108 0.164
+  project_name                   single 69/108 0.204; split 50/108 0.304
+Benchmark 2, haiku-5.5-cloud, single vs split: per field, pooled (invariant pairs / pairs, mean D)
+  charity_name                   single 101/108 0.032; split 91/108 0.048
+  charity_registered_number      single 105/108 0.009; split 106/108 0.005
+  company_number                 single 107/108 0.005; split 103/108 0.012
+  year_ended                     single 105/108 0.010; split 94/108 0.045
+  bank_name                      single 106/108 0.008; split 95/108 0.045
+  principal_office_street_address single 86/108 0.079; split 57/108 0.197
+  principal_office_city          single 81/108 0.092; split 67/108 0.151
+  principal_office_postal_code   single 103/108 0.017; split 81/108 0.099
+  independent_examiner_street_address single 96/108 0.038; split 70/108 0.124
+  independent_examiner_city      single 93/108 0.052; split 68/108 0.140
+  independent_examiner_postal_code single 108/108 0.000; split 82/108 0.073
+  trustee_name                   single 91/108 0.061; split 35/108 0.306
+  trustee_title                  single 56/108 0.207; split 33/108 0.391
+  independent_examiner_name      single 88/108 0.081; split 55/108 0.184
+  independent_examiner_company   single 95/108 0.041; split 74/108 0.128
+  examination_date               single 99/108 0.037; split 68/108 0.151
+  named_donor                    single 96/108 0.059; split 61/108 0.222
+  named_employee                 single 88/108 0.086; split 62/108 0.212
+  cash_in_hand_current_year_end  single 94/108 0.054; split 80/108 0.112
+  cash_in_hand_previous_year_end single 92/108 0.060; split 77/108 0.144
+  net_assets_current_year_end    single 97/108 0.037; split 79/108 0.127
+  net_assets_previous_year_end   single 100/108 0.031; split 80/108 0.121
+  net_income_current_year_end    single 99/108 0.033; split 81/108 0.100
+  net_income_previous_year_end   single 98/108 0.034; split 76/108 0.122
+  event_name                     single 75/108 0.181; split 43/108 0.451
+  project_name                   single 55/108 0.355; split 18/108 0.601
+Benchmark 3, gemma4-31b-cloud, single vs split: per field, pooled (invariant pairs / pairs, mean D)
+  charity_name                   single 101/107 0.027; split 98/107 0.033
+  charity_registered_number      single 106/107 0.003; split 107/107 0.000
+  company_number                 single 107/107 0.000; split 107/107 0.000
+  year_ended                     single 106/107 0.005; split 104/107 0.014
+  bank_name                      single 107/107 0.000; split 104/107 0.010
+  principal_office_street_address single 100/107 0.021; split 97/107 0.033
+  principal_office_city          single 98/107 0.036; split 95/107 0.055
+  principal_office_postal_code   single 106/107 0.002; split 106/107 0.002
+  independent_examiner_street_address single 97/107 0.033; split 102/107 0.015
+  independent_examiner_city      single 101/107 0.021; split 102/107 0.021
+  independent_examiner_postal_code single 102/107 0.013; split 103/107 0.014
+  trustee_name                   single 97/107 0.047; split 98/107 0.039
+  trustee_title                  single 90/107 0.067; split 87/107 0.075
+  independent_examiner_name      single 94/107 0.039; split 86/107 0.078
+  independent_examiner_company   single 106/107 0.004; split 104/107 0.013
+  examination_date               single 94/107 0.055; split 97/107 0.033
+  named_donor                    single 93/107 0.056; split 94/107 0.060
+  named_employee                 single 93/107 0.054; split 87/107 0.078
+  cash_in_hand_current_year_end  single 100/107 0.026; split 97/107 0.033
+  cash_in_hand_previous_year_end single 98/107 0.035; split 96/107 0.043
+  net_assets_current_year_end    single 99/107 0.034; split 90/107 0.057
+  net_assets_previous_year_end   single 102/107 0.029; split 93/107 0.052
+  net_income_current_year_end    single 104/107 0.010; split 97/107 0.035
+  net_income_previous_year_end   single 103/107 0.013; split 94/107 0.046
+  event_name                     single 79/107 0.133; split 71/107 0.184
+  project_name                   single 71/107 0.187; split 74/107 0.199
+Benchmark 3, gemma4-31b-cloud, single vs split_fixed: per field, pooled (invariant pairs / pairs, mean D)
+  charity_name                   single 101/107 0.027; split_fixed 103/107 0.012
+  charity_registered_number      single 106/107 0.003; split_fixed 107/107 0.000
+  company_number                 single 107/107 0.000; split_fixed 107/107 0.000
+  year_ended                     single 106/107 0.005; split_fixed 105/107 0.008
+  bank_name                      single 107/107 0.000; split_fixed 104/107 0.007
+  principal_office_street_address single 100/107 0.021; split_fixed 98/107 0.032
+  principal_office_city          single 98/107 0.036; split_fixed 94/107 0.057
+  principal_office_postal_code   single 106/107 0.002; split_fixed 107/107 0.000
+  independent_examiner_street_address single 97/107 0.033; split_fixed 103/107 0.012
+  independent_examiner_city      single 101/107 0.021; split_fixed 101/107 0.021
+  independent_examiner_postal_code single 102/107 0.013; split_fixed 105/107 0.007
+  trustee_name                   single 97/107 0.047; split_fixed 102/107 0.021
+  trustee_title                  single 90/107 0.067; split_fixed 95/107 0.042
+  independent_examiner_name      single 94/107 0.039; split_fixed 92/107 0.053
+  independent_examiner_company   single 106/107 0.004; split_fixed 104/107 0.010
+  examination_date               single 94/107 0.055; split_fixed 101/107 0.021
+  named_donor                    single 93/107 0.056; split_fixed 101/107 0.020
+  named_employee                 single 93/107 0.054; split_fixed 97/107 0.028
+  cash_in_hand_current_year_end  single 100/107 0.026; split_fixed 101/107 0.021
+  cash_in_hand_previous_year_end single 98/107 0.035; split_fixed 103/107 0.017
+  net_assets_current_year_end    single 99/107 0.034; split_fixed 99/107 0.024
+  net_assets_previous_year_end   single 102/107 0.029; split_fixed 100/107 0.019
+  net_income_current_year_end    single 104/107 0.010; split_fixed 106/107 0.002
+  net_income_previous_year_end   single 103/107 0.013; split_fixed 104/107 0.010
+  event_name                     single 79/107 0.133; split_fixed 90/107 0.063
+  project_name                   single 71/107 0.187; split_fixed 92/107 0.065
+Benchmark 3, haiku-5.5-cloud, single vs split: per field, pooled (invariant pairs / pairs, mean D)
+  charity_name                   single 102/108 0.016; split 89/108 0.072
+  charity_registered_number      single 107/108 0.002; split 102/108 0.021
+  company_number                 single 107/108 0.002; split 103/108 0.015
+  year_ended                     single 104/108 0.014; split 88/108 0.071
+  bank_name                      single 105/108 0.011; split 101/108 0.019
+  principal_office_street_address single 90/108 0.064; split 85/108 0.090
+  principal_office_city          single 82/108 0.083; split 81/108 0.101
+  principal_office_postal_code   single 104/108 0.019; split 93/108 0.063
+  independent_examiner_street_address single 99/108 0.033; split 88/108 0.065
+  independent_examiner_city      single 96/108 0.048; split 85/108 0.091
+  independent_examiner_postal_code single 107/108 0.002; split 96/108 0.038
+  trustee_name                   single 92/108 0.065; split 51/108 0.243
+  trustee_title                  single 64/108 0.182; split 51/108 0.263
+  independent_examiner_name      single 86/108 0.082; split 71/108 0.134
+  independent_examiner_company   single 95/108 0.050; split 87/108 0.073
+  examination_date               single 97/108 0.037; split 81/108 0.105
+  named_donor                    single 98/108 0.053; split 92/108 0.078
+  named_employee                 single 89/108 0.100; split 81/108 0.129
+  cash_in_hand_current_year_end  single 92/108 0.060; split 83/108 0.115
+  cash_in_hand_previous_year_end single 91/108 0.069; split 80/108 0.130
+  net_assets_current_year_end    single 99/108 0.034; split 88/108 0.097
+  net_assets_previous_year_end   single 101/108 0.033; split 87/108 0.100
+  net_income_current_year_end    single 99/108 0.043; split 80/108 0.098
+  net_income_previous_year_end   single 98/108 0.037; split 81/108 0.106
+  event_name                     single 72/108 0.205; split 59/108 0.294
+  project_name                   single 56/108 0.339; split 58/108 0.326
+Benchmark 3, haiku-5.5-cloud, single vs split_fixed: per field, pooled (invariant pairs / pairs, mean D)
+  charity_name                   single 102/108 0.016; split_fixed 104/108 0.016
+  charity_registered_number      single 107/108 0.002; split_fixed 107/108 0.005
+  company_number                 single 107/108 0.002; split_fixed 108/108 0.000
+  year_ended                     single 104/108 0.014; split_fixed 108/108 0.000
+  bank_name                      single 105/108 0.011; split_fixed 104/108 0.015
+  principal_office_street_address single 90/108 0.064; split_fixed 91/108 0.063
+  principal_office_city          single 82/108 0.083; split_fixed 88/108 0.069
+  principal_office_postal_code   single 104/108 0.019; split_fixed 98/108 0.035
+  independent_examiner_street_address single 99/108 0.033; split_fixed 98/108 0.040
+  independent_examiner_city      single 96/108 0.048; split_fixed 94/108 0.049
+  independent_examiner_postal_code single 107/108 0.002; split_fixed 103/108 0.014
+  trustee_name                   single 92/108 0.065; split_fixed 75/108 0.120
+  trustee_title                  single 64/108 0.182; split_fixed 75/108 0.139
+  independent_examiner_name      single 86/108 0.082; split_fixed 90/108 0.071
+  independent_examiner_company   single 95/108 0.050; split_fixed 99/108 0.026
+  examination_date               single 97/108 0.037; split_fixed 89/108 0.069
+  named_donor                    single 98/108 0.053; split_fixed 101/108 0.029
+  named_employee                 single 89/108 0.100; split_fixed 98/108 0.048
+  cash_in_hand_current_year_end  single 92/108 0.060; split_fixed 99/108 0.026
+  cash_in_hand_previous_year_end single 91/108 0.069; split_fixed 96/108 0.036
+  net_assets_current_year_end    single 99/108 0.034; split_fixed 99/108 0.036
+  net_assets_previous_year_end   single 101/108 0.033; split_fixed 99/108 0.036
+  net_income_current_year_end    single 99/108 0.043; split_fixed 103/108 0.022
+  net_income_previous_year_end   single 98/108 0.037; split_fixed 102/108 0.026
+  event_name                     single 72/108 0.205; split_fixed 81/108 0.127
+  project_name                   single 56/108 0.339; split_fixed 70/108 0.201
+Benchmark 4, test, gemma4-31b-cloud, single vs A: per field, pooled (invariant pairs / pairs, mean D)
+  charity_name                   single 102/108 0.026; A 104/108 0.018
+  charity_registered_number      single 107/108 0.003; A 108/108 0.000
+  company_number                 single 108/108 0.000; A 108/108 0.000
+  year_ended                     single 107/108 0.004; A 107/108 0.003
+  bank_name                      single 108/108 0.000; A 108/108 0.000
+  principal_office_street_address single 102/108 0.018; A 106/108 0.009
+  principal_office_city          single 98/108 0.036; A 101/108 0.019
+  principal_office_postal_code   single 107/108 0.003; A 107/108 0.005
+  independent_examiner_street_address single 101/108 0.025; A 104/108 0.018
+  independent_examiner_city      single 103/108 0.015; A 102/108 0.022
+  independent_examiner_postal_code single 104/108 0.012; A 105/108 0.012
+  trustee_name                   single 98/108 0.045; A 103/108 0.021
+  trustee_title                  single 93/108 0.059; A 97/108 0.035
+  independent_examiner_name      single 92/108 0.055; A 95/108 0.041
+  independent_examiner_company   single 106/108 0.007; A 108/108 0.000
+  examination_date               single 98/108 0.048; A 104/108 0.015
+  named_donor                    single 97/108 0.046; A 99/108 0.040
+  named_employee                 single 93/108 0.058; A 96/108 0.050
+  cash_in_hand_current_year_end  single 97/108 0.029; A 105/108 0.012
+  cash_in_hand_previous_year_end single 97/108 0.038; A 106/108 0.009
+  net_assets_current_year_end    single 101/108 0.028; A 108/108 0.000
+  net_assets_previous_year_end   single 102/108 0.028; A 108/108 0.000
+  net_income_current_year_end    single 106/108 0.007; A 102/108 0.023
+  net_income_previous_year_end   single 105/108 0.010; A 99/108 0.030
+  event_name                     single 82/108 0.137; A 96/108 0.051
+  project_name                   single 72/108 0.194; A 87/108 0.103
+Benchmark 4, test, gemma4-31b-cloud, single vs B: per field, pooled (invariant pairs / pairs, mean D)
+  charity_name                   single 102/108 0.026; B 105/108 0.013
+  charity_registered_number      single 107/108 0.003; B 108/108 0.000
+  company_number                 single 108/108 0.000; B 108/108 0.000
+  year_ended                     single 107/108 0.004; B 108/108 0.000
+  bank_name                      single 108/108 0.000; B 108/108 0.000
+  principal_office_street_address single 102/108 0.018; B 102/108 0.017
+  principal_office_city          single 98/108 0.036; B 99/108 0.028
+  principal_office_postal_code   single 107/108 0.003; B 105/108 0.009
+  independent_examiner_street_address single 101/108 0.025; B 104/108 0.015
+  independent_examiner_city      single 103/108 0.015; B 104/108 0.017
+  independent_examiner_postal_code single 104/108 0.012; B 106/108 0.009
+  trustee_name                   single 98/108 0.045; B 100/108 0.030
+  trustee_title                  single 93/108 0.059; B 96/108 0.056
+  independent_examiner_name      single 92/108 0.055; B 93/108 0.054
+  independent_examiner_company   single 106/108 0.007; B 108/108 0.000
+  examination_date               single 98/108 0.048; B 104/108 0.015
+  named_donor                    single 97/108 0.046; B 100/108 0.043
+  named_employee                 single 93/108 0.058; B 99/108 0.033
+  cash_in_hand_current_year_end  single 97/108 0.029; B 105/108 0.012
+  cash_in_hand_previous_year_end single 97/108 0.038; B 106/108 0.007
+  net_assets_current_year_end    single 101/108 0.028; B 107/108 0.002
+  net_assets_previous_year_end   single 102/108 0.028; B 106/108 0.006
+  net_income_current_year_end    single 106/108 0.007; B 99/108 0.031
+  net_income_previous_year_end   single 105/108 0.010; B 99/108 0.030
+  event_name                     single 82/108 0.137; B 94/108 0.049
+  project_name                   single 72/108 0.194; B 86/108 0.111
+Benchmark 4, test, haiku-5.5-cloud, single vs A: per field, pooled (invariant pairs / pairs, mean D)
+  charity_name                   single 101/108 0.028; A 99/108 0.030
+  charity_registered_number      single 107/108 0.003; A 108/108 0.000
+  company_number                 single 107/108 0.005; A 107/108 0.003
+  year_ended                     single 105/108 0.009; A 104/108 0.020
+  bank_name                      single 106/108 0.008; A 107/108 0.002
+  principal_office_street_address single 87/108 0.069; A 95/108 0.043
+  principal_office_city          single 81/108 0.077; A 94/108 0.055
+  principal_office_postal_code   single 103/108 0.019; A 101/108 0.031
+  independent_examiner_street_address single 101/108 0.028; A 100/108 0.030
+  independent_examiner_city      single 93/108 0.048; A 94/108 0.056
+  independent_examiner_postal_code single 107/108 0.005; A 101/108 0.021
+  trustee_name                   single 92/108 0.056; A 87/108 0.085
+  trustee_title                  single 61/108 0.184; A 77/108 0.134
+  independent_examiner_name      single 84/108 0.084; A 91/108 0.057
+  independent_examiner_company   single 97/108 0.041; A 102/108 0.017
+  examination_date               single 98/108 0.030; A 99/108 0.027
+  named_donor                    single 92/108 0.074; A 93/108 0.075
+  named_employee                 single 86/108 0.102; A 85/108 0.089
+  cash_in_hand_current_year_end  single 92/108 0.068; A 102/108 0.020
+  cash_in_hand_previous_year_end single 90/108 0.074; A 103/108 0.014
+  net_assets_current_year_end    single 99/108 0.038; A 100/108 0.028
+  net_assets_previous_year_end   single 99/108 0.036; A 98/108 0.036
+  net_income_current_year_end    single 99/108 0.033; A 103/108 0.016
+  net_income_previous_year_end   single 98/108 0.034; A 100/108 0.032
+  event_name                     single 73/108 0.199; A 63/108 0.269
+  project_name                   single 53/108 0.351; A 63/108 0.295
+Benchmark 4, test, haiku-5.5-cloud, single vs B: per field, pooled (invariant pairs / pairs, mean D)
+  charity_name                   single 101/108 0.028; B 103/108 0.019
+  charity_registered_number      single 107/108 0.003; B 107/108 0.002
+  company_number                 single 107/108 0.005; B 107/108 0.005
+  year_ended                     single 105/108 0.009; B 102/108 0.023
+  bank_name                      single 106/108 0.008; B 107/108 0.004
+  principal_office_street_address single 87/108 0.069; B 94/108 0.045
+  principal_office_city          single 81/108 0.077; B 94/108 0.058
+  principal_office_postal_code   single 103/108 0.019; B 101/108 0.024
+  independent_examiner_street_address single 101/108 0.028; B 102/108 0.023
+  independent_examiner_city      single 93/108 0.048; B 93/108 0.054
+  independent_examiner_postal_code single 107/108 0.005; B 102/108 0.016
+  trustee_name                   single 92/108 0.056; B 88/108 0.072
+  trustee_title                  single 61/108 0.184; B 74/108 0.139
+  independent_examiner_name      single 84/108 0.084; B 93/108 0.051
+  independent_examiner_company   single 97/108 0.041; B 93/108 0.047
+  examination_date               single 98/108 0.030; B 91/108 0.070
+  named_donor                    single 92/108 0.074; B 87/108 0.126
+  named_employee                 single 86/108 0.102; B 85/108 0.110
+  cash_in_hand_current_year_end  single 92/108 0.068; B 104/108 0.014
+  cash_in_hand_previous_year_end single 90/108 0.074; B 106/108 0.007
+  net_assets_current_year_end    single 99/108 0.038; B 98/108 0.039
+  net_assets_previous_year_end   single 99/108 0.036; B 97/108 0.039
+  net_income_current_year_end    single 99/108 0.033; B 101/108 0.019
+  net_income_previous_year_end   single 98/108 0.034; B 99/108 0.032
+  event_name                     single 73/108 0.199; B 66/108 0.255
+  project_name                   single 53/108 0.351; B 63/108 0.273
+Benchmark 4, validation replica, gemma4-31b-cloud, single vs A: per field, pooled (invariant pairs / pairs, mean D)
+  charity_name                   single 108/108 0.000; A 107/108 0.003
+  charity_registered_number      single 108/108 0.000; A 108/108 0.000
+  company_number                 single 108/108 0.000; A 107/108 0.004
+  year_ended                     single 106/108 0.004; A 106/108 0.005
+  bank_name                      single 107/108 0.002; A 106/108 0.009
+  principal_office_street_address single 95/108 0.051; A 101/108 0.022
+  principal_office_city          single 94/108 0.052; A 100/108 0.030
+  principal_office_postal_code   single 107/108 0.004; A 107/108 0.005
+  independent_examiner_street_address single 103/108 0.017; A 104/108 0.012
+  independent_examiner_city      single 99/108 0.037; A 103/108 0.015
+  independent_examiner_postal_code single 106/108 0.010; A 106/108 0.004
+  trustee_name                   single 94/108 0.059; A 95/108 0.057
+  trustee_title                  single 87/108 0.077; A 85/108 0.087
+  independent_examiner_name      single 94/108 0.047; A 100/108 0.026
+  independent_examiner_company   single 104/108 0.013; A 107/108 0.005
+  examination_date               single 94/108 0.062; A 95/108 0.055
+  named_donor                    single 96/108 0.047; A 94/108 0.058
+  named_employee                 single 87/108 0.080; A 95/108 0.048
+  cash_in_hand_current_year_end  single 102/108 0.024; A 105/108 0.008
+  cash_in_hand_previous_year_end single 104/108 0.014; A 102/108 0.025
+  net_assets_current_year_end    single 104/108 0.013; A 108/108 0.000
+  net_assets_previous_year_end   single 105/108 0.011; A 108/108 0.000
+  net_income_current_year_end    single 102/108 0.025; A 105/108 0.011
+  net_income_previous_year_end   single 103/108 0.016; A 105/108 0.011
+  event_name                     single 90/108 0.082; A 95/108 0.056
+  project_name                   single 80/108 0.123; A 87/108 0.098
+Benchmark 4, validation replica, haiku-5.5-cloud, single vs A: per field, pooled (invariant pairs / pairs, mean D)
+  charity_name                   single 102/108 0.025; A 102/108 0.017
+  charity_registered_number      single 108/108 0.000; A 108/108 0.000
+  company_number                 single 107/108 0.004; A 107/108 0.003
+  year_ended                     single 106/108 0.004; A 106/108 0.005
+  bank_name                      single 104/108 0.013; A 107/108 0.002
+  principal_office_street_address single 97/108 0.035; A 94/108 0.042
+  principal_office_city          single 90/108 0.059; A 95/108 0.047
+  principal_office_postal_code   single 102/108 0.023; A 103/108 0.020
+  independent_examiner_street_address single 100/108 0.035; A 92/108 0.060
+  independent_examiner_city      single 91/108 0.055; A 89/108 0.073
+  independent_examiner_postal_code single 103/108 0.021; A 100/108 0.029
+  trustee_name                   single 82/108 0.109; A 84/108 0.093
+  trustee_title                  single 69/108 0.181; A 73/108 0.130
+  independent_examiner_name      single 91/108 0.068; A 90/108 0.058
+  independent_examiner_company   single 95/108 0.043; A 104/108 0.014
+  examination_date               single 91/108 0.070; A 91/108 0.059
+  named_donor                    single 87/108 0.089; A 88/108 0.077
+  named_employee                 single 86/108 0.071; A 80/108 0.127
+  cash_in_hand_current_year_end  single 99/108 0.046; A 102/108 0.024
+  cash_in_hand_previous_year_end single 99/108 0.039; A 99/108 0.029
+  net_assets_current_year_end    single 99/108 0.037; A 104/108 0.007
+  net_assets_previous_year_end   single 98/108 0.042; A 105/108 0.006
+  net_income_current_year_end    single 100/108 0.031; A 95/108 0.051
+  net_income_previous_year_end   single 103/108 0.019; A 96/108 0.047
+  event_name                     single 70/108 0.186; A 78/108 0.154
+  project_name                   single 50/108 0.355; A 67/108 0.226
+
+Question 3: lenient histograms, answers by category, invariant pairs with a category not constant
+gemma4-31b-cloud test single vs A, Labelled pairs, all (1707), lenient
+Variable pairs by number of full answers out of 10 (lenient):
+
+| Full answers | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | Total |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| single | 38 | 6 | 3 | 1 | 3 | 1 | 2 | 2 | 4 | 12 | 49 | 121 |
+| A | 28 | 3 | 3 | 1 | 0 | 6 | 1 | 1 | 4 | 1 | 37 | 85 |
+
+gemma4-31b-cloud test single vs A, Covered pairs (1577), lenient
+Variable pairs by number of full answers out of 10 (lenient):
+
+| Full answers | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | Total |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| single | 23 | 6 | 3 | 1 | 2 | 1 | 1 | 2 | 4 | 12 | 45 | 100 |
+| A | 19 | 3 | 2 | 1 | 0 | 6 | 1 | 1 | 4 | 1 | 37 | 75 |
+
+gemma4-31b-cloud test single vs A, Missed pairs (130), lenient
+Variable pairs by number of full answers out of 10 (lenient):
+
+| Full answers | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | Total |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| single | 15 | 0 | 0 | 0 | 1 | 0 | 1 | 0 | 0 | 0 | 4 | 21 |
+| A | 9 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 10 |
+
+gemma4-31b-cloud test single vs B, Labelled pairs, all (1707), lenient
+Variable pairs by number of full answers out of 10 (lenient):
+
+| Full answers | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | Total |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| single | 38 | 6 | 3 | 1 | 3 | 1 | 2 | 2 | 4 | 12 | 49 | 121 |
+| B | 31 | 4 | 0 | 5 | 7 | 2 | 2 | 5 | 0 | 1 | 36 | 93 |
+
+gemma4-31b-cloud test single vs B, Covered pairs (1568), lenient
+Variable pairs by number of full answers out of 10 (lenient):
+
+| Full answers | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | Total |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| single | 23 | 6 | 3 | 1 | 2 | 1 | 1 | 2 | 4 | 12 | 45 | 100 |
+| B | 17 | 4 | 0 | 5 | 7 | 2 | 2 | 5 | 0 | 1 | 36 | 79 |
+
+gemma4-31b-cloud test single vs B, Missed pairs (139), lenient
+Variable pairs by number of full answers out of 10 (lenient):
+
+| Full answers | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | Total |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| single | 15 | 0 | 0 | 0 | 1 | 0 | 1 | 0 | 0 | 0 | 4 | 21 |
+| B | 14 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 14 |
+
+gemma4-31b-cloud test A vs B, Labelled pairs, all (classes of A and B together) (1707), lenient
+Variable pairs by number of full answers out of 10 (lenient):
+
+| Full answers | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | Total |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| A | 28 | 3 | 3 | 1 | 0 | 6 | 1 | 1 | 4 | 1 | 37 | 85 |
+| B | 31 | 4 | 0 | 5 | 7 | 2 | 2 | 5 | 0 | 1 | 36 | 93 |
+
+gemma4-31b-cloud test A vs B, Covered pairs, same class in A and B (1568), lenient
+Variable pairs by number of full answers out of 10 (lenient):
+
+| Full answers | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | Total |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| A | 18 | 3 | 2 | 1 | 0 | 6 | 1 | 1 | 4 | 1 | 37 | 74 |
+| B | 17 | 4 | 0 | 5 | 7 | 2 | 2 | 5 | 0 | 1 | 36 | 79 |
+
+gemma4-31b-cloud test A vs B, Missed pairs, same class in A and B (130), lenient
+Variable pairs by number of full answers out of 10 (lenient):
+
+| Full answers | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | Total |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| A | 9 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 10 |
+| B | 13 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 13 |
+
+gemma4-31b-cloud test single, labelled pairs (1707), answers by category, strict: invariant: empty 220, full 12710, full with additional items 40, partial 470, partial with additional items 250, non-empty without match 2170; variable: empty 64, full 355, full with additional items 73, partial 61, partial with additional items 164, non-empty without match 493
+gemma4-31b-cloud test single, labelled pairs (1707), answers by category, lenient: invariant: empty 220, full 14200, full with additional items 50, partial 490, partial with additional items 220, non-empty without match 680; variable: empty 64, full 587, full with additional items 101, partial 98, partial with additional items 109, non-empty without match 251
+gemma4-31b-cloud test A, labelled pairs (1707), answers by category, strict: invariant: empty 1050, full 11860, full with additional items 60, partial 490, partial with additional items 310, non-empty without match 2450; variable: empty 77, full 242, full with additional items 38, partial 46, partial with additional items 102, non-empty without match 345
+gemma4-31b-cloud test A, labelled pairs (1707), answers by category, lenient: invariant: empty 1050, full 13340, full with additional items 70, partial 540, partial with additional items 250, non-empty without match 970; variable: empty 77, full 400, full with additional items 66, partial 58, partial with additional items 94, non-empty without match 155
+gemma4-31b-cloud test B, labelled pairs (1707), answers by category, strict: invariant: empty 1040, full 11850, full with additional items 70, partial 490, partial with additional items 290, non-empty without match 2400; variable: empty 91, full 256, full with additional items 33, partial 59, partial with additional items 120, non-empty without match 371
+gemma4-31b-cloud test B, labelled pairs (1707), answers by category, lenient: invariant: empty 1040, full 13320, full with additional items 90, partial 540, partial with additional items 230, non-empty without match 920; variable: empty 91, full 412, full with additional items 61, partial 83, partial with additional items 95, non-empty without match 188
+gemma4-31b-cloud test: invariant pairs whose answers fall in different categories: 0
+gemma4-31b-cloud val single vs A, Labelled pairs, all (1747), lenient
+Variable pairs by number of full answers out of 10 (lenient):
+
+| Full answers | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | Total |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| single | 36 | 3 | 3 | 2 | 3 | 6 | 0 | 3 | 4 | 3 | 65 | 128 |
+| A | 38 | 4 | 3 | 2 | 1 | 1 | 2 | 1 | 3 | 7 | 43 | 105 |
+
+gemma4-31b-cloud val single vs A, Covered pairs (1638), lenient
+Variable pairs by number of full answers out of 10 (lenient):
+
+| Full answers | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | Total |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| single | 24 | 3 | 2 | 1 | 3 | 5 | 0 | 3 | 4 | 1 | 63 | 109 |
+| A | 27 | 4 | 2 | 2 | 1 | 1 | 2 | 1 | 3 | 7 | 42 | 92 |
+
+gemma4-31b-cloud val single vs A, Missed pairs (109), lenient
+Variable pairs by number of full answers out of 10 (lenient):
+
+| Full answers | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | Total |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| single | 12 | 0 | 1 | 1 | 0 | 1 | 0 | 0 | 0 | 2 | 2 | 19 |
+| A | 11 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 13 |
+
+gemma4-31b-cloud val single, labelled pairs (1747), answers by category, strict: invariant: empty 170, full 13170, full with additional items 140, partial 360, partial with additional items 210, non-empty without match 2140; variable: empty 27, full 390, full with additional items 48, partial 54, partial with additional items 209, non-empty without match 552
+gemma4-31b-cloud val single, labelled pairs (1747), answers by category, lenient: invariant: empty 170, full 14450, full with additional items 170, partial 400, partial with additional items 130, non-empty without match 870; variable: empty 27, full 728, full with additional items 59, partial 69, partial with additional items 166, non-empty without match 231
+gemma4-31b-cloud val A, labelled pairs (1747), answers by category, strict: invariant: empty 1150, full 12200, full with additional items 100, partial 390, partial with additional items 240, non-empty without match 2340; variable: empty 42, full 277, full with additional items 107, partial 55, partial with additional items 185, non-empty without match 384
+gemma4-31b-cloud val A, labelled pairs (1747), answers by category, lenient: invariant: empty 1150, full 13480, full with additional items 130, partial 430, partial with additional items 160, non-empty without match 1070; variable: empty 42, full 442, full with additional items 119, partial 62, partial with additional items 179, non-empty without match 206
+gemma4-31b-cloud val: invariant pairs whose answers fall in different categories: 0
+haiku-5.5-cloud test single vs A, Labelled pairs, all (1707), lenient
+Variable pairs by number of full answers out of 10 (lenient):
+
+| Full answers | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | Total |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| single | 52 | 11 | 6 | 2 | 4 | 2 | 8 | 2 | 11 | 5 | 102 | 205 |
+| A | 44 | 7 | 3 | 1 | 6 | 2 | 8 | 4 | 8 | 13 | 87 | 183 |
+
+haiku-5.5-cloud test single vs A, Covered pairs (1577), lenient
+Variable pairs by number of full answers out of 10 (lenient):
+
+| Full answers | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | Total |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| single | 34 | 10 | 4 | 2 | 3 | 1 | 8 | 2 | 11 | 4 | 96 | 175 |
+| A | 25 | 7 | 3 | 1 | 5 | 2 | 8 | 4 | 8 | 12 | 86 | 161 |
+
+haiku-5.5-cloud test single vs A, Missed pairs (130), lenient
+Variable pairs by number of full answers out of 10 (lenient):
+
+| Full answers | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | Total |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| single | 18 | 1 | 2 | 0 | 1 | 1 | 0 | 0 | 0 | 1 | 6 | 30 |
+| A | 19 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 1 | 1 | 22 |
+
+haiku-5.5-cloud test single vs B, Labelled pairs, all (1707), lenient
+Variable pairs by number of full answers out of 10 (lenient):
+
+| Full answers | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | Total |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| single | 52 | 11 | 6 | 2 | 4 | 2 | 8 | 2 | 11 | 5 | 102 | 205 |
+| B | 44 | 7 | 5 | 3 | 4 | 5 | 7 | 2 | 11 | 16 | 71 | 175 |
+
+haiku-5.5-cloud test single vs B, Covered pairs (1568), lenient
+Variable pairs by number of full answers out of 10 (lenient):
+
+| Full answers | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | Total |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| single | 31 | 10 | 4 | 2 | 3 | 1 | 8 | 2 | 11 | 4 | 96 | 172 |
+| B | 18 | 7 | 5 | 3 | 4 | 5 | 7 | 2 | 10 | 16 | 70 | 147 |
+
+haiku-5.5-cloud test single vs B, Missed pairs (139), lenient
+Variable pairs by number of full answers out of 10 (lenient):
+
+| Full answers | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | Total |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| single | 21 | 1 | 2 | 0 | 1 | 1 | 0 | 0 | 0 | 1 | 6 | 33 |
+| B | 26 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 1 | 28 |
+
+haiku-5.5-cloud test A vs B, Labelled pairs, all (classes of A and B together) (1707), lenient
+Variable pairs by number of full answers out of 10 (lenient):
+
+| Full answers | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | Total |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| A | 44 | 7 | 3 | 1 | 6 | 2 | 8 | 4 | 8 | 13 | 87 | 183 |
+| B | 44 | 7 | 5 | 3 | 4 | 5 | 7 | 2 | 11 | 16 | 71 | 175 |
+
+haiku-5.5-cloud test A vs B, Covered pairs, same class in A and B (1568), lenient
+Variable pairs by number of full answers out of 10 (lenient):
+
+| Full answers | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | Total |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| A | 21 | 7 | 3 | 1 | 5 | 2 | 8 | 4 | 8 | 12 | 86 | 157 |
+| B | 18 | 7 | 5 | 3 | 4 | 5 | 7 | 2 | 10 | 16 | 70 | 147 |
+
+haiku-5.5-cloud test A vs B, Missed pairs, same class in A and B (130), lenient
+Variable pairs by number of full answers out of 10 (lenient):
+
+| Full answers | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | Total |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| A | 19 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 1 | 1 | 22 |
+| B | 22 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 1 | 24 |
+
+haiku-5.5-cloud test single, labelled pairs (1707), answers by category, strict: invariant: empty 260, full 12120, full with additional items 50, partial 360, partial with additional items 280, non-empty without match 1950; variable: empty 103, full 731, full with additional items 76, partial 111, partial with additional items 274, non-empty without match 755
+haiku-5.5-cloud test single, labelled pairs (1707), answers by category, lenient: invariant: empty 260, full 13340, full with additional items 50, partial 400, partial with additional items 210, non-empty without match 760; variable: empty 103, full 1147, full with additional items 123, partial 117, partial with additional items 275, non-empty without match 285
+haiku-5.5-cloud test A, labelled pairs (1707), answers by category, strict: invariant: empty 980, full 11330, full with additional items 60, partial 440, partial with additional items 270, non-empty without match 2160; variable: empty 121, full 636, full with additional items 115, partial 101, partial with additional items 219, non-empty without match 638
+haiku-5.5-cloud test A, labelled pairs (1707), answers by category, lenient: invariant: empty 980, full 12640, full with additional items 80, partial 480, partial with additional items 210, non-empty without match 850; variable: empty 121, full 1027, full with additional items 150, partial 112, partial with additional items 197, non-empty without match 223
+haiku-5.5-cloud test B, labelled pairs (1707), answers by category, strict: invariant: empty 920, full 11440, full with additional items 70, partial 460, partial with additional items 230, non-empty without match 2200; variable: empty 90, full 571, full with additional items 78, partial 99, partial with additional items 260, non-empty without match 652
+haiku-5.5-cloud test B, labelled pairs (1707), answers by category, lenient: invariant: empty 920, full 12770, full with additional items 90, partial 490, partial with additional items 180, non-empty without match 870; variable: empty 90, full 961, full with additional items 104, partial 117, partial with additional items 230, non-empty without match 248
+haiku-5.5-cloud test: invariant pairs whose answers fall in different categories: 0
+haiku-5.5-cloud val single vs A, Labelled pairs, all (1747), lenient
+Variable pairs by number of full answers out of 10 (lenient):
+
+| Full answers | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | Total |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| single | 51 | 7 | 8 | 5 | 4 | 5 | 7 | 3 | 3 | 8 | 94 | 195 |
+| A | 54 | 12 | 10 | 4 | 0 | 9 | 2 | 5 | 1 | 16 | 89 | 202 |
+
+haiku-5.5-cloud val single vs A, Covered pairs (1638), lenient
+Variable pairs by number of full answers out of 10 (lenient):
+
+| Full answers | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | Total |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| single | 36 | 6 | 6 | 5 | 4 | 5 | 5 | 2 | 3 | 7 | 90 | 169 |
+| A | 37 | 12 | 9 | 3 | 0 | 8 | 2 | 5 | 1 | 16 | 88 | 181 |
+
+haiku-5.5-cloud val single vs A, Missed pairs (109), lenient
+Variable pairs by number of full answers out of 10 (lenient):
+
+| Full answers | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | Total |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| single | 15 | 1 | 2 | 0 | 0 | 0 | 2 | 1 | 0 | 1 | 4 | 26 |
+| A | 17 | 0 | 1 | 1 | 0 | 1 | 0 | 0 | 0 | 0 | 1 | 21 |
+
+haiku-5.5-cloud val single, labelled pairs (1747), answers by category, strict: invariant: empty 210, full 12620, full with additional items 80, partial 280, partial with additional items 240, non-empty without match 2090; variable: empty 89, full 633, full with additional items 147, partial 75, partial with additional items 310, non-empty without match 696
+haiku-5.5-cloud val single, labelled pairs (1747), answers by category, lenient: invariant: empty 210, full 13880, full with additional items 110, partial 320, partial with additional items 160, non-empty without match 840; variable: empty 89, full 992, full with additional items 186, partial 124, partial with additional items 224, non-empty without match 335
+haiku-5.5-cloud val A, labelled pairs (1747), answers by category, strict: invariant: empty 1040, full 11970, full with additional items 80, partial 300, partial with additional items 190, non-empty without match 1870; variable: empty 220, full 623, full with additional items 104, partial 124, partial with additional items 275, non-empty without match 674
+haiku-5.5-cloud val A, labelled pairs (1747), answers by category, lenient: invariant: empty 1040, full 13090, full with additional items 90, partial 330, partial with additional items 140, non-empty without match 760; variable: empty 220, full 1014, full with additional items 164, partial 163, partial with additional items 213, non-empty without match 246
+haiku-5.5-cloud val: invariant pairs whose answers fall in different categories: 0
+
+- md5 of every file of the folders read: the same before and after

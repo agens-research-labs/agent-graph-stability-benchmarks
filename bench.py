@@ -21,7 +21,7 @@ paper_results/ is never written after setup: every other command copies it into 
 and works there. Only clean deletes copies: without names, those of report, check and verify; a copy made by run,
 which holds the answers of a new run with the models, only when named. If paper_results/ already exists, setup only checks it
 against paper_results.sha256. A run with Haiku needs ANTHROPIC_API_KEY in the environment; a run with the cloud models
-of Ollama needs Ollama. Standard library only, besides PyYAML for the scripts of the tests. Linux or macOS.
+of Ollama needs Ollama. Standard library only, besides PyYAML for the scripts of the tests. Linux or macOS (on Windows, WSL 2).
 """
 import argparse
 import datetime

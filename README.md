@@ -46,7 +46,7 @@ Each experiment has a `README.md` or a `PROTOCOL.md` saying what it reads, how t
 
 ## Requirements
 
-- Linux or macOS (some scripts use `fcntl`).
+- Linux or macOS (some scripts use `fcntl`). On Windows, use WSL 2 (Windows Subsystem for Linux).
 - Python 3.12 (tested with 3.12.3) and the packages of `requirements.txt` (only PyYAML):
   `pip install -r requirements.txt`. `bench.py` itself needs only the standard library.
 - For graph checks and model runs, put `a-graph` on the PATH. The paper used 0.14.0; each run saves the version it
